@@ -89,6 +89,9 @@ html.dark {
 html, body {
   margin: 0;
   padding: 0;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   background-color: var(--bg);
   color: var(--text);
@@ -97,7 +100,13 @@ html, body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.min-h-screen { min-height: 100vh; min-height: 100dvh; }
+body {
+  display: flex;
+  flex-direction: column;
+  overscroll-behavior: none;
+}
+
+.min-h-screen { height: 100vh; height: 100dvh; }
 .hidden { display: none !important; }
 
 /* Typography */
@@ -116,77 +125,142 @@ h1, h2, h3, h4, p { margin: 0; }
 .whitespace-pre-wrap { white-space: pre-wrap; }
 .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Header & Navigation */
+/* Header & Navigation (App Shell: Fixed Top + Scrolling Body) */
 .app-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background-color: var(--header-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 40;
+  background-color: var(--surface);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
   padding-top: env(safe-area-inset-top, 0px);
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
 }
 
-.app-header-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+html.dark .app-header {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.38);
 }
 
-.app-header-top {
+.app-scroll-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.header-subbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.header-subbar button {
+  padding: 5px 10px !important;
+  font-size: 0.75rem !important;
+  line-height: 1.25;
+}
+
+#btnHistoryBatchDelete {
+  background-color: #e11d48;
+  color: #ffffff;
+}
+
+#btnHistoryBatchDelete:hover:not(:disabled) {
+  background-color: #be123c;
+}
+
+.history-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-left: auto;
+}
+
+@media (max-width: 639px) {
+  .history-card-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+.history-select-cb {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.app-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-header-top {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .app-brand h1 {
-  font-size: 1.125rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .app-brand p {
-  font-size: 0.75rem;
+  display: none;
+  font-size: 0.7rem;
   color: var(--text-muted);
   margin-top: 1px;
 }
 
 .app-header-controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .segmented-nav {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   background-color: var(--surface-2);
-  padding: 4px;
-  border-radius: 12px;
+  padding: 3px;
+  border-radius: 10px;
   border: 1px solid var(--border);
+  width: 100%;
 }
 
 .segmented-nav button {
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.8125rem;
+  flex: 1 1 0;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 0.75rem;
   font-weight: 600;
   border: none;
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s ease;
 }
 
@@ -203,19 +277,27 @@ h1, h2, h3, h4, p { margin: 0; }
 
 .secondary-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.secondary-toolbar button {
+  padding: 4px 8px !important;
+  font-size: 0.7rem !important;
+  white-space: nowrap;
 }
 
 /* Main Layout */
 main {
   max-width: 1120px;
+  width: 100%;
   margin: 0 auto;
-  padding: 20px calc(16px + env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+  padding: 12px calc(12px + env(safe-area-inset-right, 0px)) calc(36px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
 }
 
-.grid { display: grid; gap: 16px; }
+.grid { display: grid; gap: 14px; }
 .grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
 .gap-1\.5 { gap: 6px; }
 .gap-2 { gap: 8px; }
@@ -223,8 +305,14 @@ main {
 .gap-4 { gap: 16px; }
 
 @media (min-width: 640px) {
-  .app-header-inner { padding: 14px 24px; }
-  main { padding: 24px calc(24px + env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px)); }
+  .app-header-inner { padding: 10px 24px; gap: 8px; }
+  .app-brand h1 { font-size: 1.0625rem; }
+  .app-brand p { display: block; }
+  .segmented-nav { width: auto; }
+  .segmented-nav button { flex: 0 0 auto; padding: 6px 12px; font-size: 0.8125rem; }
+  .secondary-toolbar { gap: 6px; }
+  .secondary-toolbar button { padding: 5px 10px !important; font-size: 0.75rem !important; }
+  main { padding: 20px calc(24px + env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px)); }
   .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sm\:col-span-2 { grid-column: span 2 / span 2; }
@@ -542,6 +630,39 @@ button.bg-amber-50 {
   padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overscroll-behavior: contain;
+}
+
+.more-modal-box {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 32rem;
+  max-height: 85vh;
+  max-height: min(85dvh, calc(var(--vv-height, 100dvh) - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+.more-modal-header {
+  flex: 0 0 auto;
+  padding: 16px 16px 12px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.more-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 12px 16px 16px;
 }
 
 #toast {
@@ -671,7 +792,7 @@ a, button.hover\:underline:hover {
 </head>
 <body class="min-h-screen">
 
-<!-- 頂部導覽列 -->
+<!-- 頂部固定導覽與操作區（上固定、下捲動 App 外框） -->
 <header class="app-header">
 <div class="app-header-inner">
 <div class="app-header-top">
@@ -682,14 +803,14 @@ a, button.hover\:underline:hover {
 
 <!-- 次要操作工具列（日夜模式 + 備份與還原） -->
 <div class="secondary-toolbar">
-<button id="btnThemeToggle" type="button" title="切換日間/夜間模式" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 transition">
+<button id="btnThemeToggle" type="button" title="切換日間/夜間模式" class="rounded-lg font-medium bg-slate-100 transition">
 🌙 夜間
 </button>
-<button id="btnExportBackup" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 transition">
-⬇ 備份 Tag
+<button id="btnExportBackup" type="button" class="rounded-lg font-medium bg-slate-100 transition">
+⬇ 備份
 </button>
-<button id="btnImportBackup" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 transition">
-⬆ 還原備份
+<button id="btnImportBackup" type="button" class="rounded-lg font-medium bg-slate-100 transition">
+⬆ 還原
 </button>
 <input id="fileImportInput" type="file" accept="application/json" class="hidden" />
 </div>
@@ -709,28 +830,52 @@ a, button.hover\:underline:hover {
 </button>
 </nav>
 </div>
+
+<!-- 撰寫頁固定操作列 -->
+<div id="composeTopBar" class="header-subbar">
+<div class="flex flex-wrap items-center gap-1.5">
+<button id="btnLoadLast" type="button" class="rounded-xl font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+↻ 上次使用
+</button>
+<button id="btnClearAll" type="button" class="rounded-xl font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">
+🗑️ 清空全部
+</button>
+<button id="btnOpenPreviewModal" type="button" class="rounded-xl font-semibold bg-brand-600 text-white hover:bg-brand-700 transition shadow-sm">
+📋 貼文預覽
+</button>
+</div>
+</div>
+
+<!-- 歷史紀錄固定操作列 -->
+<div id="historyTopBar" class="hidden header-subbar">
+<div class="flex flex-wrap items-center justify-between gap-2 w-full">
+<div class="flex items-center gap-1.5">
+<button id="btnToggleHistorySelect" type="button" class="rounded-xl font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+☑️ 多選
+</button>
+<button id="btnClearHistory" type="button" class="rounded-xl font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">
+清空歷史紀錄
+</button>
+</div>
+<!-- 多選模式精簡操作（已選筆數 + 全選 + 刪除所選，不重複放取消按鈕） -->
+<div id="historyBatchBar" class="hidden flex flex-wrap items-center gap-1.5">
+<span id="historySelectedCount" class="text-xs font-semibold text-brand-600 dark:text-brand-300">已選 0 筆</span>
+<button id="btnHistorySelectAll" type="button" class="rounded-lg font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">全選</button>
+<button id="btnHistoryBatchDelete" type="button" class="rounded-lg font-semibold transition">🗑️ 刪除所選 (0)</button>
+</div>
+</div>
+</div>
 </div>
 </header>
 
-<main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+<!-- 下方獨立捲動內容區 -->
+<div id="appScrollArea" class="app-scroll-area">
+<main class="max-w-7xl mx-auto">
 
 <!-- ==================== 頁面 1：撰寫 ==================== -->
 <section id="viewCompose" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
 <!-- 左側表單區 -->
 <div class="lg:col-span-7 space-y-4">
-
-<!-- 快捷操作列 -->
-<div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-<div class="flex flex-wrap items-center gap-2">
-<button id="btnLoadLast" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-↻ 載入上次使用
-</button>
-<button id="btnClearAll" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">
-🗑️ 清空全部
-</button>
-</div>
-<span class="text-[11px] text-slate-400">所有 Tag 自動儲存於本機</span>
-</div>
 
 <!-- 1. 活動名字 -->
 <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
@@ -767,12 +912,7 @@ a, button.hover\:underline:hover {
 
 <!-- 3. 日期 -->
 <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-<div class="flex items-center justify-between gap-2">
 <h2 class="text-sm font-bold">3. 日期</h2>
-<button id="btnTodayDate" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 hover:bg-brand-100 transition shrink-0">
-今日
-</button>
-</div>
 <div>
 <select id="fontDate" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5"></select>
 </div>
@@ -802,13 +942,15 @@ a, button.hover\:underline:hover {
 </div>
 <div id="groupChips" class="flex flex-wrap gap-1.5"></div>
 <div class="flex flex-wrap items-center gap-2">
+<button id="btnClearSelectedGroups" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">取消選取</button>
 <button id="btnRecGroups" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 hover:bg-violet-100 transition">✨ 更多推薦tags</button>
 </div>
 <div id="recGroupsPanel" class="hidden p-2.5 rounded-xl bg-violet-50/70 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800/60 space-y-2">
 <div class="text-[11px] text-violet-700 dark:text-violet-300 font-medium">更多推薦tags（點選即可勾選或新增）：</div>
 <div id="recGroupsList" class="flex flex-wrap gap-1.5"></div>
-<div>
+<div class="flex flex-wrap items-center gap-1.5">
 <button id="btnRecSelectAllGroups" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition">全選</button>
+<button id="btnRecClearGroups" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">取消選取</button>
 </div>
 </div>
 <!-- 已選團體排序面板 -->
@@ -849,14 +991,16 @@ a, button.hover\:underline:hover {
 <div id="memberChips" class="flex flex-wrap gap-1.5"></div>
 <div class="flex flex-wrap items-center gap-2">
 <button id="btnSelectAllGroupMembers" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition">全選</button>
+<button id="btnClearSelectedMembers" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">取消選取</button>
 <button id="btnRecMembers" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 hover:bg-violet-100 transition">✨ 更多推薦tags</button>
 </div>
 
 <div id="recMembersPanel" class="hidden p-2.5 rounded-xl bg-violet-50/70 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800/60 space-y-2">
 <div class="text-[11px] text-violet-700 dark:text-violet-300 font-medium">更多推薦tags（點選即可勾選或新增）：</div>
 <div id="recMembersList" class="flex flex-wrap gap-1.5"></div>
-<div>
+<div class="flex flex-wrap items-center gap-1.5">
 <button id="btnRecSelectAllMembers" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition">全選</button>
+<button id="btnRecClearMembers" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">取消選取</button>
 </div>
 </div>
 
@@ -883,13 +1027,15 @@ a, button.hover\:underline:hover {
 </div>
 <div id="eventTagChips" class="flex flex-wrap gap-1.5"></div>
 <div class="flex flex-wrap items-center gap-2">
+<button id="btnClearSelectedEventTags" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">取消選取</button>
 <button id="btnRecEventTags" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 hover:bg-violet-100 transition">✨ 更多推薦tags</button>
 </div>
 <div id="recEventTagsPanel" class="hidden p-2.5 rounded-xl bg-violet-50/70 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800/60 space-y-2">
 <div class="text-[11px] text-violet-700 dark:text-violet-300 font-medium">更多推薦tags（點選即可勾選或新增）：</div>
 <div id="recEventTagsList" class="flex flex-wrap gap-1.5"></div>
-<div>
+<div class="flex flex-wrap items-center gap-1.5">
 <button id="btnRecSelectAllEventTags" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition">全選</button>
+<button id="btnRecClearEventTags" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">取消選取</button>
 </div>
 </div>
 <!-- 已選活動相關 Tag 排序面板 -->
@@ -915,13 +1061,15 @@ a, button.hover\:underline:hover {
 </div>
 <div id="otherChips" class="flex flex-wrap gap-1.5"></div>
 <div class="flex flex-wrap items-center gap-2">
+<button id="btnClearSelectedOthers" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">取消選取</button>
 <button id="btnRecOthers" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 hover:bg-violet-100 transition">✨ 更多推薦tags</button>
 </div>
 <div id="recOthersPanel" class="hidden p-2.5 rounded-xl bg-violet-50/70 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800/60 space-y-2">
 <div class="text-[11px] text-violet-700 dark:text-violet-300 font-medium">更多推薦tags（點選即可勾選或新增）：</div>
 <div id="recOthersList" class="flex flex-wrap gap-1.5"></div>
-<div>
+<div class="flex flex-wrap items-center gap-1.5">
 <button id="btnRecSelectAllOthers" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition">全選</button>
+<button id="btnRecClearOthers" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">取消選取</button>
 </div>
 </div>
 <!-- 已選其他 Tag 排序面板 -->
@@ -953,26 +1101,9 @@ a, button.hover\:underline:hover {
 </div>
 </div>
 
-<!-- 右側預覽與工具區 -->
+<!-- 右側工具區（字體對照；貼文預覽已移至上方「貼文預覽」彈出視窗） -->
 <div class="lg:col-span-5 space-y-4">
 <div class="lg:sticky lg:top-20 space-y-4">
-<!-- 貼文即時預覽卡片 -->
-<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-<div class="flex items-center justify-between gap-2">
-<h2 class="text-sm font-bold">📋 貼文預覽</h2>
-<span id="charCount" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">0 字元</span>
-</div>
-<textarea id="outputPreview" rows="10" readonly placeholder="在此即時預覽組裝好的貼文..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
-<div class="flex gap-2">
-<button id="btnCopyPost" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition shadow-sm">
-📄 複製貼文
-</button>
-<button id="btnSaveHistory" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-💾 存紀錄
-</button>
-</div>
-</div>
-
 <!-- 字體對照小卡（統一以 2027 SEOUL Concert 顯示，可新增與刪除） -->
 <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
 <div class="flex items-center justify-between gap-2">
@@ -1005,17 +1136,9 @@ a, button.hover\:underline:hover {
 </section>
 
 <!-- ==================== 頁面 2：歷史紀錄（全部已儲存） ==================== -->
-<section id="viewHistory" class="hidden space-y-4">
-<div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-<div class="flex flex-wrap items-center justify-between gap-2">
-<div>
-<h2 class="text-base font-bold">🕒 歷史紀錄（全部已儲存）</h2>
-<p class="text-xs text-slate-500">點擊「套用到撰寫頁」可將該則貼文的所有選項與內容載入並跳回撰寫頁。</p>
-</div>
-<button id="btnClearHistory" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">
-清空歷史紀錄
-</button>
-</div>
+<section id="viewHistory" class="hidden space-y-3">
+<div class="bg-white dark:bg-slate-900 p-3 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<p class="text-[11px] text-slate-500">🕒 歷史紀錄（全部已儲存）— 點擊「套用到撰寫頁」可載入該則貼文的所有選項與內容。</p>
 <div id="historyList" class="space-y-3"></div>
 </div>
 </section>
@@ -1181,6 +1304,7 @@ a, button.hover\:underline:hover {
 </div>
 </section>
 </main>
+</div>
 
 <!-- 二次確認彈窗 -->
 <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -1227,15 +1351,17 @@ a, button.hover\:underline:hover {
 
 <!-- 更多... 彈出式清單彈窗 -->
 <div id="moreItemsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-<div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 shadow-xl border border-slate-200 dark:border-slate-700 space-y-3" style="max-height: 85vh; display: flex; flex-direction: column;">
+<div class="more-modal-box bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700">
+<div class="more-modal-header">
 <div class="flex items-center justify-between gap-2">
 <h3 id="moreModalTitle" class="text-base font-bold">全部項目</h3>
-<button id="btnMoreModalClose" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">✕ 關閉</button>
+<button id="btnMoreModalClose" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition shrink-0">✕ 關閉</button>
 </div>
 <div id="moreModalSearchWrap" class="hidden">
 <input id="moreModalSearch" type="text" placeholder="🔍 搜尋關鍵字或關聯標籤..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
 </div>
-<div id="moreModalList" class="space-y-2" style="overflow-y: auto; flex: 1 1 auto; min-height: 120px;"></div>
+</div>
+<div id="moreModalList" class="more-modal-body space-y-2"></div>
 </div>
 </div>
 
@@ -1277,6 +1403,28 @@ a, button.hover\:underline:hover {
 <div class="flex justify-end gap-2 pt-2">
 <button id="btnEditItemCancel" type="button" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">取消</button>
 <button id="btnEditItemSave" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">儲存修改</button>
+</div>
+</div>
+</div>
+
+<!-- 貼文預覽彈出視窗 -->
+<div id="postPreviewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+<div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-xl border border-slate-200 dark:border-slate-700 space-y-3" style="max-height: 88vh; overflow-y: auto;">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<h3 class="text-sm font-bold">📋 貼文預覽</h3>
+<span id="charCount" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">0 字元</span>
+</div>
+<button id="btnClosePreviewModal" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">✕ 關閉</button>
+</div>
+<textarea id="outputPreview" rows="11" readonly placeholder="在此即時預覽組裝好的貼文..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+<div class="flex gap-2">
+<button id="btnCopyPost" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition shadow-sm">
+📄 複製貼文
+</button>
+<button id="btnSaveHistory" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+💾 存紀錄
+</button>
 </div>
 </div>
 </div>
@@ -1747,20 +1895,83 @@ return results;
 }
 
 function getSuggestedDates() {
+const eventInput = ($('inputEvent')?.value || '').trim();
+if (!eventInput) return [];
+
 const today = getTodayYYMMDD();
-const sources = [
-$('inputEvent')?.value || '',
-$('inputPart')?.value || '',
-$('inputContent')?.value || '',
-...(store.events || []).slice(0, 6).map((e) => e.name || ''),
-];
+const evLower = eventInput.toLowerCase();
+const tokens = evLower
+.split(/[\s<>()\[\]\/|_#·,，。:：-]+/)
+.map((t) => t.trim())
+.filter((t) => t.length >= 2);
+
+function matchesEvent(text) {
+const src = String(text || '').trim().toLowerCase();
+if (!src) return false;
+if (src.includes(evLower)) return true;
+if (src.length >= 3 && evLower.includes(src)) return true;
+if (!tokens.length) return false;
+const hitCount = tokens.filter((t) => src.includes(t)).length;
+return tokens.length === 1 ? (tokens[0].length >= 3 && hitCount >= 1) : hitCount >= 2;
+}
+
 const found = [];
-sources.forEach((s) => {
-extractDatesFromText(s).forEach((d) => {
+const pushDate = (raw) => {
+const s = String(raw || '').trim();
+if (!s) return;
+const extracted = extractDatesFromText(s);
+if (extracted.length) {
+extracted.forEach((d) => {
 if (d !== today && !found.includes(d)) found.push(d);
 });
+} else if (/^\d{6}$/.test(s) && s !== today && !found.includes(s)) {
+found.push(s);
+}
+};
+
+// 1. 活動名字本身若帶有日期，先擷取
+pushDate(eventInput);
+
+// 2. 比對已儲存的歷史貼文（依活動名字或貼文內容關聯）
+try {
+const historyList = loadHistory();
+historyList.forEach((item) => {
+const histEvent = item?.formState?.event || '';
+const histText = item?.text || '';
+if (matchesEvent(histEvent) || matchesEvent(histText)) {
+if (item?.formState?.date) pushDate(item.formState.date);
+pushDate(histEvent);
+pushDate(histText);
+}
 });
-return found.slice(0, 2);
+} catch (e) {}
+
+// 3. 比對本機快取資料（AI_CACHE_KEY）
+try {
+const rawCache = localStorage.getItem(AI_CACHE_KEY);
+if (rawCache) {
+const map = JSON.parse(rawCache);
+if (map && typeof map === 'object') {
+Object.entries(map).forEach(([k, entry]) => {
+if (!entry || (entry.ts && Date.now() - entry.ts > AI_CACHE_TTL_MS)) return;
+const dataStr = typeof entry.data === 'string' ? entry.data : JSON.stringify(entry.data || '');
+if (matchesEvent(k) || matchesEvent(dataStr)) {
+pushDate(k);
+pushDate(dataStr);
+}
+});
+}
+}
+} catch (e) {}
+
+// 4. 比對已儲存活動清單中名稱相符的活動（如該活動名附帶日期）
+(store.events || []).forEach((ev) => {
+if (ev && ev.name && matchesEvent(ev.name)) {
+pushDate(ev.name);
+}
+});
+
+return found;
 }
 
 function saveStore() {
@@ -1889,35 +2100,49 @@ const renderEmpty = (box, text = '無更多推薦') => {
 if (box) box.innerHTML = `<span class="text-[11px] text-slate-400">${text}</span>`;
 };
 
-const renderRecCategory = ({ category, listId, selectAllBtnId, items, limit, getKey, getDedupKey, getLabel }) => {
+const renderRecCategory = ({ category, listId, selectAllBtnId, clearBtnId, items, limit, getKey, getDedupKey, getLabel }) => {
 const box = $(listId);
 const selectAllBtn = $(selectAllBtnId);
+const clearBtn = $(clearBtnId);
 if (!box) return;
 box.innerHTML = '';
+const recSet = state.recSelected[category];
 const visibleSet = mainVisible[category] || new Set();
 const dedupedItems = (items || []).filter((raw) => !visibleSet.has(getDedupKey(raw)));
 const limitedItems = dedupedItems.slice(0, limit);
 if (limitedItems.length === 0) {
 if (selectAllBtn) selectAllBtn.classList.add('hidden');
+if (clearBtn) {
+clearBtn.classList.toggle('hidden', recSet.size === 0);
+clearBtn.onclick = () => {
+recSet.clear();
+renderRecommendedTags();
+if (category === 'groups') renderAllChips();
+buildPostText();
+showToast('已取消選取更多推薦tags');
+};
+}
 renderEmpty(box);
 return;
 }
 
-const recSet = state.recSelected[category];
-const isItemSelected = (raw) => recSet.has(getKey(raw));
-
 if (selectAllBtn) {
 selectAllBtn.classList.remove('hidden');
-const allSelected = limitedItems.every(isItemSelected);
-selectAllBtn.textContent = allSelected ? '取消全選' : '全選';
+selectAllBtn.textContent = '全選';
 selectAllBtn.onclick = () => {
-if (allSelected) {
-limitedItems.forEach((raw) => recSet.delete(getKey(raw)));
-showToast('已取消全選更多推薦tags');
-} else {
 limitedItems.forEach((raw) => recSet.add(getKey(raw)));
 showToast(`已全選 ${limitedItems.length} 筆更多推薦tags`);
+renderRecommendedTags();
+if (category === 'groups') renderAllChips();
+buildPostText();
+};
 }
+
+if (clearBtn) {
+clearBtn.classList.toggle('hidden', recSet.size === 0);
+clearBtn.onclick = () => {
+recSet.clear();
+showToast('已取消選取更多推薦tags');
 renderRecommendedTags();
 if (category === 'groups') renderAllChips();
 buildPostText();
@@ -1948,6 +2173,7 @@ renderRecCategory({
 category: 'groups',
 listId: 'recGroupsList',
 selectAllBtnId: 'btnRecSelectAllGroups',
+clearBtnId: 'btnRecClearGroups',
 items: recommendedTags.groups || [],
 limit: 2,
 getKey: (g) => g.name || '',
@@ -1962,6 +2188,7 @@ renderRecCategory({
 category: 'members',
 listId: 'recMembersList',
 selectAllBtnId: 'btnRecSelectAllMembers',
+clearBtnId: 'btnRecClearMembers',
 items: recommendedTags.members || [],
 limit: 4,
 getKey: (m) => [normalizeTag(m.en), normalizeTag(m.ko)].filter(Boolean).join('/'),
@@ -1976,6 +2203,7 @@ renderRecCategory({
 category: 'eventTags',
 listId: 'recEventTagsList',
 selectAllBtnId: 'btnRecSelectAllEventTags',
+clearBtnId: 'btnRecClearEventTags',
 items: recommendedTags.eventTags || [],
 limit: 2,
 getKey: (tag) => tag,
@@ -1987,6 +2215,7 @@ renderRecCategory({
 category: 'others',
 listId: 'recOthersList',
 selectAllBtnId: 'btnRecSelectAllOthers',
+clearBtnId: 'btnRecClearOthers',
 items: recommendedTags.others || [],
 limit: 2,
 getKey: (tag) => tag,
@@ -2099,13 +2328,16 @@ refList.appendChild(row);
 
 function runAutoScroll() {
 if (!fontDragState) return;
+const scroller = $('appScrollArea');
+const rect = scroller ? scroller.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
 const y = fontDragState.lastClientY;
-const edge = 76;
+const edge = 70;
 let delta = 0;
-if (y < edge) delta = -Math.max(4, Math.round((edge - y) / 6));
-else if (y > window.innerHeight - edge) delta = Math.max(4, Math.round((y - (window.innerHeight - edge)) / 6));
+if (y < rect.top + edge) delta = -Math.max(4, Math.round((rect.top + edge - y) / 6));
+else if (y > rect.bottom - edge) delta = Math.max(4, Math.round((y - (rect.bottom - edge)) / 6));
 if (delta !== 0) {
-window.scrollBy(0, delta);
+if (scroller) scroller.scrollBy(0, delta);
+else window.scrollBy(0, delta);
 updateOrderAtY(y);
 fontDragState.scrollRaf = requestAnimationFrame(runAutoScroll);
 } else {
@@ -2119,7 +2351,9 @@ fontDragState.lastClientY = clientY;
 const top = clientY - fontDragState.offsetY;
 if (fontDragState.ghost) fontDragState.ghost.style.top = `${top}px`;
 updateOrderAtY(clientY);
-if (!fontDragState.scrollRaf && (clientY < 76 || clientY > window.innerHeight - 76)) {
+const scroller = $('appScrollArea');
+const rect = scroller ? scroller.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+if (!fontDragState.scrollRaf && (clientY < rect.top + 70 || clientY > rect.bottom - 70)) {
 fontDragState.scrollRaf = requestAnimationFrame(runAutoScroll);
 }
 }
@@ -2554,23 +2788,60 @@ localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
 } catch (e) {}
 }
 
+let historySelectMode = false;
+let selectedHistoryIndices = new Set();
+
+function updateHistoryBatchUI(totalCount) {
+const batchBar = $('historyBatchBar');
+const toggleBtn = $('btnToggleHistorySelect');
+const countEl = $('historySelectedCount');
+const delBtn = $('btnHistoryBatchDelete');
+const selectAllBtn = $('btnHistorySelectAll');
+
+if (toggleBtn) {
+toggleBtn.textContent = historySelectMode ? '✕ 退出多選' : '☑️ 多選';
+toggleBtn.classList.toggle('chip-active', historySelectMode);
+}
+if (batchBar) batchBar.classList.toggle('hidden', !historySelectMode);
+const selCount = selectedHistoryIndices.size;
+if (countEl) countEl.textContent = `已選 ${selCount} 筆`;
+if (delBtn) {
+delBtn.textContent = `🗑️ 刪除所選 (${selCount})`;
+delBtn.disabled = selCount === 0;
+delBtn.style.opacity = selCount === 0 ? '0.5' : '1';
+}
+if (selectAllBtn) {
+const allSelected = totalCount > 0 && selCount >= totalCount;
+selectAllBtn.textContent = allSelected ? '取消全選' : '全選';
+}
+}
+
 function renderHistory() {
 const box = $('historyList');
 if (!box) return;
 const list = loadHistory();
+// 清除超出範圍的選取索引
+selectedHistoryIndices = new Set([...selectedHistoryIndices].filter((i) => i >= 0 && i < list.length));
+if (list.length === 0) historySelectMode = false;
+updateHistoryBatchUI(list.length);
+
 box.innerHTML = '';
 if (list.length === 0) {
 box.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">目前沒有歷史紀錄</p>`;
 return;
 }
 list.forEach((item, idx) => {
+const isSelected = historySelectMode && selectedHistoryIndices.has(idx);
 const card = document.createElement('div');
-card.className = 'p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2';
+card.className = `p-3 rounded-xl border ${isSelected ? 'border-brand-500 bg-brand-50/40 dark:bg-brand-900/20' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60'} space-y-2 transition`;
 const time = new Date(item.createdAt).toLocaleString();
 card.innerHTML = `
 <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+<label class="inline-flex items-center gap-2 ${historySelectMode ? 'cursor-pointer' : ''}">
+${historySelectMode ? `<input type="checkbox" class="history-select-cb" data-select="${idx}" ${isSelected ? 'checked' : ''} />` : ''}
 <span>${time}</span>
-<div class="flex flex-wrap items-center gap-1.5">
+</label>
+<div class="history-card-actions">
 <button data-del="${idx}" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">刪除</button>
 <button data-apply="${idx}" type="button" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition">套用到撰寫頁</button>
 <button data-copy="${idx}" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-300 dark:hover:bg-slate-600 transition">📄 複製</button>
@@ -2579,6 +2850,16 @@ card.innerHTML = `
 <pre class="text-xs whitespace-pre-wrap font-sans leading-relaxed"></pre>
 `;
 card.querySelector('pre').textContent = item.text || '';
+
+const cb = card.querySelector(`[data-select="${idx}"]`);
+if (cb) {
+cb.onchange = () => {
+if (cb.checked) selectedHistoryIndices.add(idx);
+else selectedHistoryIndices.delete(idx);
+renderHistory();
+};
+}
+
 card.querySelector(`[data-copy="${idx}"]`).onclick = () => {
 const text = item.text || '';
 if (!text.trim()) return showToast('目前沒有可複製的貼文');
@@ -2610,6 +2891,7 @@ openConfirmModal('刪除歷史紀錄', '確定要刪除這則歷史紀錄嗎？'
 const current = loadHistory();
 current.splice(idx, 1);
 saveHistoryList(current);
+selectedHistoryIndices.clear();
 renderHistory();
 showToast('已刪除該則紀錄');
 }, '確定刪除');
@@ -2871,6 +3153,10 @@ el.classList.toggle('text-brand-600', active);
 el.classList.toggle('dark:text-brand-200', active);
 el.classList.toggle('shadow-sm', active);
 });
+$('composeTopBar')?.classList.toggle('hidden', tab !== 'compose');
+$('historyTopBar')?.classList.toggle('hidden', tab !== 'history');
+const scroller = $('appScrollArea');
+if (scroller) scroller.scrollTop = 0;
 if (tab === 'history') renderHistory();
 }
 
@@ -3470,6 +3756,11 @@ groupChips.appendChild(wrap);
 }
 
 // 4. 成員 Tag（未選團體最多 7 個最近使用；已選團體顯示該團體所有成員並顯示「全選」按鈕）
+$('btnClearSelectedGroups')?.classList.toggle('hidden', state.selectedGroupIds.size === 0);
+$('btnClearSelectedMembers')?.classList.toggle('hidden', state.selectedMemberIds.size === 0);
+$('btnClearSelectedEventTags')?.classList.toggle('hidden', state.selectedEventTagIds.size === 0);
+$('btnClearSelectedOthers')?.classList.toggle('hidden', state.selectedOtherIds.size === 0);
+
 mainVisible.members = new Set();
 const memChips = $('memberChips');
 const btnSelectAllMem = $('btnSelectAllGroupMembers');
@@ -3482,9 +3773,7 @@ if (selectedGroupNames.size > 0) {
 displayList = sortedMembers.filter((m) => selectedGroupNames.has((m.group || '').toLowerCase()));
 if (btnSelectAllMem) {
 btnSelectAllMem.classList.toggle('hidden', displayList.length === 0);
-const allSelected = displayList.length > 0 && displayList.every((m) => state.selectedMemberIds.has(m.id));
-btnSelectAllMem.textContent = allSelected ? '取消全選' : '全選';
-btnSelectAllMem.dataset.allSelected = allSelected ? '1' : '0';
+btnSelectAllMem.textContent = '全選';
 }
 } else {
 displayList = sortedMembers.slice(0, 7);
@@ -4373,7 +4662,32 @@ reader.readAsText(file);
 e.target.value = '';
 });
 
-// 快捷操作
+// 快捷操作 & 貼文預覽彈窗
+function syncVisualViewportHeight() {
+if (window.visualViewport) {
+document.documentElement.style.setProperty('--vv-height', `${Math.round(window.visualViewport.height)}px`);
+}
+}
+syncVisualViewportHeight();
+if (window.visualViewport) {
+window.visualViewport.addEventListener('resize', syncVisualViewportHeight);
+}
+
+function openPostPreviewModal() {
+buildPostText();
+const modal = $('postPreviewModal');
+if (modal) modal.classList.remove('hidden');
+}
+function closePostPreviewModal() {
+const modal = $('postPreviewModal');
+if (modal) modal.classList.add('hidden');
+}
+$('btnOpenPreviewModal')?.addEventListener('click', openPostPreviewModal);
+$('btnClosePreviewModal')?.addEventListener('click', closePostPreviewModal);
+$('postPreviewModal')?.addEventListener('click', (e) => {
+if (e.target === $('postPreviewModal')) closePostPreviewModal();
+});
+
 $('btnLoadLast')?.addEventListener('click', loadLastUsedPost);
 $('btnClearAll')?.addEventListener('click', () => {
 openConfirmModal('清空全部內容', '確定要清空目前的輸入與已勾選的 Tag 嗎？（不會刪除已儲存的 Tag）', () => {
@@ -4438,12 +4752,7 @@ document.querySelectorAll('[data-close-add-modal]').forEach((btn) => {
 btn.addEventListener('click', closeAddTagModal);
 });
 
-// 3. 日期
-$('btnTodayDate')?.addEventListener('click', () => {
-$('inputDate').value = getTodayYYMMDD();
-buildPostText();
-showToast('已填入今日日期');
-});
+// 3. 日期（保留輸入欄下方的「今日 (YYMMDD)」與活動關聯建議日期）
 
 // 本機「更多推薦tags」按鈕（各區獨立展開／收合）
 [
@@ -4470,21 +4779,49 @@ renderAllChips();
 showToast('已新增團體 / CP Tag');
 });
 
-// 6. 成員
+// 各區獨立「取消選取」按鈕
+$('btnClearSelectedGroups')?.addEventListener('click', () => {
+if (state.selectedGroupIds.size === 0) return;
+state.selectedGroupIds.clear();
+state.sessionOrder.groupOrder = null;
+renderAllChips();
+buildPostText();
+showToast('已取消選取團體 / CP Tag');
+});
+$('btnClearSelectedMembers')?.addEventListener('click', () => {
+if (state.selectedMemberIds.size === 0) return;
+state.selectedMemberIds.clear();
+state.sessionOrder.memberOrder = null;
+renderAllChips();
+buildPostText();
+showToast('已取消選取成員 Tag');
+});
+$('btnClearSelectedEventTags')?.addEventListener('click', () => {
+if (state.selectedEventTagIds.size === 0) return;
+state.selectedEventTagIds.clear();
+state.sessionOrder.eventTagOrder = null;
+renderAllChips();
+buildPostText();
+showToast('已取消選取活動相關 Tag');
+});
+$('btnClearSelectedOthers')?.addEventListener('click', () => {
+if (state.selectedOtherIds.size === 0) return;
+state.selectedOtherIds.clear();
+state.sessionOrder.otherOrder = null;
+renderAllChips();
+buildPostText();
+showToast('已取消選取其他 Tag');
+});
+
+// 6. 成員（「全選」按鈕固定只負責全選，不切換為取消全選）
 $('btnSelectAllGroupMembers')?.addEventListener('click', () => {
 const selectedGroupNames = getSelectedGroupNameSet();
 if (selectedGroupNames.size === 0) return;
 const matched = (store.members || []).filter((m) => selectedGroupNames.has((m.group || '').toLowerCase()));
 if (matched.length === 0) return;
-const allSelected = matched.every((m) => state.selectedMemberIds.has(m.id));
-if (allSelected) {
-matched.forEach((m) => state.selectedMemberIds.delete(m.id));
-showToast('已取消全選成員');
-} else {
 const now = Date.now();
 matched.forEach((m) => { state.selectedMemberIds.add(m.id); m.lastUsed = now; });
 showToast(`已全選 ${matched.length} 位成員`);
-}
 saveStore();
 renderAllChips();
 buildPostText();
@@ -4614,9 +4951,45 @@ list.unshift({ text, formState: getCurrentFormState(), createdAt: Date.now() });
 saveHistoryList(list);
 showToast('已儲存至歷史紀錄');
 });
+$('btnToggleHistorySelect')?.addEventListener('click', () => {
+const list = loadHistory();
+if (!list.length) return showToast('目前沒有歷史紀錄');
+historySelectMode = !historySelectMode;
+if (!historySelectMode) selectedHistoryIndices.clear();
+renderHistory();
+});
+$('btnHistoryCancelSelect')?.addEventListener('click', () => {
+historySelectMode = false;
+selectedHistoryIndices.clear();
+renderHistory();
+});
+$('btnHistorySelectAll')?.addEventListener('click', () => {
+const list = loadHistory();
+if (selectedHistoryIndices.size >= list.length) {
+selectedHistoryIndices.clear();
+} else {
+selectedHistoryIndices = new Set(list.map((_, i) => i));
+}
+renderHistory();
+});
+$('btnHistoryBatchDelete')?.addEventListener('click', () => {
+const count = selectedHistoryIndices.size;
+if (!count) return showToast('請先勾選要刪除的歷史紀錄');
+openConfirmModal('批次刪除歷史紀錄', `確定要刪除已勾選的 ${count} 則歷史紀錄嗎？`, () => {
+const current = loadHistory();
+const remaining = current.filter((_, i) => !selectedHistoryIndices.has(i));
+saveHistoryList(remaining);
+selectedHistoryIndices.clear();
+historySelectMode = false;
+renderHistory();
+showToast(`已刪除 ${count} 則歷史紀錄`);
+}, '確定刪除');
+});
 $('btnClearHistory')?.addEventListener('click', () => {
 openConfirmModal('清空歷史紀錄', '確定要清空所有歷史紀錄嗎？', () => {
 saveHistoryList([]);
+selectedHistoryIndices.clear();
+historySelectMode = false;
 renderHistory();
 showToast('已清空歷史紀錄');
 }, '確定清空');
