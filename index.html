@@ -570,6 +570,63 @@ code {
 a, button.hover\:underline:hover {
   text-decoration: underline;
 }
+
+/* Font Reference Drag-and-Drop */
+.font-ref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 10px;
+  background-color: var(--surface-2);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.font-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 30px;
+  border-radius: 7px;
+  color: var(--text-subtle);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -1px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  flex-shrink: 0;
+}
+
+.font-drag-handle:hover {
+  color: var(--brand);
+  background-color: var(--surface-hover);
+}
+
+.font-drag-handle:active {
+  cursor: grabbing;
+}
+
+.font-drag-placeholder {
+  border: 1.5px dashed var(--brand) !important;
+  background-color: var(--brand-soft) !important;
+  opacity: 0.48;
+}
+
+.font-drag-ghost {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  box-shadow: var(--shadow-lg);
+  border: 1.5px solid var(--brand) !important;
+  background-color: var(--surface) !important;
+  transform: scale(1.015);
+  opacity: 0.96;
+}
 </style>
 </head>
 <body class="min-h-screen">
@@ -879,8 +936,11 @@ a, button.hover\:underline:hover {
 <!-- 字體對照小卡（統一以 2027 SEOUL Concert 顯示，可新增與刪除） -->
 <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
 <div class="flex items-center justify-between gap-2">
+<div>
 <h3 class="text-xs font-bold text-slate-700 dark:text-slate-200">✦ 字體對照</h3>
-<button id="btnToggleAddFont" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 hover:bg-brand-100 transition">
+<p class="text-[11px] text-slate-400">按住左側 ⋮⋮ 拖曳可調整字體順序，上方字體選單即時同步</p>
+</div>
+<button id="btnToggleAddFont" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 hover:bg-brand-100 transition shrink-0">
 ＋ 新增字體
 </button>
 </div>
@@ -1307,6 +1367,25 @@ a, button.hover\:underline:hover {
 const STORE_KEY = 'fancam_post_generator_store_v1';
 const LAST_USED_KEY = 'fancam_post_generator_last_used_v1';
 const HISTORY_KEY = 'fancam_post_generator_history_v1';
+const FONT_ORDER_KEY = 'fancam_post_generator_font_order_v1';
+
+function loadFontOrder() {
+try {
+const raw = localStorage.getItem(FONT_ORDER_KEY);
+if (!raw) return [];
+const parsed = JSON.parse(raw);
+return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string' && id.trim()) : [];
+} catch {
+return [];
+}
+}
+
+function saveFontOrder(ids) {
+try {
+const clean = [...new Set((ids || []).filter((id) => typeof id === 'string' && id.trim()))];
+localStorage.setItem(FONT_ORDER_KEY, JSON.stringify(clean));
+} catch {}
+}
 
 const $ = (id) => document.getElementById(id);
 
@@ -1427,7 +1506,25 @@ function getAllFonts() {
 const hidden = new Set(store.hiddenFontIds || []);
 const builtins = BASE_FONTS.filter((f) => f.id === 'normal' || !hidden.has(f.id));
 const customs = Array.isArray(store.customFonts) ? store.customFonts : [];
-return [...builtins, ...customs];
+const combined = [...builtins, ...customs];
+const savedOrder = loadFontOrder();
+if (!savedOrder.length) return combined;
+const byId = new Map(combined.map((f) => [f.id, f]));
+const ordered = [];
+const seen = new Set();
+savedOrder.forEach((id) => {
+if (byId.has(id) && !seen.has(id)) {
+ordered.push(byId.get(id));
+seen.add(id);
+}
+});
+combined.forEach((f) => {
+if (!seen.has(f.id)) {
+ordered.push(f);
+seen.add(f.id);
+}
+});
+return ordered;
 }
 
 function applyFontStyle(text, fontId) {
@@ -1871,7 +1968,7 @@ if (metaStatus) metaStatus.setAttribute('content', isDark ? 'black' : 'default')
 }
 
 // ---------- 字體下拉選單與預覽 ----------
-function populateFontSelects() {
+function syncFontSelectOptions() {
 const fonts = getAllFonts();
 ['fontDate', 'fontEvent', 'fontPart', 'fontContent'].forEach((id) => {
 const sel = $(id);
@@ -1886,16 +1983,164 @@ sel.appendChild(o);
 });
 sel.value = fonts.some((f) => f.id === prevVal) ? prevVal : 'normal';
 });
+}
+
+let fontDragState = null;
+
+function initFontReferenceDrag(refList) {
+if (!refList || refList.dataset.dragBound === '1') return;
+refList.dataset.dragBound = '1';
+
+function stopAutoScroll() {
+if (fontDragState && fontDragState.scrollRaf) {
+cancelAnimationFrame(fontDragState.scrollRaf);
+fontDragState.scrollRaf = 0;
+}
+}
+
+function updateOrderAtY(clientY) {
+if (!fontDragState) return;
+const { row } = fontDragState;
+const siblings = [...refList.querySelectorAll('.font-ref-row')].filter((el) => el !== row);
+let inserted = false;
+for (const sib of siblings) {
+const rect = sib.getBoundingClientRect();
+if (clientY < rect.top + rect.height / 2) {
+if (row.nextElementSibling !== sib) {
+refList.insertBefore(row, sib);
+}
+inserted = true;
+break;
+}
+}
+if (!inserted && refList.lastElementChild !== row) {
+refList.appendChild(row);
+}
+}
+
+function runAutoScroll() {
+if (!fontDragState) return;
+const y = fontDragState.lastClientY;
+const edge = 76;
+let delta = 0;
+if (y < edge) delta = -Math.max(4, Math.round((edge - y) / 6));
+else if (y > window.innerHeight - edge) delta = Math.max(4, Math.round((y - (window.innerHeight - edge)) / 6));
+if (delta !== 0) {
+window.scrollBy(0, delta);
+updateOrderAtY(y);
+fontDragState.scrollRaf = requestAnimationFrame(runAutoScroll);
+} else {
+fontDragState.scrollRaf = 0;
+}
+}
+
+function finishDrag() {
+if (!fontDragState) return;
+const { row, ghost, startIds, pointerId, handle } = fontDragState;
+stopAutoScroll();
+try {
+if (handle && handle.hasPointerCapture && handle.hasPointerCapture(pointerId)) {
+handle.releasePointerCapture(pointerId);
+}
+} catch {}
+row.classList.remove('font-drag-placeholder');
+if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+window.removeEventListener('pointermove', onPointerMove);
+window.removeEventListener('pointerup', onPointerUp);
+window.removeEventListener('pointercancel', onPointerUp);
+
+const newIds = [...refList.querySelectorAll('.font-ref-row')].map((el) => el.dataset.fontId).filter(Boolean);
+fontDragState = null;
+
+if (newIds.length && newIds.join('|') !== startIds.join('|')) {
+saveFontOrder(newIds);
+syncFontSelectOptions();
+showToast('已更新字體順序');
+}
+}
+
+function onPointerMove(e) {
+if (!fontDragState || e.pointerId !== fontDragState.pointerId) return;
+e.preventDefault();
+fontDragState.lastClientY = e.clientY;
+const top = e.clientY - fontDragState.offsetY;
+fontDragState.ghost.style.top = `${top}px`;
+updateOrderAtY(e.clientY);
+if (!fontDragState.scrollRaf && (e.clientY < 76 || e.clientY > window.innerHeight - 76)) {
+fontDragState.scrollRaf = requestAnimationFrame(runAutoScroll);
+}
+}
+
+function onPointerUp(e) {
+if (!fontDragState || e.pointerId !== fontDragState.pointerId) return;
+finishDrag();
+}
+
+refList.addEventListener('pointerdown', (e) => {
+const handle = e.target.closest('.font-drag-handle');
+if (!handle || !refList.contains(handle)) return;
+if (e.button !== undefined && e.button !== 0) return;
+const row = handle.closest('.font-ref-row');
+if (!row) return;
+e.preventDefault();
+
+const rect = row.getBoundingClientRect();
+const ghost = row.cloneNode(true);
+ghost.classList.add('font-drag-ghost');
+ghost.style.width = `${rect.width}px`;
+ghost.style.left = `${rect.left}px`;
+ghost.style.top = `${rect.top}px`;
+document.body.appendChild(ghost);
+
+const startIds = [...refList.querySelectorAll('.font-ref-row')].map((el) => el.dataset.fontId).filter(Boolean);
+row.classList.add('font-drag-placeholder');
+
+fontDragState = {
+row,
+ghost,
+handle,
+pointerId: e.pointerId,
+offsetY: e.clientY - rect.top,
+lastClientY: e.clientY,
+startIds,
+scrollRaf: 0,
+};
+
+try { handle.setPointerCapture(e.pointerId); } catch {}
+window.addEventListener('pointermove', onPointerMove, { passive: false });
+window.addEventListener('pointerup', onPointerUp);
+window.addEventListener('pointercancel', onPointerUp);
+});
+}
+
+function populateFontSelects() {
+syncFontSelectOptions();
+const fonts = getAllFonts();
 
 const refList = $('fontReferenceList');
 if (refList) {
+initFontReferenceDrag(refList);
 refList.innerHTML = '';
 fonts.forEach((opt) => {
 const row = document.createElement('div');
-row.className = 'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800';
+row.className = 'font-ref-row';
+row.dataset.fontId = opt.id;
+
+const leftWrap = document.createElement('div');
+leftWrap.className = 'flex items-center gap-1.5 shrink-0';
+
+const handle = document.createElement('span');
+handle.className = 'font-drag-handle';
+handle.textContent = '⋮⋮';
+handle.title = '拖曳調整字體順序';
+handle.setAttribute('aria-label', `拖曳調整「${opt.name}」順序`);
+
 const left = document.createElement('span');
 left.className = 'text-slate-500 dark:text-slate-400 shrink-0';
 left.textContent = opt.name;
+
+leftWrap.appendChild(handle);
+leftWrap.appendChild(left);
 
 const right = document.createElement('div');
 right.className = 'flex items-center gap-1.5 min-w-0';
@@ -1909,7 +2154,7 @@ const del = document.createElement('button');
 del.type = 'button';
 del.textContent = '×';
 del.title = '刪除此字體';
-del.className = 'text-rose-500 hover:text-rose-700 font-bold px-1';
+del.className = 'text-rose-500 hover:text-rose-700 font-bold px-1.5 py-0.5 shrink-0';
 del.onclick = () => {
 openConfirmModal('刪除字體', `確定要從清單中刪除「${opt.name}」嗎？`, () => {
 if (opt.type === 'map' && String(opt.id).startsWith('cf_')) {
@@ -1926,7 +2171,7 @@ showToast(`已刪除「${opt.name}」`);
 right.appendChild(del);
 }
 
-row.appendChild(left);
+row.appendChild(leftWrap);
 row.appendChild(right);
 refList.appendChild(row);
 });
