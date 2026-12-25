@@ -1,0 +1,4313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>飯拍貼文生成器</title>
+<!-- 手機「加入主畫面」全螢幕 Standalone App 設定 -->
+<meta name="application-name" content="飯拍貼文生成器" />
+<meta name="apple-mobile-web-app-title" content="飯拍貼文生成器" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta id="metaAppleStatusBar" name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta id="metaThemeColor" name="theme-color" content="#ffffff" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20180%20180'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0%25'%20y1%3D'0%25'%20x2%3D'0%25'%20y2%3D'100%25'%3E%3Cstop%20offset%3D'0%25'%20stop-color%3D'%230f172a'%2F%3E%3Cstop%20offset%3D'100%25'%20stop-color%3D'%23312e81'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'180'%20height%3D'180'%20rx%3D'40'%20fill%3D'url(%23g)'%2F%3E%3Crect%20x%3D'16'%20y%3D'16'%20width%3D'148'%20height%3D'148'%20rx%3D'32'%20fill%3D'%23ffffff'%20fill-opacity%3D'0.08'%2F%3E%3Cpath%20d%3D'M96%2052%20H62%20A20%2020%200%200%200%2042%2072%20V118%20A20%2020%200%200%200%2062%20138%20H108%20A20%2020%200%200%200%20128%20118%20V96'%20fill%3D'none'%20stroke%3D'%23f472b6'%20stroke-width%3D'9.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3Cg%20fill%3D'%23c4b5fd'%3E%3Crect%20x%3D'65'%20y%3D'92'%20width%3D'5.5'%20height%3D'32'%20rx%3D'2.75'%20transform%3D'rotate(10%2068%20108)'%2F%3E%3Crect%20x%3D'79'%20y%3D'92'%20width%3D'5.5'%20height%3D'32'%20rx%3D'2.75'%20transform%3D'rotate(10%2082%20108)'%2F%3E%3Crect%20x%3D'60.5'%20y%3D'98.75'%20width%3D'30'%20height%3D'5.5'%20rx%3D'2.75'%2F%3E%3Crect%20x%3D'59'%20y%3D'111.75'%20width%3D'30'%20height%3D'5.5'%20rx%3D'2.75'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(116%2064)%20rotate(45)'%3E%3Crect%20x%3D'-9.5'%20y%3D'-36'%20width%3D'19'%20height%3D'72'%20rx%3D'6'%20fill%3D'%23ec4899'%2F%3E%3Crect%20x%3D'-5'%20y%3D'-30'%20width%3D'10'%20height%3D'60'%20rx%3D'4'%20fill%3D'%23ffffff'%2F%3E%3Cpolygon%20points%3D'-8.5%2C33%208.5%2C33%200%2C48'%20fill%3D'%23f472b6'%2F%3E%3C%2Fg%3E%3Cpath%20d%3D'M44%2023%20L47.5%2030.5%20L55%2034%20L47.5%2037.5%20L44%2045%20L40.5%2037.5%20L33%2034%20L40.5%2030.5%20Z'%20fill%3D'%23fde047'%2F%3E%3Cpath%20d%3D'M144%20123%20L147%20129%20L153%20132%20L147%20135%20L144%20141%20L141%20135%20L135%20132%20L141%20129%20Z'%20fill%3D'%23f472b6'%2F%3E%3C%2Fsvg%3E" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+<style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-hover: #e2e8f0;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --brand: #db2777;
+  --brand-hover: #be185d;
+  --brand-soft: #fdf2f8;
+  --brand-soft-border: #fbcfe8;
+  --brand-soft-text: #be185d;
+  --violet: #7c3aed;
+  --violet-hover: #6d28d9;
+  --violet-soft: #f5f3ff;
+  --violet-soft-border: #ddd6fe;
+  --violet-soft-text: #6d28d9;
+  --rose-soft: #fff1f2;
+  --rose-text: #e11d48;
+  --amber-soft: #fffbeb;
+  --amber-text: #b45309;
+  --input-orange-bg: #ffedd5;
+  --input-orange-border: #fdba74;
+  --input-orange-focus-bg: #fff7ed;
+  --emerald: #059669;
+  --emerald-hover: #047857;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --focus-ring: 0 0 0 3px rgba(219, 39, 119, 0.18);
+}
+
+html.dark {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --surface-hover: #334155;
+  --border: #1f2937;
+  --border-strong: #334155;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+  --brand: #ec4899;
+  --brand-hover: #db2777;
+  --brand-soft: rgba(219, 39, 119, 0.16);
+  --brand-soft-border: rgba(244, 114, 182, 0.35);
+  --brand-soft-text: #fbcfe8;
+  --violet: #8b5cf6;
+  --violet-hover: #7c3aed;
+  --violet-soft: rgba(124, 58, 237, 0.16);
+  --violet-soft-border: rgba(167, 139, 250, 0.35);
+  --violet-soft-text: #ddd6fe;
+  --rose-soft: rgba(225, 29, 72, 0.18);
+  --rose-text: #fda4af;
+  --amber-soft: rgba(217, 119, 6, 0.18);
+  --amber-text: #fcd34d;
+  --input-orange-bg: rgba(251, 146, 60, 0.16);
+  --input-orange-border: rgba(251, 146, 60, 0.45);
+  --input-orange-focus-bg: rgba(251, 146, 60, 0.22);
+  --emerald: #10b981;
+  --emerald-hover: #059669;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.45);
+  --header-bg: rgba(17, 24, 39, 0.88);
+  --focus-ring: 0 0 0 3px rgba(236, 72, 153, 0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.min-h-screen { min-height: 100vh; min-height: 100dvh; }
+.hidden { display: none !important; }
+
+/* Typography */
+h1, h2, h3, h4, p { margin: 0; }
+.text-base { font-size: 1rem; }
+.text-lg { font-size: 1.125rem; }
+.text-sm { font-size: 0.875rem; }
+.text-xs { font-size: 0.75rem; }
+.text-\[11px\] { font-size: 0.6875rem; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+.leading-tight { line-height: 1.25; }
+.leading-relaxed { line-height: 1.625; }
+.break-all { word-break: break-all; }
+.whitespace-pre-wrap { white-space: pre-wrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Header & Navigation */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.app-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-brand h1 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.app-brand p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.app-header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.segmented-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--surface-2);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.segmented-nav button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.segmented-nav button:hover {
+  color: var(--text);
+}
+
+.segmented-nav button.bg-white,
+.segmented-nav button.dark\:bg-slate-700 {
+  background-color: var(--surface) !important;
+  color: var(--brand) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.secondary-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Main Layout */
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px calc(16px + env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+}
+
+.grid { display: grid; gap: 16px; }
+.grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
+.gap-1\.5 { gap: 6px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+
+@media (min-width: 640px) {
+  .app-header-inner { padding: 14px 24px; }
+  main { padding: 24px calc(24px + env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:flex-nowrap { flex-wrap: nowrap; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .lg\:col-span-7 { grid-column: span 7 / span 7; }
+  .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:sticky { position: sticky; }
+  .lg\:top-20 { top: 116px; }
+}
+
+/* Spacing utilities */
+.space-y-1\.5 > * + * { margin-top: 6px; }
+.space-y-2 > * + * { margin-top: 8px; }
+.space-y-2\.5 > * + * { margin-top: 10px; }
+.space-y-3 > * + * { margin-top: 12px; }
+.space-y-4 > * + * { margin-top: 16px; }
+.pt-1 { padding-top: 4px; }
+.pt-2 { padding-top: 8px; }
+.pt-3 { padding-top: 12px; }
+.mt-1 { margin-top: 4px; }
+.mb-1 { margin-bottom: 4px; }
+.ml-0\.5 { margin-left: 2px; }
+
+/* Flex utilities */
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.flex-1 { flex: 1 1 0%; }
+.min-w-0 { min-width: 0; }
+.shrink-0 { flex-shrink: 0; }
+.w-full { width: 100%; }
+.max-w-sm { max-width: 24rem; }
+
+/* Cards */
+.bg-white {
+  background-color: var(--surface);
+}
+.rounded-2xl {
+  border-radius: 14px;
+}
+.rounded-xl {
+  border-radius: 10px;
+}
+.rounded-lg {
+  border-radius: 8px;
+}
+.rounded-md {
+  border-radius: 6px;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.border {
+  border: 1px solid var(--border);
+}
+.border-t {
+  border-top: 1px solid var(--border);
+}
+.shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+.shadow-lg, .shadow-xl {
+  box-shadow: var(--shadow-lg);
+}
+
+.p-0\.5 { padding: 2px; }
+.p-1 { padding: 4px; }
+.p-2\.5 { padding: 10px; }
+.p-3 { padding: 12px; }
+.p-4 { padding: 16px 18px; }
+.p-5 { padding: 20px; }
+.px-1 { padding-left: 4px; padding-right: 4px; }
+.px-2 { padding-left: 8px; padding-right: 8px; }
+.px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.px-3 { padding-left: 12px; padding-right: 12px; }
+.px-4 { padding-left: 16px; padding-right: 16px; }
+.px-5 { padding-left: 20px; padding-right: 20px; }
+.py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+.py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; }
+.py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+
+/* Colors */
+.text-slate-400 { color: var(--text-subtle); }
+.text-slate-500, .text-slate-600 { color: var(--text-muted); }
+.text-slate-700 { color: var(--text); }
+.text-brand-600, .text-brand-700 { color: var(--brand); }
+.text-violet-700 { color: var(--violet-soft-text); }
+.text-rose-500, .text-rose-600 { color: var(--rose-text); }
+.text-amber-700 { color: var(--amber-text); }
+.text-white { color: #ffffff; }
+
+.bg-slate-50 { background-color: var(--surface-2); }
+.bg-slate-100 { background-color: var(--surface-2); }
+.bg-slate-200 { background-color: var(--surface-hover); }
+.bg-slate-900 { background-color: var(--surface); }
+.bg-brand-50, .bg-brand-50\/70 { background-color: var(--brand-soft); }
+.bg-brand-600 { background-color: var(--brand); color: #ffffff; }
+.bg-violet-50, .bg-violet-50\/70 { background-color: var(--violet-soft); }
+.bg-violet-600 { background-color: var(--violet); color: #ffffff; }
+.bg-rose-50 { background-color: var(--rose-soft); }
+.bg-amber-50 { background-color: var(--amber-soft); }
+.bg-emerald-600 { background-color: var(--emerald); color: #ffffff; }
+
+.border-slate-200, .border-slate-300, .border-slate-100 { border-color: var(--border-strong); }
+.border-brand-200, .border-brand-300 { border-color: var(--brand-soft-border); }
+.border-violet-200, .border-violet-300 { border-color: var(--violet-soft-border); }
+
+/* Inputs, Selects, Textareas */
+input[type="text"],
+input[type="search"],
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  font-family: inherit;
+  color: var(--text);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  max-width: 100%;
+  min-width: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-subtle);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--focus-ring);
+  background-color: var(--surface);
+}
+
+#inputEvent,
+#inputPart,
+#inputDate,
+#inputContent {
+  background-color: var(--input-orange-bg) !important;
+  border-color: var(--input-orange-border) !important;
+  color: var(--text) !important;
+}
+
+#inputEvent:focus,
+#inputPart:focus,
+#inputDate:focus,
+#inputContent:focus {
+  background-color: var(--input-orange-focus-bg) !important;
+  border-color: var(--brand) !important;
+}
+
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: hidden;
+  }
+  .bg-white {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .segmented-nav {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .segmented-nav button {
+    flex: 1 1 auto;
+    min-height: 36px;
+    text-align: center;
+  }
+  select {
+    width: 100%;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+  button {
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+  }
+  span.rounded-full {
+    max-width: 100%;
+    flex-wrap: nowrap;
+    border-radius: 14px;
+  }
+  span.rounded-full > button:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
+  span.rounded-full > button:not(:first-child) {
+    flex-shrink: 0;
+  }
+  .px-2\.5, .px-3, .px-4 {
+    min-height: 34px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+input[type="checkbox"] {
+  accent-color: var(--brand);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: inherit;
+  background-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button.bg-slate-100 {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+button.bg-slate-100:hover {
+  background-color: var(--surface-hover);
+}
+
+button.bg-brand-600 {
+  background-color: var(--brand);
+  color: #ffffff;
+}
+button.bg-brand-600:hover {
+  background-color: var(--brand-hover);
+}
+
+button.bg-violet-600 {
+  background-color: var(--violet);
+  color: #ffffff;
+}
+button.bg-violet-600:hover {
+  background-color: var(--violet-hover);
+}
+
+button.bg-emerald-600 {
+  background-color: var(--emerald);
+  color: #ffffff;
+}
+button.bg-emerald-600:hover {
+  background-color: var(--emerald-hover);
+}
+
+button.bg-brand-50 {
+  background-color: var(--brand-soft);
+  color: var(--brand-soft-text);
+  border-color: var(--brand-soft-border);
+}
+
+button.bg-violet-50 {
+  background-color: var(--violet-soft);
+  color: var(--violet-soft-text);
+  border-color: var(--violet-soft-border);
+}
+
+button.bg-rose-50 {
+  background-color: var(--rose-soft);
+  color: var(--rose-text);
+}
+
+button.bg-amber-50 {
+  background-color: var(--amber-soft);
+  color: var(--amber-text);
+}
+
+/* Chips & Pills */
+.cursor-pointer { cursor: pointer; }
+.chip-active {
+  background-color: var(--brand) !important;
+  color: #ffffff !important;
+  border-color: var(--brand) !important;
+  box-shadow: 0 2px 6px rgba(219, 39, 119, 0.28);
+}
+
+/* Modals & Toast */
+.fixed { position: fixed; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.z-50 { z-index: 50; }
+.bg-black\/50 { background-color: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); }
+
+.fixed.inset-0 {
+  padding-top: max(16px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+#toast {
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 8px 18px;
+  box-shadow: var(--shadow-lg);
+}
+html.dark #toast {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  background-color: var(--surface-hover);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+a, button.hover\:underline:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- 頂部導覽列 -->
+<header class="app-header">
+<div class="app-header-inner">
+<div class="app-header-top">
+<div class="app-brand">
+<h1>飯拍貼文生成器</h1>
+<p>Fancam Post &amp; Tag Generator</p>
+</div>
+
+<!-- 次要操作工具列（日夜模式 + 備份與還原） -->
+<div class="secondary-toolbar">
+<button id="btnThemeToggle" type="button" title="切換日間/夜間模式" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 transition">
+🌙 夜間
+</button>
+<button id="btnExportBackup" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 transition">
+⬇ 備份 Tag
+</button>
+<button id="btnImportBackup" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 transition">
+⬆ 還原備份
+</button>
+<input id="fileImportInput" type="file" accept="application/json" class="hidden" />
+</div>
+</div>
+
+<!-- 主分頁導覽（Segmented Control 樣式） -->
+<div class="app-header-controls">
+<nav class="segmented-nav">
+<button id="tabCompose" type="button" class="bg-white text-brand-600 shadow-sm">
+✍️ 撰寫
+</button>
+<button id="tabHistory" type="button">
+🕒 歷史紀錄
+</button>
+<button id="tabAi" type="button">
+✨ AI 生成 Tag
+</button>
+</nav>
+</div>
+</div>
+</header>
+
+<main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+<!-- ==================== 頁面 1：撰寫 ==================== -->
+<section id="viewCompose" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+<!-- 左側表單區 -->
+<div class="lg:col-span-7 space-y-4">
+
+<!-- 快捷操作列 -->
+<div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex flex-wrap items-center gap-2">
+<button id="btnLoadLast" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+↻ 載入上次使用
+</button>
+<button id="btnClearAll" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">
+🗑️ 清空全部
+</button>
+</div>
+<span class="text-[11px] text-slate-400">所有 Tag 自動儲存於本機</span>
+</div>
+
+<!-- 1. 活動名字 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<div class="flex items-center justify-between gap-2">
+<h2 class="text-sm font-bold">1. 活動名字</h2>
+<button id="btnMoreEvents" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition shrink-0">更多...</button>
+</div>
+<div>
+<select id="fontEvent" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5"></select>
+</div>
+<div class="flex gap-2">
+<input id="inputEvent" type="text" placeholder="輸入活動名稱，例如：MAMA Awards" class="flex-1 min-w-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+<button id="btnAddEvent" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition shrink-0">＋ 儲存</button>
+</div>
+<div id="previewFontEvent" class="hidden text-xs px-3 py-1.5 rounded-lg bg-brand-50/70 dark:bg-brand-900/20 text-brand-700 dark:text-brand-200 break-all"></div>
+<div id="eventChips" class="flex flex-wrap gap-1.5"></div>
+</div>
+<!-- 2. 副標題 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<div class="flex items-center justify-between gap-2">
+<h2 class="text-sm font-bold">2. 副標題</h2>
+<button id="btnMoreParts" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition shrink-0">更多...</button>
+</div>
+<div>
+<select id="fontPart" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5"></select>
+</div>
+<div class="flex gap-2">
+<input id="inputPart" type="text" placeholder="例如：Soundcheck / Ending Ment" class="flex-1 min-w-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+<button id="btnAddPart" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition shrink-0">＋ 儲存</button>
+</div>
+<div id="previewFontPart" class="hidden text-xs px-3 py-1.5 rounded-lg bg-brand-50/70 dark:bg-brand-900/20 text-brand-700 dark:text-brand-200 break-all"></div>
+<div id="partChips" class="flex flex-wrap gap-1.5"></div>
+</div>
+
+<!-- 3. 日期 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<div class="flex items-center justify-between gap-2">
+<h2 class="text-sm font-bold">3. 日期</h2>
+<button id="btnTodayDate" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 hover:bg-brand-100 transition shrink-0">
+今日
+</button>
+</div>
+<div>
+<select id="fontDate" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5"></select>
+</div>
+<input id="inputDate" type="text" placeholder="例如：261220" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+<div id="previewFontDate" class="hidden text-xs px-3 py-1.5 rounded-lg bg-brand-50/70 dark:bg-brand-900/20 text-brand-700 dark:text-brand-200 break-all"></div>
+<div id="dateChips" class="flex flex-wrap gap-1.5"></div>
+</div>
+
+<!-- 4. 內容 / 曲目 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<h2 class="text-sm font-bold">4. 內容 / 曲目</h2>
+<div>
+<select id="fontContent" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5"></select>
+</div>
+<textarea id="inputContent" rows="2" placeholder="輸入貼文內容或曲目名稱..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+<div id="previewFontContent" class="hidden text-xs px-3 py-1.5 rounded-lg bg-brand-50/70 dark:bg-brand-900/20 text-brand-700 dark:text-brand-200 break-all whitespace-pre-wrap"></div>
+</div>
+
+<!-- 5. 團體 / CP 名 Tag -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h2 class="text-sm font-bold">5. 團體 / CP 名 Tag（可多選）</h2>
+<div class="flex items-center gap-1.5 shrink-0">
+<button id="btnOpenAddGroup" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">＋新增</button>
+<button id="btnMoreGroups" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">更多...</button>
+</div>
+</div>
+<div id="groupChips" class="flex flex-wrap gap-1.5"></div>
+<div class="flex flex-wrap items-center gap-2">
+<button id="btnRecGroups" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 hover:bg-violet-100 transition">✨ 更多推薦tags</button>
+</div>
+<div id="recGroupsPanel" class="hidden p-2.5 rounded-xl bg-violet-50/70 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800/60 space-y-2">
+<div class="text-[11px] text-violet-700 dark:text-violet-300 font-medium">更多推薦tags（點選即可勾選或新增）：</div>
+<div id="recGroupsList" class="flex flex-wrap gap-1.5"></div>
+<div>
+<button id="btnRecSelectAllGroups" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition">全選</button>
+</div>
+</div>
+<!-- 已選團體排序面板 -->
+<div id="selectedGroupsOrderPanel" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">已選團體排序（點 ← / → 調整輸出次序）：</span>
+<button id="btnSaveGroupOrder" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 hover:bg-amber-100 transition">
+設為默認次序
+</button>
+</div>
+<div id="selectedGroupsOrderList" class="flex flex-wrap gap-1.5"></div>
+</div>
+</div>
+
+<!-- 6. 成員 Tag（放在團體 / CP 名 Tag 之後） -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h2 class="text-sm font-bold">6. 成員 Tag（可多選）</h2>
+<div class="flex items-center gap-1.5 shrink-0">
+<button id="btnOpenAddMember" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">＋新增</button>
+<button id="btnMoreMembers" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">更多...</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-1.5">
+<div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg">
+<button id="btnMemberModeTwoLine" type="button" data-member-mode="twoLine" class="px-2 py-1 rounded-md text-[11px] font-medium transition">
+英/原文分兩行
+</button>
+<button id="btnMemberModePerMember" type="button" data-member-mode="perMemberLine" class="px-2 py-1 rounded-md text-[11px] font-medium transition">
+每位成員一行
+</button>
+<button id="btnMemberModeOneLine" type="button" data-member-mode="oneLine" class="px-2 py-1 rounded-md text-[11px] font-medium transition">
+所有tags同一行
+</button>
+</div>
+</div>
+
+<div id="memberChips" class="flex flex-wrap gap-1.5"></div>
+<div class="flex flex-wrap items-center gap-2">
+<button id="btnSelectAllGroupMembers" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition">全選</button>
+<button id="btnRecMembers" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 hover:bg-violet-100 transition">✨ 更多推薦tags</button>
+</div>
+
+<div id="recMembersPanel" class="hidden p-2.5 rounded-xl bg-violet-50/70 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800/60 space-y-2">
+<div class="text-[11px] text-violet-700 dark:text-violet-300 font-medium">更多推薦tags（點選即可勾選或新增）：</div>
+<div id="recMembersList" class="flex flex-wrap gap-1.5"></div>
+<div>
+<button id="btnRecSelectAllMembers" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition">全選</button>
+</div>
+</div>
+
+<!-- 已選成員排序面板（可改變輸出排序） -->
+<div id="selectedMembersOrderPanel" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">已選成員排序（點 ← / → 調整輸出次序）：</span>
+<button id="btnSaveMemberOrder" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 hover:bg-amber-100 transition">
+設為默認次序
+</button>
+</div>
+<div id="selectedMembersOrderList" class="flex flex-wrap gap-1.5"></div>
+</div>
+</div>
+
+<!-- 7. 活動相關 Tag（放在其他 Tag 上方） -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h2 class="text-sm font-bold">7. 活動相關 Tag（可多選）</h2>
+<div class="flex items-center gap-1.5 shrink-0">
+<button id="btnOpenAddEventTag" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">＋新增</button>
+<button id="btnMoreEventTags" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">更多...</button>
+</div>
+</div>
+<div id="eventTagChips" class="flex flex-wrap gap-1.5"></div>
+<div class="flex flex-wrap items-center gap-2">
+<button id="btnRecEventTags" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 hover:bg-violet-100 transition">✨ 更多推薦tags</button>
+</div>
+<div id="recEventTagsPanel" class="hidden p-2.5 rounded-xl bg-violet-50/70 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800/60 space-y-2">
+<div class="text-[11px] text-violet-700 dark:text-violet-300 font-medium">更多推薦tags（點選即可勾選或新增）：</div>
+<div id="recEventTagsList" class="flex flex-wrap gap-1.5"></div>
+<div>
+<button id="btnRecSelectAllEventTags" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition">全選</button>
+</div>
+</div>
+<!-- 已選活動相關 Tag 排序面板 -->
+<div id="selectedEventTagsOrderPanel" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">已選活動相關 Tag 排序（點 ← / → 調整輸出次序）：</span>
+<button id="btnSaveEventTagOrder" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 hover:bg-amber-100 transition">
+設為默認次序
+</button>
+</div>
+<div id="selectedEventTagsOrderList" class="flex flex-wrap gap-1.5"></div>
+</div>
+</div>
+
+<!-- 8. 其他 Tag -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h2 class="text-sm font-bold">8. 其他 Tag（可多選）</h2>
+<div class="flex items-center gap-1.5 shrink-0">
+<button id="btnOpenAddOther" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">＋新增</button>
+<button id="btnMoreOthers" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">更多...</button>
+</div>
+</div>
+<div id="otherChips" class="flex flex-wrap gap-1.5"></div>
+<div class="flex flex-wrap items-center gap-2">
+<button id="btnRecOthers" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 hover:bg-violet-100 transition">✨ 更多推薦tags</button>
+</div>
+<div id="recOthersPanel" class="hidden p-2.5 rounded-xl bg-violet-50/70 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800/60 space-y-2">
+<div class="text-[11px] text-violet-700 dark:text-violet-300 font-medium">更多推薦tags（點選即可勾選或新增）：</div>
+<div id="recOthersList" class="flex flex-wrap gap-1.5"></div>
+<div>
+<button id="btnRecSelectAllOthers" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 transition">全選</button>
+</div>
+</div>
+<!-- 已選其他 Tag 排序面板 -->
+<div id="selectedOthersOrderPanel" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">已選其他 Tag 排序（點 ← / → 調整輸出次序）：</span>
+<button id="btnSaveOtherOrder" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 hover:bg-amber-100 transition">
+設為默認次序
+</button>
+</div>
+<div id="selectedOthersOrderList" class="flex flex-wrap gap-1.5"></div>
+</div>
+</div>
+
+<!-- 9. 貼文格式（自定義排列） -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h2 class="text-sm font-bold">9. 貼文格式（自定義排列）</h2>
+<div class="flex items-center gap-1.5">
+<button id="btnSavePostLayout" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 hover:bg-amber-100 transition">
+設為默認順序
+</button>
+<button id="btnResetPostLayout" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+↺ 重設預設格式
+</button>
+</div>
+</div>
+<div id="postLayoutList" class="space-y-1.5"></div>
+</div>
+</div>
+
+<!-- 右側預覽與工具區 -->
+<div class="lg:col-span-5 space-y-4">
+<div class="lg:sticky lg:top-20 space-y-4">
+<!-- 貼文即時預覽卡片 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<div class="flex items-center justify-between gap-2">
+<h2 class="text-sm font-bold">📋 貼文預覽</h2>
+<span id="charCount" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">0 字元</span>
+</div>
+<textarea id="outputPreview" rows="10" readonly placeholder="在此即時預覽組裝好的貼文..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+<div class="flex gap-2">
+<button id="btnCopyPost" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition shadow-sm">
+📄 複製貼文
+</button>
+<button id="btnSaveHistory" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+💾 存紀錄
+</button>
+</div>
+</div>
+
+<!-- 字體對照小卡（統一以 2027 SEOUL Concert 顯示，可新增與刪除） -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+<div class="flex items-center justify-between gap-2">
+<h3 class="text-xs font-bold text-slate-700 dark:text-slate-200">✦ 字體對照</h3>
+<button id="btnToggleAddFont" type="button" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300 hover:bg-brand-100 transition">
+＋ 新增字體
+</button>
+</div>
+<!-- 新增自訂字體表單 -->
+<div id="addFontPanel" class="hidden p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
+<p class="text-[11px] text-slate-500 dark:text-slate-400">
+在其他字體網站輸入 <code class="px-1 rounded bg-slate-200 dark:bg-slate-700">A-Z</code>、<code class="px-1 rounded bg-slate-200 dark:bg-slate-700">a-z</code>（可選填 <code class="px-1 rounded bg-slate-200 dark:bg-slate-700">0-9</code>），複製轉換後結果貼到下方：
+</p>
+<input id="inputNewFontName" type="text" placeholder="字體名稱（例如：可愛圓體）" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+<input id="inputNewFontUpper" type="text" placeholder="貼上 26 個大寫字母（ABCDEFGHIJKLMNOPQRSTUVWXYZ 轉換後）" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+<input id="inputNewFontLower" type="text" placeholder="貼上 26 個小寫字母（abcdefghijklmnopqrstuvwxyz 轉換後，選填）" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+<input id="inputNewFontDigits" type="text" placeholder="貼上 10 個數字（0123456789 轉換後，選填）" class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2.5 py-1.5" />
+<div class="flex justify-end gap-1.5">
+<button id="btnCancelAddFont" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700">取消</button>
+<button id="btnSaveNewFont" type="button" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-semibold">儲存字體</button>
+</div>
+</div>
+<div id="fontReferenceList" class="grid grid-cols-1 gap-1.5 text-xs"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== 頁面 2：歷史紀錄（全部已儲存） ==================== -->
+<section id="viewHistory" class="hidden space-y-4">
+<div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<h2 class="text-base font-bold">🕒 歷史紀錄（全部已儲存）</h2>
+<p class="text-xs text-slate-500">點擊「套用到撰寫頁」可將該則貼文的所有選項與內容載入並跳回撰寫頁。</p>
+</div>
+<button id="btnClearHistory" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">
+清空歷史紀錄
+</button>
+</div>
+<div id="historyList" class="space-y-3"></div>
+</div>
+</section>
+
+<!-- ==================== 頁面 3：AI 自動生成 Tag ==================== -->
+<section id="viewAi" class="hidden space-y-4">
+<!-- AI 子分頁切換（API Key 設定 / 手動問 AI） -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="segmented-nav" style="width: 100%; max-width: 360px;">
+<button id="aiSubTabApi" type="button" class="flex-1 bg-white text-brand-600 shadow-sm">
+🔑 API Key 設定
+</button>
+<button id="aiSubTabManual" type="button" class="flex-1">
+📋 手動問 AI
+</button>
+</div>
+</div>
+
+<!-- 子分頁 1：API Key 設定與自動搜尋 -->
+<div id="aiPanelApi" class="space-y-4">
+<!-- AI 設定卡片 -->
+<div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+<div>
+<h2 class="text-base font-bold">⚙️ AI 設定（OpenRouter / Gemini Canvas 免 Key）</h2>
+<p class="text-xs text-slate-500 mt-0.5">貼上 OpenRouter Key（<code>sk-or-...</code>）走 OpenRouter；若於 Gemini Canvas 環境留空即會自動免 Key 代連；填入後會自動記憶於本機瀏覽器 <code>localStorage</code>。</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+<div>
+<label class="block text-[11px] font-semibold text-slate-500 mb-1">API Key（OpenRouter / 留空走 Canvas）</label>
+<div class="flex gap-1.5">
+<input id="aiApiKey" type="password" placeholder="貼上 sk-or-v1-...（Gemini Canvas 可留空）" class="flex-1 min-w-0 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs" />
+<button id="btnToggleAiKeyVis" type="button" title="顯示/隱藏金鑰" class="px-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-slate-800 shrink-0">👁</button>
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-semibold text-slate-500 mb-1">模型 (Model)</label>
+<select id="aiModelSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs"></select>
+</div>
+</div>
+<div id="aiCustomModelWrap" class="hidden">
+<label class="block text-[11px] font-semibold text-slate-500 mb-1">自訂模型 ID</label>
+<input id="aiCustomModelInput" type="text" placeholder="例如：x-ai/grok-4.3" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs" />
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+<label class="inline-flex items-center gap-1.5 text-xs cursor-pointer">
+<input id="aiWebSearch" type="checkbox" checked />
+<span>啟用即時網路搜尋（OpenRouter <code>openrouter:web_search</code>）</span>
+</label>
+<button id="btnSaveAiSettings" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition shrink-0">💾 儲存設定</button>
+</div>
+</div>
+
+<div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+<div>
+<h2 class="text-base font-bold">✨ AI 自動生成 Tag（依據 X / Twitter 真實貼文）</h2>
+<p class="text-xs text-slate-500 mt-1">
+輸入團體、成員、CP 或活動名字，AI 會搜尋 X（<code>x.com</code> / <code>twitter.com</code>）真實貼文並整理常用 Hashtag，禁止捏造。輸入活動名字時會一併搜尋參與的團體與成員。
+</p>
+</div>
+
+<div class="flex flex-col sm:flex-row gap-2">
+<input id="inputAiKeyword" type="text" placeholder="輸入團體 / CP / 成員 / 活動名字..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+<button id="btnAiSearch" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition shrink-0">
+🔍 搜尋並生成
+</button>
+</div>
+
+<!-- 生成項目勾選 -->
+<div class="flex flex-wrap items-center gap-3 text-xs pt-1">
+<span class="font-semibold text-slate-500">生成項目：</span>
+<label class="inline-flex items-center gap-1.5 cursor-pointer">
+<input id="aiOptGroups" type="checkbox" checked class="rounded text-brand-600 focus:ring-brand-500" />
+<span>團體 / CP 名 Tag</span>
+</label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer">
+<input id="aiOptMembers" type="checkbox" checked class="rounded text-brand-600 focus:ring-brand-500" />
+<span>成員 Tag（英/原文名）</span>
+</label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer">
+<input id="aiOptEvents" type="checkbox" checked class="rounded text-brand-600 focus:ring-brand-500" />
+<span>活動名字</span>
+</label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer">
+<input id="aiOptEventTags" type="checkbox" checked class="rounded text-brand-600 focus:ring-brand-500" />
+<span>活動相關 Tag</span>
+</label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer">
+<input id="aiOptOthers" type="checkbox" checked class="rounded text-brand-600 focus:ring-brand-500" />
+<span>其他 Tag</span>
+</label>
+</div>
+
+<div id="aiStatus" class="hidden text-xs px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"></div>
+</div>
+</div>
+
+<!-- 子分頁 2：手動問 AI（免 API Key 半自動流程） -->
+<div id="aiPanelManual" class="hidden space-y-4">
+<div class="bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+<div>
+<h2 class="text-base font-bold">📋 手動問 AI（免 API Key・一次生成完整 Tags）</h2>
+<p class="text-xs text-slate-500 mt-1">
+① 輸入關鍵字一鍵生成並複製 Prompt → ② 貼給 Gemini / ChatGPT 提問 → ③ 把 AI 回覆貼回下方 → ④ 點擊解析即可勾選匯入。
+</p>
+</div>
+
+<!-- 步驟 1：輸入與生成複製 Prompt -->
+<div class="space-y-2.5">
+<div class="flex flex-col sm:flex-row gap-2">
+<input id="inputManualAiKeyword" type="text" placeholder="輸入團體 / CP / 成員 / 活動名字（如 XLOV / GOT7 / BBFF2026）..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm" />
+<button id="btnGenerateCopyPrompt" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 transition shrink-0">
+✨ 一鍵生成並複製 Prompt
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs">
+<span class="font-semibold text-slate-500">要求輸出：</span>
+<label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="manualOptGroups" type="checkbox" checked /><span>團體 / CP 名</span></label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="manualOptMembers" type="checkbox" checked /><span>所有成員（中/英/原文）</span></label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="manualOptEvents" type="checkbox" checked /><span>活動與演唱會名稱</span></label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="manualOptEventTags" type="checkbox" checked /><span>活動相關 Tag</span></label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="manualOptOthers" type="checkbox" checked /><span>高熱度飯拍 Tag</span></label>
+</div>
+<div id="manualPromptWrap" class="hidden space-y-2">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="text-[11px] font-semibold text-slate-500">已生成的 Prompt（貼到 Gemini AI 提問即可）：</span>
+<button id="btnCopyManualPrompt" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">📋 再次複製 Prompt</button>
+</div>
+<textarea id="manualAiPromptBox" rows="5" readonly class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs leading-relaxed"></textarea>
+</div>
+</div>
+
+<!-- 步驟 3 & 4：貼回 AI 回覆並解析 -->
+<div class="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+<label class="block text-xs font-bold">貼上 AI 回覆內容（支援 JSON 或條列 #Hashtag）</label>
+<textarea id="inputManualAiReply" rows="6" placeholder="把 Gemini AI 回覆的 JSON（或整段回覆文字）直接貼在這裡..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs leading-relaxed"></textarea>
+<div class="flex flex-wrap gap-2">
+<button id="btnParseManualAi" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-violet-600 text-white hover:bg-violet-700 transition">
+📥 解析並預覽匯入
+</button>
+<button id="btnClearManualAiReply" type="button" class="px-4 py-2.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">
+🗑️ 清空回覆
+</button>
+</div>
+<div id="manualAiStatus" class="hidden text-xs px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"></div>
+</div>
+</div>
+</div>
+
+<!-- 共用搜尋 / 解析結果確認清單 -->
+<div id="aiResultCard" class="hidden bg-white dark:bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="text-sm font-bold">搜尋 / 解析結果確認清單</h3>
+<div class="flex flex-wrap items-center gap-2">
+<button id="btnAiRegenerateAll" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-50 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 transition">↻ 重新生成</button>
+<button id="btnAiSelectAll" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">全選 / 取消</button>
+<button id="btnAiDiscard" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">清空結果</button>
+</div>
+</div>
+<div id="aiSuggestionsBox" class="space-y-4"></div>
+<button id="btnAiConfirmAdd" type="button" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+✅ 確認新增已勾選的 Tag 到 App
+</button>
+</div>
+</section>
+</main>
+
+<!-- 二次確認彈窗 -->
+<div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+<div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 dark:border-slate-700 space-y-4">
+<h3 id="confirmModalTitle" class="text-base font-bold">請確認操作</h3>
+<p id="confirmModalMessage" class="text-sm text-slate-600 dark:text-slate-300"></p>
+<div class="flex justify-end gap-2">
+<button id="btnConfirmCancel" type="button" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">取消</button>
+<button id="btnConfirmOk" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">確定</button>
+</div>
+</div>
+</div>
+
+<!-- 編輯成員 Tag 彈窗 -->
+<div id="editMemberModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+<div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 dark:border-slate-700 space-y-3">
+<h3 class="text-base font-bold">編輯成員 Tag</h3>
+<div class="space-y-2 text-xs">
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">所屬團體（選填）</label>
+<div class="label-picker" data-picker-for="editMemberGroup" data-picker-type="groups" data-picker-placeholder="選擇已儲存的團體（選填）">
+<input id="editMemberGroup" type="hidden" />
+</div>
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">英文名</label>
+<input id="editMemberEn" type="text" placeholder="例如：#WUMUTI" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">原文名（韓/泰/日文，選填）</label>
+<input id="editMemberKo" type="text" placeholder="例如：#우무티" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">其他 Tag（空白分隔，選填）</label>
+<input id="editMemberExtra" type="text" placeholder="例如：#TAG1 #TAG2" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+</div>
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button id="btnEditMemberCancel" type="button" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">取消</button>
+<button id="btnEditMemberSave" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">儲存修改</button>
+</div>
+</div>
+</div>
+
+<!-- 更多... 彈出式清單彈窗 -->
+<div id="moreItemsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+<div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 shadow-xl border border-slate-200 dark:border-slate-700 space-y-3" style="max-height: 85vh; display: flex; flex-direction: column;">
+<div class="flex items-center justify-between gap-2">
+<h3 id="moreModalTitle" class="text-base font-bold">全部項目</h3>
+<button id="btnMoreModalClose" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">✕ 關閉</button>
+</div>
+<div id="moreModalSearchWrap" class="hidden">
+<input id="moreModalSearch" type="text" placeholder="🔍 搜尋關鍵字或關聯標籤..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500" />
+</div>
+<div id="moreModalList" class="space-y-2" style="overflow-y: auto; flex: 1 1 auto; min-height: 120px;"></div>
+</div>
+</div>
+
+<!-- 通用編輯項目彈窗（活動名字 / 副標題 / 團體 / 活動相關 Tag / 其他 Tag） -->
+<div id="editItemModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+<div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 dark:border-slate-700 space-y-3">
+<h3 id="editItemModalTitle" class="text-base font-bold">編輯項目</h3>
+<div class="space-y-2 text-xs">
+<div>
+<label id="editItemPrimaryLabel" class="block text-slate-500 dark:text-slate-400 mb-1">名稱</label>
+<input id="editItemPrimary" type="text" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+</div>
+<div id="editItemSecondaryWrap" class="hidden">
+<label id="editItemSecondaryLabel" class="block text-slate-500 dark:text-slate-400 mb-1">Tag（空白分隔）</label>
+<input id="editItemSecondary" type="text" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+</div>
+<div id="editItemLabelsWrap" class="hidden space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+<div class="text-[11px] font-semibold text-slate-500">關聯標記（僅可選已儲存項目，皆可留空）</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">關聯團體 tag</label>
+<div class="label-picker" data-picker-for="editItemGroupLabel" data-picker-type="groups" data-picker-placeholder="選擇已儲存的團體（選填）">
+<input id="editItemGroupLabel" type="hidden" />
+</div>
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">關聯成員 Tag</label>
+<div class="label-picker" data-picker-for="editItemMemberLabel" data-picker-type="members" data-picker-placeholder="選擇已儲存的成員（選填）">
+<input id="editItemMemberLabel" type="hidden" />
+</div>
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">關聯活動名字</label>
+<div class="label-picker" data-picker-for="editItemEventLabel" data-picker-type="events" data-picker-placeholder="選擇已儲存的活動名字（選填）">
+<input id="editItemEventLabel" type="hidden" />
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button id="btnEditItemCancel" type="button" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">取消</button>
+<button id="btnEditItemSave" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">儲存修改</button>
+</div>
+</div>
+</div>
+
+<!-- ＋新增 Tag 彈出視窗（團體 / 成員 / 活動相關 Tag / 其他 Tag） -->
+<div id="addTagModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+<div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200 dark:border-slate-700 space-y-3" style="max-height: 85vh; overflow-y: auto;">
+<div class="flex items-center justify-between gap-2">
+<h3 id="addTagModalTitle" class="text-base font-bold">新增 Tag</h3>
+<button id="btnAddTagCloseX" type="button" class="px-2 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800">✕</button>
+</div>
+
+<!-- 團體 / CP 名表單 -->
+<div id="addFormGroups" class="hidden space-y-2.5 text-xs">
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">團體 / CP 名稱</label>
+<input id="inputGroupName" type="text" placeholder="例如：XLOV / EmiBonnie" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">Tag（空白分隔，選填）</label>
+<input id="inputGroupTags" type="text" placeholder="如 #XLOV #엑스러브" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button type="button" data-close-add-modal="1" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">取消</button>
+<button id="btnAddGroup" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">＋ 確定新增</button>
+</div>
+</div>
+
+<!-- 成員表單 -->
+<div id="addFormMembers" class="hidden space-y-2.5 text-xs">
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">所屬團體（選填）</label>
+<div class="label-picker" data-picker-for="inputMemberGroup" data-picker-type="groups" data-picker-placeholder="選擇已儲存的團體（選填）">
+<input id="inputMemberGroup" type="hidden" />
+</div>
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">英文名</label>
+<input id="inputMemberEn" type="text" placeholder="如 #WUMUTI" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">原文名（韓/泰/日文，選填）</label>
+<input id="inputMemberKo" type="text" placeholder="如 #우무티" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">其他 Tag（空白分隔，選填）</label>
+<input id="inputMemberExtra" type="text" placeholder="其他 Tag (選填)" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button type="button" data-close-add-modal="1" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">取消</button>
+<button id="btnAddMember" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">＋ 確定新增</button>
+</div>
+</div>
+
+<!-- 活動相關 Tag 表單 -->
+<div id="addFormEventTags" class="hidden space-y-2.5 text-xs">
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">活動相關 Tag（可空白分隔多個）</label>
+<input id="inputEventTag" type="text" placeholder="如 #MAMA2026 #Serving_X" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+</div>
+<div class="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+<div class="text-[11px] font-semibold text-slate-500">關聯標記（僅可選已儲存項目，皆可留空）</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">關聯團體 tag</label>
+<div class="label-picker" data-picker-for="inputEventTagGroupLabel" data-picker-type="groups" data-picker-placeholder="選擇已儲存的團體（選填）">
+<input id="inputEventTagGroupLabel" type="hidden" />
+</div>
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">關聯成員 Tag</label>
+<div class="label-picker" data-picker-for="inputEventTagMemberLabel" data-picker-type="members" data-picker-placeholder="選擇已儲存的成員（選填）">
+<input id="inputEventTagMemberLabel" type="hidden" />
+</div>
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">關聯活動名字</label>
+<div class="label-picker" data-picker-for="inputEventTagEventLabel" data-picker-type="events" data-picker-placeholder="選擇已儲存的活動名字（選填）">
+<input id="inputEventTagEventLabel" type="hidden" />
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button type="button" data-close-add-modal="1" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">取消</button>
+<button id="btnAddEventTag" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">＋ 確定新增</button>
+</div>
+</div>
+
+<!-- 其他 Tag 表單 -->
+<div id="addFormOthers" class="hidden space-y-2.5 text-xs">
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">其他 Tag（可空白分隔多個）</label>
+<input id="inputOtherTag" type="text" placeholder="如 #fancam #직캠" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2" />
+</div>
+<div class="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+<div class="text-[11px] font-semibold text-slate-500">關聯標記（僅可選已儲存項目，皆可留空）</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">關聯團體 tag</label>
+<div class="label-picker" data-picker-for="inputOtherTagGroupLabel" data-picker-type="groups" data-picker-placeholder="選擇已儲存的團體（選填）">
+<input id="inputOtherTagGroupLabel" type="hidden" />
+</div>
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">關聯成員 Tag</label>
+<div class="label-picker" data-picker-for="inputOtherTagMemberLabel" data-picker-type="members" data-picker-placeholder="選擇已儲存的成員（選填）">
+<input id="inputOtherTagMemberLabel" type="hidden" />
+</div>
+</div>
+<div>
+<label class="block text-slate-500 dark:text-slate-400 mb-1">關聯活動名字</label>
+<div class="label-picker" data-picker-for="inputOtherTagEventLabel" data-picker-type="events" data-picker-placeholder="選擇已儲存的活動名字（選填）">
+<input id="inputOtherTagEventLabel" type="hidden" />
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button type="button" data-close-add-modal="1" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800">取消</button>
+<button id="btnAddOther" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">＋ 確定新增</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Toast 提示 -->
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-medium shadow-lg"></div>
+
+<script>
+// ---------- 常數與小工具 ----------
+const STORE_KEY = 'fancam_post_generator_store_v1';
+const LAST_USED_KEY = 'fancam_post_generator_last_used_v1';
+const HISTORY_KEY = 'fancam_post_generator_history_v1';
+
+const $ = (id) => document.getElementById(id);
+
+function generateId(prefix = 'id') {
+return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function normalizeTag(raw) {
+const t = (raw || '').trim();
+if (!t) return '';
+return t.startsWith('#') ? t : `#${t}`;
+}
+
+function getTodayYYMMDD() {
+const d = new Date();
+const yy = String(d.getFullYear()).slice(-2);
+const mm = String(d.getMonth() + 1).padStart(2, '0');
+const dd = String(d.getDate()).padStart(2, '0');
+return `${yy}${mm}${dd}`;
+}
+
+let toastTimer = null;
+function showToast(msg) {
+const el = $('toast');
+if (!el) return;
+el.textContent = msg;
+el.classList.remove('hidden');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+let confirmAction = null;
+function openConfirmModal(title, message, onConfirm, okText = '確定') {
+const modal = $('confirmModal');
+if (!modal) return;
+if ($('confirmModalTitle')) $('confirmModalTitle').textContent = title;
+if ($('confirmModalMessage')) $('confirmModalMessage').textContent = message;
+if ($('btnConfirmOk')) $('btnConfirmOk').textContent = okText;
+confirmAction = onConfirm;
+modal.classList.remove('hidden');
+}
+
+function closeConfirmModal() {
+$('confirmModal')?.classList.add('hidden');
+confirmAction = null;
+}
+
+let editingMemberId = null;
+function openEditMemberModal(member) {
+if (!member) return;
+editingMemberId = member.id;
+if ($('editMemberEn')) $('editMemberEn').value = member.en || '';
+if ($('editMemberKo')) $('editMemberKo').value = member.ko || '';
+if ($('editMemberExtra')) $('editMemberExtra').value = (member.extra || []).join(' ');
+refreshLabelPickers();
+setLabelPickerValue('editMemberGroup', member.group || '');
+$('editMemberModal')?.classList.remove('hidden');
+}
+
+function closeEditMemberModal() {
+closeAllLabelPickers();
+$('editMemberModal')?.classList.add('hidden');
+editingMemberId = null;
+}
+
+// ---------- 特殊字體轉換（Glyphy Twitter Fonts 頭 30 種字體 + 自訂字體） ----------
+const BASE_FONTS = [
+{ id: 'normal', name: '預設字體', type: 'builtin' },
+{ id: 'hooky', name: 'Hooky', type: 'map', upper: '𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ', lower: '𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫', digit: '𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡' },
+{ id: 'mono', name: 'Mono', type: 'range', upper: 0x1F130, lower: 0x1F130, digit: null },
+{ id: 'chroma', name: 'Chroma', type: 'range', upper: 0x1F170, lower: 0x1F170, digit: null },
+{ id: 'classic', name: 'Classic', type: 'range', upper: 0x1D400, lower: 0x1D41A, digit: 0x1D7CE },
+{ id: 'dapper', name: 'Dapper', type: 'map', upper: '𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍', lower: '𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧', digit: '0123456789' },
+{ id: 'medieval', name: 'Medieval Times', type: 'map', upper: '𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ', lower: '𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷', digit: '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗' },
+{ id: 'theNorth', name: 'The North', type: 'range', upper: 0x1D56C, lower: 0x1D586, digit: 0x1D7CE },
+{ id: 'vintage', name: 'Vintage', type: 'range', upper: 0x1D468, lower: 0x1D482, digit: 0x1D7CE },
+{ id: 'modern', name: 'Modern', type: 'range', upper: 0x1D5D4, lower: 0x1D5EE, digit: 0x1D7EC },
+{ id: 'chic', name: 'Chic', type: 'range', upper: 0x1D608, lower: 0x1D622, digit: 0x1D7E2 },
+{ id: 'swanky', name: 'Swanky', type: 'range', upper: 0x1D63C, lower: 0x1D656, digit: 0x1D7EC },
+{ id: 'fancy', name: 'Fancy', type: 'map', upper: '𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵', lower: '𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏', digit: '0123456789' },
+{ id: 'fancyLoud', name: 'Fancy and Loud', type: 'range', upper: 0x1D4D0, lower: 0x1D4EA, digit: 0x1D7CE },
+{ id: 'lilCaps', name: 'Lil Caps Lock', type: 'map', upper: 'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ', lower: 'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ', digit: '0123456789' },
+{ id: 'upTop', name: 'Up Top', type: 'map', upper: 'ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᵠᴿˢᵀᵁⱽᵂˣʸᶻ', lower: 'ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖᵠʳˢᵗᵘᵛʷˣʸᶻ', digit: '⁰¹²³⁴⁵⁶⁷⁸⁹' },
+{ id: 'watchOut', name: 'Watch Out', type: 'alternate', upperA: 'ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᵠᴿˢᵀᵁⱽᵂˣʸᶻ', lowerA: 'ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖᵠʳˢᵗᵘᵛʷˣʸᶻ', upperB: 'ₐBCDₑFGₕᵢⱼₖₗₘₙₒₚQᵣₛₜᵤᵥWₓYZ', lowerB: 'ₐbcdₑfgₕᵢⱼₖₗₘₙₒₚqᵣₛₜᵤᵥwₓyz', digitA: '⁰¹²³⁴⁵⁶⁷⁸⁹', digitB: '₀₁₂₃₄₅₆₇₈₉' },
+{ id: 'silicon', name: 'Silicon', type: 'range', upper: 0x1D670, lower: 0x1D68A, digit: 0x1D7F6 },
+{ id: 'aesthetic', name: 'Aesthetic', type: 'range', upper: 0xFF21, lower: 0xFF41, digit: 0xFF10 },
+{ id: 'darkBubbles', name: 'Dark Bubbles', type: 'map', upper: '🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩', lower: '🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩', digit: '⓿❶❷❸❹❺❻❼❽❾' },
+{ id: 'bubbles', name: 'Bubbles', type: 'map', upper: 'ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ', lower: 'ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ', digit: '⓪①②③④⑤⑥⑦⑧⑨' },
+{ id: 'cream', name: 'C.R.E.A.M.', type: 'map', upper: '₳฿₵ĐɆ₣₲ⱧłJ₭Ⱡ₥₦Ø₱QⱤ₴₮ɄV₩ӾɎⱫ', lower: '₳฿₵ĐɆ₣₲ⱧłJ₭Ⱡ₥₦Ø₱QⱤ₴₮ɄV₩ӾɎⱫ', digit: '0123456789' },
+{ id: 'whiteTie', name: 'White Tie', type: 'alternateRange', upperA: 0x24B6, lowerA: 0x24B6, upperB: 0x1F170, lowerB: 0x1F170, digitA: '⓪①②③④⑤⑥⑦⑧⑨', digitB: '⓿❶❷❸❹❺❻❼❽❾' },
+{ id: 'underhill', name: 'Underhill', type: 'combining', mark: '\u035F' },
+{ id: 'strike', name: 'Strike', type: 'combining', mark: '\u0336' },
+{ id: 'flipFlop', name: 'Flip Flop', type: 'reverseMap', upper: '∀qƆpƎℲפHIſʞ˥WNOԀQɹS┴∩ΛMX⅄Z', lower: 'ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz', digit: '0ƖᄅƐㄣϛ9ㄥ86' },
+{ id: 'palmistry', name: 'Palmistry', type: 'map', upper: 'ꍏ♭☾◗€Ϝ❡♄♗♪ϰ↳♔♫⊙ρ☭☈∫†☋✓ω⌘☿☡', lower: 'ꍏ♭☾◗€Ϝ❡♄♗♪ϰ↳♔♫⊙ρ☭☈∫†☋✓ω⌘☿☡', digit: '0123456789' },
+{ id: 'sousCheffe', name: 'Sous Cheffe', type: 'map', upper: 'ልጌርዕቿቻኗዘጎጋጕረጠክዐየዒዪነፕሁሀሠሸሃጊ', lower: 'ልጌርዕቿቻኗዘጎጋጕረጠክዐየዒዪነፕሁሀሠሸሃጊ', digit: '0123456789' },
+{ id: 'frizzle', name: 'Frizzle', type: 'map', upper: 'ǟɮƈɖɛʄɢɦɨʝӄʟʍռօքզʀֆȶʊʋաӼʏʐ', lower: 'ǟɮƈɖɛʄɢɦɨʝӄʟʍռօքզʀֆȶʊʋաӼʏʐ', digit: '0123456789' },
+{ id: 'iSeeEw', name: 'I See Ew', type: 'map', upper: 'ꍏ乃₵Ɖꍟ千ꁅꍩꙆﾌк↳爪Ո⊙թҨՐᔑፕՄᐯ山ӾሃȤ', lower: 'ꍏ乃₵Ɖꍟ千ꁅꍩꙆﾌк↳爪Ո⊙թҨՐᔑፕՄᐯ山ӾሃȤ', digit: '0123456789' },
+{ id: 'slashes', name: 'Slashes', type: 'combining', mark: '\u0338' },
+{ id: 'posterSerifCaps', name: 'Poster Serif Caps', type: 'map', upper: '𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙', lower: 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ', digit: '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗' },
+{ id: 'posterSansCaps', name: 'Poster Sans Caps', type: 'map', upper: '𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭', lower: 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ', digit: '𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵' },
+{ id: 'outlineSmallCaps', name: 'Outline Small Caps', type: 'map', upper: '𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ', lower: 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ', digit: '𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡' },
+{ id: 'swashItalic', name: 'Swash Italic', type: 'map', upper: '𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵', lower: '𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧', digit: '0123456789' },
+{ id: 'royalScriptMix', name: 'Royal Script Mix', type: 'map', upper: '𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩', lower: '𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳', digit: '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗' },
+{ id: 'serifCursive', name: 'Serif & Cursive', type: 'map', upper: '𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙', lower: '𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏', digit: '𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗' },
+{ id: 'softFairy', name: 'Soft Fairy', type: 'map', upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower: 'αв¢∂єfɢнιנкℓмиσρqяѕтυνωχуz', digit: '0123456789' },
+{ id: 'cleanSans', name: 'Clean Sans', type: 'range', upper: 0x1D5A0, lower: 0x1D5BA, digit: 0x1D7E2 },
+];
+
+function shiftChar(ch, upperStart, lowerStart, digitStart) {
+const code = ch.charCodeAt(0);
+if (upperStart && code >= 65 && code <= 90) return String.fromCodePoint(upperStart + (code - 65));
+if (lowerStart && code >= 97 && code <= 122) return String.fromCodePoint(lowerStart + (code - 97));
+if (digitStart && code >= 48 && code <= 57) return String.fromCodePoint(digitStart + (code - 48));
+return ch;
+}
+
+function getAllFonts() {
+const hidden = new Set(store.hiddenFontIds || []);
+const builtins = BASE_FONTS.filter((f) => f.id === 'normal' || !hidden.has(f.id));
+const customs = Array.isArray(store.customFonts) ? store.customFonts : [];
+return [...builtins, ...customs];
+}
+
+function applyFontStyle(text, fontId) {
+if (!text || fontId === 'normal') return text || '';
+const font = getAllFonts().find((f) => f.id === fontId);
+if (!font) return text;
+if (font.type === 'range') {
+return [...text].map((ch) => shiftChar(ch, font.upper, font.lower, font.digit)).join('');
+}
+if (font.type === 'combining') {
+return [...text].map((ch) => (/\s/.test(ch) ? ch : ch + font.mark)).join('');
+}
+if (font.type === 'alternate') {
+const upA = [...font.upperA];
+const loA = [...font.lowerA];
+const upB = [...font.upperB];
+const loB = [...font.lowerB];
+const dgA = font.digitA ? [...font.digitA] : null;
+const dgB = font.digitB ? [...font.digitB] : null;
+let idx = 0;
+return [...text].map((ch) => {
+const code = ch.charCodeAt(0);
+const useA = idx % 2 === 0;
+if (code >= 65 && code <= 90) { idx++; return (useA ? upA : upB)[code - 65] || ch; }
+if (code >= 97 && code <= 122) { idx++; return (useA ? loA : loB)[code - 97] || ch; }
+if (dgA && dgB && code >= 48 && code <= 57) { idx++; return (useA ? dgA : dgB)[code - 48] || ch; }
+return ch;
+}).join('');
+}
+if (font.type === 'alternateRange') {
+const dgA = font.digitA ? [...font.digitA] : null;
+const dgB = font.digitB ? [...font.digitB] : null;
+let idx = 0;
+return [...text].map((ch) => {
+const code = ch.charCodeAt(0);
+const isLetter = (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+const isDigit = code >= 48 && code <= 57;
+if (!isLetter && !(isDigit && dgA && dgB)) return ch;
+const useA = idx % 2 === 0;
+idx++;
+if (isDigit && dgA && dgB) return (useA ? dgA : dgB)[code - 48] || ch;
+return shiftChar(ch, useA ? font.upperA : font.upperB, useA ? font.lowerA : font.lowerB, null);
+}).join('');
+}
+if (font.type === 'map' || font.type === 'reverseMap') {
+const up = [...(font.upper || 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')];
+const lo = [...(font.lower || font.upper || 'abcdefghijklmnopqrstuvwxyz')];
+const dg = [...(font.digit || '0123456789')];
+const chars = [...text].map((ch) => {
+const code = ch.charCodeAt(0);
+if (code >= 65 && code <= 90) return up[code - 65] || ch;
+if (code >= 97 && code <= 122) return lo[code - 97] || ch;
+if (code >= 48 && code <= 57) return dg[code - 48] || ch;
+return ch;
+});
+return font.type === 'reverseMap' ? chars.reverse().join('') : chars.join('');
+}
+return text;
+}
+
+// ---------- 預設貼文格式與資料結構 ----------
+const DEFAULT_POST_LAYOUT = [
+{ id: 'event', label: '活動名字', enabled: true, gap: 'newline' },
+{ id: 'date', label: '日期', enabled: true, gap: 'newline' },
+{ id: 'part', label: '副標題', enabled: true, gap: 'newline' },
+{ id: 'content', label: '內容 / 曲目', enabled: true, gap: 'blank' },
+{ id: 'groups', label: '團體 / CP 名 Tag', enabled: true, gap: 'newline' },
+{ id: 'members', label: '成員 Tag', enabled: true, gap: 'newline' },
+{ id: 'eventTags', label: '活動相關 Tag', enabled: true, gap: 'newline' },
+{ id: 'others', label: '其他 Tag', enabled: true, gap: 'newline' },
+];
+
+function ensureLayoutItems(layout) {
+const validMap = new Map(DEFAULT_POST_LAYOUT.map((d) => [d.id, d]));
+const labelToId = new Map(DEFAULT_POST_LAYOUT.map((d) => [d.label, d.id]));
+labelToId.set('Part', 'part');
+labelToId.set('活動名字 (Event Name)', 'event');
+labelToId.set('日期 (Date)', 'date');
+const seen = new Set();
+const result = [];
+if (Array.isArray(layout)) {
+layout.forEach((x) => {
+if (!x) return;
+const resolvedId = x.id || x.key || labelToId.get(x.label);
+if (!resolvedId || !validMap.has(resolvedId) || seen.has(resolvedId)) return;
+seen.add(resolvedId);
+const def = validMap.get(resolvedId);
+result.push({
+id: resolvedId,
+label: def.label,
+enabled: x.enabled !== undefined ? !!x.enabled : def.enabled,
+gap: x.gap === 'blank' ? 'blank' : (x.gap === 'newline' ? 'newline' : def.gap),
+});
+});
+}
+DEFAULT_POST_LAYOUT.forEach((def) => {
+if (!seen.has(def.id)) {
+seen.add(def.id);
+result.push({ ...def });
+}
+});
+return result;
+}
+
+function defaultStore() {
+return {
+theme: 'light',
+events: [],
+groups: [],
+eventTags: [],
+others: [],
+members: [],
+parts: [],
+groupOrder: [],
+memberOrder: [],
+eventTagOrder: [],
+otherOrder: [],
+memberDisplayMode: 'twoLine',
+customFonts: [],
+hiddenFontIds: [],
+postLayout: JSON.parse(JSON.stringify(DEFAULT_POST_LAYOUT)),
+defaultPostLayout: JSON.parse(JSON.stringify(DEFAULT_POST_LAYOUT)),
+};
+}
+
+function loadStore() {
+try {
+const raw = localStorage.getItem(STORE_KEY);
+if (!raw) return defaultStore();
+const parsed = JSON.parse(raw);
+const cleanPostLayout = ensureLayoutItems(parsed.postLayout || DEFAULT_POST_LAYOUT);
+const cleanDefaultLayout = ensureLayoutItems(parsed.defaultPostLayout || DEFAULT_POST_LAYOUT);
+const loaded = {
+...defaultStore(),
+...parsed,
+events: Array.isArray(parsed.events) ? parsed.events : [],
+groups: Array.isArray(parsed.groups) ? parsed.groups : [],
+eventTags: Array.isArray(parsed.eventTags) ? parsed.eventTags : [],
+others: Array.isArray(parsed.others) ? parsed.others : [],
+members: Array.isArray(parsed.members) ? parsed.members : [],
+parts: Array.isArray(parsed.parts) ? parsed.parts : [],
+groupOrder: Array.isArray(parsed.groupOrder) ? parsed.groupOrder : [],
+memberOrder: Array.isArray(parsed.memberOrder) ? parsed.memberOrder : [],
+eventTagOrder: Array.isArray(parsed.eventTagOrder) ? parsed.eventTagOrder : [],
+otherOrder: Array.isArray(parsed.otherOrder) ? parsed.otherOrder : [],
+customFonts: Array.isArray(parsed.customFonts) ? parsed.customFonts : [],
+hiddenFontIds: Array.isArray(parsed.hiddenFontIds) ? parsed.hiddenFontIds : [],
+postLayout: cleanPostLayout,
+defaultPostLayout: cleanDefaultLayout,
+};
+if ((Array.isArray(parsed.postLayout) && parsed.postLayout.length !== cleanPostLayout.length) ||
+(Array.isArray(parsed.defaultPostLayout) && parsed.defaultPostLayout.length !== cleanDefaultLayout.length)) {
+try { localStorage.setItem(STORE_KEY, JSON.stringify(loaded)); } catch (_) {}
+}
+return loaded;
+} catch (e) {
+return defaultStore();
+}
+}
+
+function extractDatesFromText(text) {
+const results = [];
+const src = String(text || '');
+const add = (yy, mm, dd) => {
+const m = parseInt(mm, 10);
+const d = parseInt(dd, 10);
+if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+const val = `${yy}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}`;
+if (!results.includes(val)) results.push(val);
+}
+};
+let m;
+const reFull = /(?:20)?(\d{2})[-./](\d{1,2})[-./](\d{1,2})/g;
+while ((m = reFull.exec(src)) !== null) add(m[1], m[2], m[3]);
+const reCompact8 = /\b20(\d{2})(\d{2})(\d{2})\b/g;
+while ((m = reCompact8.exec(src)) !== null) add(m[1], m[2], m[3]);
+const reCompact6 = /\b(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\b/g;
+while ((m = reCompact6.exec(src)) !== null) add(m[1], m[2], m[3]);
+return results;
+}
+
+function getSuggestedDates() {
+const today = getTodayYYMMDD();
+const sources = [
+$('inputEvent')?.value || '',
+$('inputPart')?.value || '',
+$('inputContent')?.value || '',
+...(store.events || []).slice(0, 6).map((e) => e.name || ''),
+];
+const found = [];
+sources.forEach((s) => {
+extractDatesFromText(s).forEach((d) => {
+if (d !== today && !found.includes(d)) found.push(d);
+});
+});
+return found.slice(0, 2);
+}
+
+function saveStore() {
+try {
+localStorage.setItem(STORE_KEY, JSON.stringify(store));
+} catch (e) {}
+}
+
+let store = loadStore();
+
+const state = {
+selectedGroupIds: new Set(),
+selectedMemberIds: new Set(),
+selectedEventTagIds: new Set(),
+selectedOtherIds: new Set(),
+sessionOrder: {
+groupOrder: null,
+memberOrder: null,
+eventTagOrder: null,
+otherOrder: null,
+},
+recSelected: {
+groups: new Set(),
+members: new Set(),
+eventTags: new Set(),
+others: new Set(),
+},
+showRecentEvents: false,
+showRecentEventTags: false,
+showRecentOthers: false,
+showAllMembers: false,
+memberSearchQuery: '',
+};
+
+let lastAiKeyword = '';
+let aiSuggestions = { groups: [], members: [], events: [], eventTags: [], others: [] };
+let lastAiEventKeyword = '';
+let lastAiEventNames = [];
+let recommendedTags = { groups: [], members: [], eventTags: [], others: [] };
+let mainVisible = { groups: new Set(), members: new Set(), eventTags: new Set(), others: new Set() };
+let isLoadingRecTags = false;
+
+function getSelectedGroupNameSet() {
+const names = new Set(
+store.groups.filter((g) => state.selectedGroupIds.has(g.id)).map((g) => (g.name || '').toLowerCase()).filter(Boolean)
+);
+state.recSelected.groups.forEach((name) => {
+const lower = String(name || '').trim().toLowerCase();
+if (lower) names.add(lower);
+});
+return names;
+}
+
+function recommendTagsForEvent(eventName, targetCategory = null) {
+const panelMap = {
+groups: 'recGroupsPanel',
+members: 'recMembersPanel',
+eventTags: 'recEventTagsPanel',
+others: 'recOthersPanel',
+};
+if (targetCategory && panelMap[targetCategory]) {
+const targetPanel = $(panelMap[targetCategory]);
+if (targetPanel && !targetPanel.classList.contains('hidden')) {
+targetPanel.classList.add('hidden');
+return;
+}
+}
+
+const ev = String(eventName !== undefined ? eventName : ($('inputEvent')?.value || '')).trim();
+const part = ($('inputPart')?.value || '').trim();
+const content = ($('inputContent')?.value || '').trim();
+const combined = [ev, part, content].filter(Boolean).join(' ');
+
+if (targetCategory && panelMap[targetCategory]) {
+$(panelMap[targetCategory])?.classList.remove('hidden');
+} else {
+Object.values(panelMap).forEach((id) => $(id)?.classList.remove('hidden'));
+}
+
+const selectedGroups = (store.groups || []).filter((g) => state.selectedGroupIds.has(g.id)).map((g) => (g.name || '').toLowerCase()).filter(Boolean);
+const selectedMembers = (store.members || []).filter((m) => state.selectedMemberIds.has(m.id)).map((m) => [m.en, m.ko].filter(Boolean).join(' ').toLowerCase()).filter(Boolean);
+
+// 1. 本機 RegEx 擷取關鍵詞與現有 #Hashtag
+const rawTokens = combined.toLowerCase().split(/[\s<>\[\]()\-_/.,!?:;'"「」『』【】]+/).filter((t) => t.length >= 2);
+const regexHashtags = [...new Set((combined.match(/#[^\s#]+/g) || []).map(normalizeTag).filter(Boolean))];
+const matchText = (txt) => {
+const lower = String(txt || '').toLowerCase();
+if (!lower) return false;
+if (rawTokens.some((t) => lower.includes(t))) return true;
+if (selectedGroups.some((g) => lower.includes(g))) return true;
+if (selectedMembers.some((m) => m.split(/\s+/).some((w) => w.length >= 2 && lower.includes(w)))) return true;
+return false;
+};
+
+// 2. 比對本機 Tag 庫 + 關聯標記 (groupLabel / memberLabel / eventLabel)
+const localGroups = (store.groups || []).filter((g) => matchText(g.name) || (g.tags || []).some(matchText)).map((g) => ({ name: g.name, tags: g.tags || [] }));
+const localMembers = (store.members || []).filter((m) => matchText(m.group) || matchText(m.en) || matchText(m.ko) || (m.extra || []).some(matchText)).map((m) => ({ group: m.group, en: m.en, ko: m.ko }));
+const matchTagItem = (item) => matchText(item.tag) || matchText(item.groupLabel) || matchText(item.memberLabel) || matchText(item.eventLabel);
+const localEventTags = [...new Set([...(store.eventTags || []).filter(matchTagItem).map((e) => e.tag), ...regexHashtags])];
+const localOthers = (store.others || []).filter(matchTagItem).map((o) => o.tag);
+
+// 3. 若本機無結果，嘗試讀取 365 天本機快取
+let finalRec = { groups: localGroups, members: localMembers, eventTags: localEventTags, others: localOthers };
+const localCount = localGroups.length + localMembers.length + localEventTags.length + localOthers.length;
+if (localCount === 0 && ev) {
+const cached = getAiCache(`rec:${ev.toLowerCase()}`);
+if (cached) finalRec = cached;
+} else if (ev && localCount > 0) {
+setAiCache(`rec:${ev.toLowerCase()}`, finalRec);
+}
+
+if (targetCategory) {
+recommendedTags[targetCategory] = finalRec[targetCategory] || [];
+state.recSelected[targetCategory] = new Set();
+} else {
+recommendedTags = finalRec;
+state.recSelected = { groups: new Set(), members: new Set(), eventTags: new Set(), others: new Set() };
+}
+renderRecommendedTags();
+const catItems = targetCategory ? (recommendedTags[targetCategory] || []) : Object.values(recommendedTags).flat();
+showToast(catItems.length > 0 ? `已載入更多推薦tags` : '本機 Tag 庫暫無更多推薦');
+}
+
+function renderRecommendedTags() {
+const renderEmpty = (box, text = '無更多推薦') => {
+if (box) box.innerHTML = `<span class="text-[11px] text-slate-400">${text}</span>`;
+};
+
+const renderRecCategory = ({ category, listId, selectAllBtnId, items, limit, getKey, getDedupKey, getLabel }) => {
+const box = $(listId);
+const selectAllBtn = $(selectAllBtnId);
+if (!box) return;
+box.innerHTML = '';
+const visibleSet = mainVisible[category] || new Set();
+const dedupedItems = (items || []).filter((raw) => !visibleSet.has(getDedupKey(raw)));
+const limitedItems = dedupedItems.slice(0, limit);
+if (limitedItems.length === 0) {
+if (selectAllBtn) selectAllBtn.classList.add('hidden');
+renderEmpty(box);
+return;
+}
+
+const recSet = state.recSelected[category];
+const isItemSelected = (raw) => recSet.has(getKey(raw));
+
+if (selectAllBtn) {
+selectAllBtn.classList.remove('hidden');
+const allSelected = limitedItems.every(isItemSelected);
+selectAllBtn.textContent = allSelected ? '取消全選' : '全選';
+selectAllBtn.onclick = () => {
+if (allSelected) {
+limitedItems.forEach((raw) => recSet.delete(getKey(raw)));
+showToast('已取消全選更多推薦tags');
+} else {
+limitedItems.forEach((raw) => recSet.add(getKey(raw)));
+showToast(`已全選 ${limitedItems.length} 筆更多推薦tags`);
+}
+renderRecommendedTags();
+if (category === 'groups') renderAllChips();
+buildPostText();
+};
+}
+
+limitedItems.forEach((raw) => {
+const key = getKey(raw);
+const active = recSet.has(key);
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.textContent = `${active ? '✓ ' : '＋ '}${getLabel(raw)}`;
+btn.className = active
+? 'px-2.5 py-1 rounded-full text-xs border chip-active transition'
+: 'px-2.5 py-1 rounded-full text-xs border border-violet-300 dark:border-violet-700 bg-white dark:bg-slate-800 text-violet-700 dark:text-violet-200 transition';
+btn.onclick = () => {
+if (recSet.has(key)) recSet.delete(key);
+else recSet.add(key);
+renderRecommendedTags();
+if (category === 'groups') renderAllChips();
+buildPostText();
+};
+box.appendChild(btn);
+});
+};
+
+renderRecCategory({
+category: 'groups',
+listId: 'recGroupsList',
+selectAllBtnId: 'btnRecSelectAllGroups',
+items: recommendedTags.groups || [],
+limit: 2,
+getKey: (g) => g.name || '',
+getDedupKey: (g) => (g.name || '').toLowerCase(),
+getLabel: (g) => {
+const tags = (g.tags || []).map(normalizeTag).filter(Boolean);
+return `${g.name}${tags.length ? ` (${tags.join(' ')})` : ''}`;
+},
+});
+
+renderRecCategory({
+category: 'members',
+listId: 'recMembersList',
+selectAllBtnId: 'btnRecSelectAllMembers',
+items: recommendedTags.members || [],
+limit: 4,
+getKey: (m) => [normalizeTag(m.en), normalizeTag(m.ko)].filter(Boolean).join('/'),
+getDedupKey: (m) => [normalizeTag(m.en), normalizeTag(m.ko)].filter(Boolean).join('/').toLowerCase(),
+getLabel: (m) => {
+const label = [normalizeTag(m.en), normalizeTag(m.ko)].filter(Boolean).join(' / ');
+return `${label}${m.group ? ` [${m.group}]` : ''}`;
+},
+});
+
+renderRecCategory({
+category: 'eventTags',
+listId: 'recEventTagsList',
+selectAllBtnId: 'btnRecSelectAllEventTags',
+items: recommendedTags.eventTags || [],
+limit: 2,
+getKey: (tag) => tag,
+getDedupKey: (tag) => String(tag || '').toLowerCase(),
+getLabel: (tag) => tag,
+});
+
+renderRecCategory({
+category: 'others',
+listId: 'recOthersList',
+selectAllBtnId: 'btnRecSelectAllOthers',
+items: recommendedTags.others || [],
+limit: 2,
+getKey: (tag) => tag,
+getDedupKey: (tag) => String(tag || '').toLowerCase(),
+getLabel: (tag) => tag,
+});
+}
+
+// ---------- 日間 / 夜間模式 ----------
+function applyTheme(theme) {
+const isDark = theme === 'dark';
+document.documentElement.classList.toggle('dark', isDark);
+const btn = $('btnThemeToggle');
+if (btn) btn.textContent = isDark ? '☀️ 日間' : '🌙 夜間';
+const metaTheme = $('metaThemeColor');
+if (metaTheme) metaTheme.setAttribute('content', isDark ? '#111827' : '#ffffff');
+const metaStatus = $('metaAppleStatusBar');
+if (metaStatus) metaStatus.setAttribute('content', isDark ? 'black' : 'default');
+}
+
+// ---------- 字體下拉選單與預覽 ----------
+function populateFontSelects() {
+const fonts = getAllFonts();
+['fontDate', 'fontEvent', 'fontPart', 'fontContent'].forEach((id) => {
+const sel = $(id);
+if (!sel) return;
+const prevVal = sel.value || 'normal';
+sel.innerHTML = '';
+fonts.forEach((opt) => {
+const o = document.createElement('option');
+o.value = opt.id;
+o.textContent = `${opt.name} (${applyFontStyle('2027 SEOUL Concert', opt.id)})`;
+sel.appendChild(o);
+});
+sel.value = fonts.some((f) => f.id === prevVal) ? prevVal : 'normal';
+});
+
+const refList = $('fontReferenceList');
+if (refList) {
+refList.innerHTML = '';
+fonts.forEach((opt) => {
+const row = document.createElement('div');
+row.className = 'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800';
+const left = document.createElement('span');
+left.className = 'text-slate-500 dark:text-slate-400 shrink-0';
+left.textContent = opt.name;
+
+const right = document.createElement('div');
+right.className = 'flex items-center gap-1.5 min-w-0';
+const sample = document.createElement('span');
+sample.className = 'font-medium truncate';
+sample.textContent = applyFontStyle('2027 SEOUL Concert', opt.id);
+right.appendChild(sample);
+
+if (opt.id !== 'normal') {
+const del = document.createElement('button');
+del.type = 'button';
+del.textContent = '×';
+del.title = '刪除此字體';
+del.className = 'text-rose-500 hover:text-rose-700 font-bold px-1';
+del.onclick = () => {
+openConfirmModal('刪除字體', `確定要從清單中刪除「${opt.name}」嗎？`, () => {
+if (opt.type === 'map' && String(opt.id).startsWith('cf_')) {
+store.customFonts = (store.customFonts || []).filter((f) => f.id !== opt.id);
+} else {
+store.hiddenFontIds = [...new Set([...(store.hiddenFontIds || []), opt.id])];
+}
+saveStore();
+populateFontSelects();
+buildPostText();
+showToast(`已刪除「${opt.name}」`);
+}, '確定刪除');
+};
+right.appendChild(del);
+}
+
+row.appendChild(left);
+row.appendChild(right);
+refList.appendChild(row);
+});
+}
+}
+
+function updateFieldFontPreviews() {
+const pairs = [
+['inputDate', 'fontDate', 'previewFontDate'],
+['inputEvent', 'fontEvent', 'previewFontEvent'],
+['inputPart', 'fontPart', 'previewFontPart'],
+['inputContent', 'fontContent', 'previewFontContent'],
+];
+pairs.forEach(([inputId, fontId, prevId]) => {
+const val = $(inputId)?.value.trim() || '';
+const font = $(fontId)?.value || 'normal';
+const box = $(prevId);
+if (!box) return;
+if (!val) {
+box.classList.add('hidden');
+box.textContent = '';
+} else {
+box.classList.remove('hidden');
+box.textContent = `預覽：${applyFontStyle(val, font)}`;
+}
+});
+}
+
+// ---------- 貼文組裝 ----------
+function getEffectiveOrder(orderKey) {
+return state.sessionOrder[orderKey] || store[orderKey] || [];
+}
+
+function sortSelectedByOrder(items, orderKey) {
+const orderArr = getEffectiveOrder(orderKey);
+return [...items].sort((a, b) => {
+const ia = orderArr.indexOf(a.id);
+const ib = orderArr.indexOf(b.id);
+if (ia === -1 && ib === -1) return 0;
+if (ia === -1) return 1;
+if (ib === -1) return -1;
+return ia - ib;
+});
+}
+
+function buildPostText() {
+const dateRaw = $('inputDate')?.value.trim() || '';
+const eventRaw = $('inputEvent')?.value.trim() || '';
+const partRaw = $('inputPart')?.value.trim() || '';
+const contentRaw = $('inputContent')?.value.trim() || '';
+
+const dateStr = dateRaw ? applyFontStyle(dateRaw, $('fontDate')?.value || 'normal') : '';
+const eventStr = eventRaw ? applyFontStyle(eventRaw, $('fontEvent')?.value || 'normal') : '';
+const partStr = partRaw ? applyFontStyle(partRaw, $('fontPart')?.value || 'normal') : '';
+const contentStr = contentRaw ? applyFontStyle(contentRaw, $('fontContent')?.value || 'normal') : '';
+
+const orderedSelectedGroups = sortSelectedByOrder(
+(store.groups || []).filter((g) => state.selectedGroupIds.has(g.id)),
+'groupOrder'
+);
+const recGroupTags = (recommendedTags.groups || [])
+.slice(0, 2)
+.filter((g) => state.recSelected.groups.has(g.name || ''))
+.flatMap((g) => (g.tags || []).map(normalizeTag).filter(Boolean));
+const groupTags = [...new Set([
+...orderedSelectedGroups.flatMap((g) => (g.tags || []).filter(Boolean)),
+...recGroupTags,
+])];
+
+const orderedSelectedEventTags = sortSelectedByOrder(
+(store.eventTags || []).filter((t) => state.selectedEventTagIds.has(t.id)),
+'eventTagOrder'
+);
+const recEventTagStrs = (recommendedTags.eventTags || [])
+.slice(0, 2)
+.filter((t) => state.recSelected.eventTags.has(t));
+const eventTagStrs = [...new Set([
+...orderedSelectedEventTags.map((t) => t.tag).filter(Boolean),
+...recEventTagStrs,
+])];
+
+const orderedSelectedOthers = sortSelectedByOrder(
+(store.others || []).filter((t) => state.selectedOtherIds.has(t.id)),
+'otherOrder'
+);
+const recOtherTagStrs = (recommendedTags.others || [])
+.slice(0, 2)
+.filter((t) => state.recSelected.others.has(t));
+const otherTagStrs = [...new Set([
+...orderedSelectedOthers.map((t) => t.tag).filter(Boolean),
+...recOtherTagStrs,
+])];
+
+const selectedMembers = sortSelectedByOrder(
+(store.members || []).filter((m) => state.selectedMemberIds.has(m.id)),
+'memberOrder'
+);
+(recommendedTags.members || []).slice(0, 4).forEach((m) => {
+const en = normalizeTag(m.en);
+const ko = normalizeTag(m.ko);
+const key = [en, ko].filter(Boolean).join('/');
+if (!state.recSelected.members.has(key)) return;
+const alreadyIncluded = selectedMembers.some((x) => (en && x.en === en) || (ko && x.ko === ko));
+if (!alreadyIncluded) selectedMembers.push({ id: `rec_${key}`, en, ko, extra: [] });
+});
+
+let membersStr = '';
+if (selectedMembers.length > 0) {
+if (store.memberDisplayMode === 'twoLine') {
+const line1 = selectedMembers.map((m) => m.en).filter(Boolean).join(' ');
+const line2 = selectedMembers.map((m) => [m.ko, ...(m.extra || [])].filter(Boolean).join(' ')).filter(Boolean).join(' ');
+membersStr = [line1, line2].filter(Boolean).join('\n');
+} else if (store.memberDisplayMode === 'perMemberLine') {
+membersStr = selectedMembers
+.map((m) => [m.en, m.ko, ...(m.extra || [])].filter(Boolean).join(' '))
+.filter(Boolean)
+.join('\n');
+} else {
+membersStr = selectedMembers
+.map((m) => [m.en, m.ko, ...(m.extra || [])].filter(Boolean).join(' '))
+.filter(Boolean)
+.join(' ');
+}
+}
+
+const sectionMap = {
+date: dateStr,
+event: eventStr,
+part: partStr,
+content: contentStr,
+groups: groupTags.join(' '),
+eventTags: eventTagStrs.join(' '),
+others: otherTagStrs.join(' '),
+members: membersStr,
+};
+
+const layout = ensureLayoutItems(store.postLayout || DEFAULT_POST_LAYOUT);
+let output = '';
+layout.forEach((item) => {
+if (!item.enabled) return;
+const block = sectionMap[item.id] || '';
+if (!block) return;
+if (!output) {
+output = block;
+} else {
+output += (item.gap === 'blank' ? '\n\n' : '\n') + block;
+}
+});
+
+const outEl = $('outputPreview');
+if (outEl) outEl.value = output;
+updateCharCount(output);
+updateFieldFontPreviews();
+}
+
+function updateCharCount(text) {
+const el = $('charCount');
+if (el) el.textContent = `${(text || '').length} 字元`;
+}
+
+// ---------- 記憶上次使用與歷史紀錄 ----------
+function getCurrentFormState() {
+return {
+date: $('inputDate')?.value || '',
+event: $('inputEvent')?.value || '',
+part: $('inputPart')?.value || '',
+content: $('inputContent')?.value || '',
+fontDate: $('fontDate')?.value || 'normal',
+fontEvent: $('fontEvent')?.value || 'normal',
+fontPart: $('fontPart')?.value || 'normal',
+fontContent: $('fontContent')?.value || 'normal',
+groupIds: sortSelectedByOrder((store.groups || []).filter((x) => state.selectedGroupIds.has(x.id)), 'groupOrder').map((x) => x.id),
+memberIds: sortSelectedByOrder((store.members || []).filter((x) => state.selectedMemberIds.has(x.id)), 'memberOrder').map((x) => x.id),
+eventTagIds: sortSelectedByOrder((store.eventTags || []).filter((x) => state.selectedEventTagIds.has(x.id)), 'eventTagOrder').map((x) => x.id),
+otherIds: sortSelectedByOrder((store.others || []).filter((x) => state.selectedOtherIds.has(x.id)), 'otherOrder').map((x) => x.id),
+};
+}
+
+function hasAnyFormContent(d) {
+if (!d || typeof d !== 'object') return false;
+return Boolean(
+String(d.date || '').trim() ||
+String(d.event || '').trim() ||
+String(d.part || '').trim() ||
+String(d.content || '').trim() ||
+(Array.isArray(d.groupIds) && d.groupIds.length > 0) ||
+(Array.isArray(d.memberIds) && d.memberIds.length > 0) ||
+(Array.isArray(d.eventTagIds) && d.eventTagIds.length > 0) ||
+(Array.isArray(d.otherIds) && d.otherIds.length > 0)
+);
+}
+
+function applyFormState(d) {
+if (!d) return;
+const validFonts = new Set(getAllFonts().map((f) => f.id));
+const safeFont = (fid) => (validFonts.has(fid) ? fid : 'normal');
+if ($('inputDate')) $('inputDate').value = d.date || '';
+if ($('inputEvent')) $('inputEvent').value = d.event || '';
+if ($('inputPart')) $('inputPart').value = d.part || '';
+if ($('inputContent')) $('inputContent').value = d.content || '';
+if ($('fontDate')) $('fontDate').value = safeFont(d.fontDate || 'normal');
+if ($('fontEvent')) $('fontEvent').value = safeFont(d.fontEvent || 'normal');
+if ($('fontPart')) $('fontPart').value = safeFont(d.fontPart || 'normal');
+if ($('fontContent')) $('fontContent').value = safeFont(d.fontContent || 'normal');
+
+const validGroupIds = new Set((store.groups || []).map((x) => x.id));
+const validMemberIds = new Set((store.members || []).map((x) => x.id));
+const validEventTagIds = new Set((store.eventTags || []).map((x) => x.id));
+const validOtherIds = new Set((store.others || []).map((x) => x.id));
+
+const gIds = (d.groupIds || []).filter((id) => validGroupIds.has(id));
+const mIds = (d.memberIds || []).filter((id) => validMemberIds.has(id));
+const etIds = (d.eventTagIds || []).filter((id) => validEventTagIds.has(id));
+const oIds = (d.otherIds || []).filter((id) => validOtherIds.has(id));
+
+state.selectedGroupIds = new Set(gIds);
+state.selectedMemberIds = new Set(mIds);
+state.selectedEventTagIds = new Set(etIds);
+state.selectedOtherIds = new Set(oIds);
+state.recSelected = { groups: new Set(), members: new Set(), eventTags: new Set(), others: new Set() };
+state.sessionOrder = {
+groupOrder: gIds.length >= 2 ? [...gIds] : null,
+memberOrder: mIds.length >= 2 ? [...mIds] : null,
+eventTagOrder: etIds.length >= 2 ? [...etIds] : null,
+otherOrder: oIds.length >= 2 ? [...oIds] : null,
+};
+renderAllChips();
+buildPostText();
+}
+
+function saveLastUsedPost() {
+try {
+const current = getCurrentFormState();
+if (!hasAnyFormContent(current)) return;
+localStorage.setItem(LAST_USED_KEY, JSON.stringify(current));
+} catch (e) {}
+}
+
+function loadLastUsedPost() {
+try {
+const raw = localStorage.getItem(LAST_USED_KEY);
+if (!raw) {
+showToast('尚無上次使用紀錄');
+return;
+}
+const parsed = JSON.parse(raw);
+if (!hasAnyFormContent(parsed)) {
+showToast('尚無上次使用紀錄');
+return;
+}
+applyFormState(parsed);
+showToast('已載入上次使用的貼文');
+} catch (e) {
+showToast('尚無可載入的上次使用紀錄');
+}
+}
+
+function loadHistory() {
+try {
+const raw = localStorage.getItem(HISTORY_KEY);
+const list = raw ? JSON.parse(raw) : [];
+return Array.isArray(list) ? list : [];
+} catch (e) {
+return [];
+}
+}
+
+function saveHistoryList(list) {
+try {
+localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+} catch (e) {}
+}
+
+function renderHistory() {
+const box = $('historyList');
+if (!box) return;
+const list = loadHistory();
+box.innerHTML = '';
+if (list.length === 0) {
+box.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">目前沒有歷史紀錄</p>`;
+return;
+}
+list.forEach((item, idx) => {
+const card = document.createElement('div');
+card.className = 'p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2';
+const time = new Date(item.createdAt).toLocaleString();
+card.innerHTML = `
+<div class="flex items-center justify-between text-[11px] text-slate-500">
+<span>${time}</span>
+<div class="flex gap-1.5">
+<button data-copy="${idx}" type="button" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-300 dark:hover:bg-slate-600 transition">📄 複製</button>
+<button data-apply="${idx}" type="button" class="px-2 py-1 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition">套用到撰寫頁</button>
+<button data-del="${idx}" type="button" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">刪除</button>
+</div>
+</div>
+<pre class="text-xs whitespace-pre-wrap font-sans leading-relaxed"></pre>
+`;
+card.querySelector('pre').textContent = item.text || '';
+card.querySelector(`[data-copy="${idx}"]`).onclick = () => {
+const text = item.text || '';
+if (!text.trim()) return showToast('目前沒有可複製的貼文');
+const ta = document.createElement('textarea');
+ta.value = text;
+ta.setAttribute('readonly', '');
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+document.execCommand('copy');
+document.body.removeChild(ta);
+showToast('已複製貼文到剪貼簿！');
+};
+card.querySelector(`[data-apply="${idx}"]`).onclick = () => {
+if (item.formState) {
+applyFormState(item.formState);
+switchTab('compose');
+showToast('已將歷史紀錄完整套用到撰寫頁所有選項');
+} else {
+$('outputPreview').value = item.text || '';
+updateCharCount(item.text || '');
+switchTab('compose');
+showToast('已套用到撰寫頁（舊紀錄僅含文字）');
+}
+};
+card.querySelector(`[data-del="${idx}"]`).onclick = () => {
+openConfirmModal('刪除歷史紀錄', '確定要刪除這則歷史紀錄嗎？', () => {
+const current = loadHistory();
+current.splice(idx, 1);
+saveHistoryList(current);
+renderHistory();
+showToast('已刪除該則紀錄');
+}, '確定刪除');
+};
+box.appendChild(card);
+});
+}
+
+// ---------- AI 設定、快取與共用請求函式（OpenRouter / Gemini Canvas 免 Key） ----------
+const DEFAULT_GEMINI_API_KEY = '';
+const AI_SETTINGS_KEY = 'fancam_post_generator_ai_settings_v1';
+const AI_CACHE_KEY = 'fancam_post_generator_ai_cache_v1';
+const AI_CACHE_TTL_MS = 365 * 24 * 60 * 60 * 1000;
+
+const AI_MODEL_PRESETS = [
+{ value: 'x-ai/grok-4.3', label: 'x-ai/grok-4.3 (OpenRouter 推薦/支援香港)' },
+{ value: 'perplexity/sonar', label: 'perplexity/sonar (OpenRouter 內建搜尋)' },
+{ value: 'deepseek/deepseek-chat', label: 'deepseek/deepseek-chat (OpenRouter 低成本)' },
+{ value: 'openrouter/free', label: 'openrouter/free (OpenRouter 免費路由)' },
+{ value: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (Gemini API Key)' },
+{ value: 'custom', label: '自訂模型 ID...' },
+];
+
+function getAiCache(key) {
+try {
+const raw = localStorage.getItem(AI_CACHE_KEY);
+if (!raw) return null;
+const map = JSON.parse(raw);
+const entry = map?.[key];
+if (!entry || (Date.now() - entry.ts > AI_CACHE_TTL_MS)) return null;
+return entry.data;
+} catch (e) {
+return null;
+}
+}
+
+function setAiCache(key, data) {
+try {
+const raw = localStorage.getItem(AI_CACHE_KEY);
+const map = raw ? JSON.parse(raw) : {};
+map[key] = { ts: Date.now(), data };
+localStorage.setItem(AI_CACHE_KEY, JSON.stringify(map));
+} catch (e) {}
+}
+
+function loadAiSettings() {
+const defaults = {
+apiKey: DEFAULT_GEMINI_API_KEY,
+model: 'x-ai/grok-4.3',
+customModel: '',
+webSearch: true,
+};
+try {
+const raw = localStorage.getItem(AI_SETTINGS_KEY);
+if (!raw) return defaults;
+const parsed = JSON.parse(raw);
+const merged = { ...defaults, ...parsed };
+if (!merged.apiKey && DEFAULT_GEMINI_API_KEY) merged.apiKey = DEFAULT_GEMINI_API_KEY;
+return merged;
+} catch (e) {
+return defaults;
+}
+}
+
+function saveAiSettings(settings) {
+try {
+localStorage.setItem(AI_SETTINGS_KEY, JSON.stringify(settings));
+} catch (e) {}
+}
+
+function populateAiModelOptions(selectedModel) {
+const sel = $('aiModelSelect');
+const customWrap = $('aiCustomModelWrap');
+if (!sel) return;
+sel.innerHTML = '';
+AI_MODEL_PRESETS.forEach((m) => {
+const opt = document.createElement('option');
+opt.value = m.value;
+opt.textContent = m.label;
+sel.appendChild(opt);
+});
+const hasMatch = AI_MODEL_PRESETS.some((m) => m.value === selectedModel);
+sel.value = hasMatch ? selectedModel : AI_MODEL_PRESETS[0].value;
+if (customWrap) customWrap.classList.toggle('hidden', sel.value !== 'custom');
+}
+
+function initAiSettingsUI() {
+const s = loadAiSettings();
+const keyEl = $('aiApiKey');
+const modelEl = $('aiModelSelect');
+const customEl = $('aiCustomModelInput');
+const customWrap = $('aiCustomModelWrap');
+const searchEl = $('aiWebSearch');
+
+if (keyEl) keyEl.value = s.apiKey || DEFAULT_GEMINI_API_KEY || '';
+populateAiModelOptions(s.model);
+if (customEl) customEl.value = s.customModel || '';
+if (searchEl) searchEl.checked = s.webSearch !== false;
+
+const readAndSave = (notify = false) => {
+const next = {
+apiKey: (keyEl?.value || '').trim() || DEFAULT_GEMINI_API_KEY,
+model: modelEl?.value || 'x-ai/grok-4.3',
+customModel: (customEl?.value || '').trim(),
+webSearch: !!searchEl?.checked,
+};
+saveAiSettings(next);
+if (notify) showToast('已儲存 AI 設定');
+};
+
+modelEl?.addEventListener('change', () => {
+if (customWrap) customWrap.classList.toggle('hidden', modelEl.value !== 'custom');
+readAndSave(false);
+});
+keyEl?.addEventListener('change', () => readAndSave(false));
+customEl?.addEventListener('change', () => readAndSave(false));
+searchEl?.addEventListener('change', () => readAndSave(false));
+$('btnSaveAiSettings')?.addEventListener('click', () => readAndSave(true));
+$('btnToggleAiKeyVis')?.addEventListener('click', () => {
+if (!keyEl) return;
+keyEl.type = keyEl.type === 'password' ? 'text' : 'password';
+});
+}
+
+async function callAiModel(systemPrompt, userPrompt, options = {}) {
+const s = loadAiSettings();
+const apiKey = (s.apiKey || DEFAULT_GEMINI_API_KEY || '').trim();
+const rawModel = s.model === 'custom' ? (s.customModel || '').trim() : s.model;
+const maxTokens = options.maxTokens || 2048;
+
+// 1. Key 留空或 AIza 開頭 → 走 Gemini（Canvas 免 Key 代理或直連 Gemini API）
+if (!apiKey || apiKey.startsWith('AIza')) {
+const geminiModel = !apiKey
+? 'gemini-2.5-flash-preview-09-2025'
+: (rawModel && rawModel.startsWith('gemini-') ? rawModel : 'gemini-3.5-flash-lite');
+const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+const payload = {
+contents: [{ parts: [{ text: userPrompt }] }],
+systemInstruction: { parts: [{ text: systemPrompt }] },
+};
+if (s.webSearch) payload.tools = [{ google_search: {} }];
+const response = await fetchWithBackoff(apiUrl, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(payload),
+});
+const data = await response.json();
+return data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n') || '';
+}
+
+// 2. 其他 Key（如 sk-or-...）→ 走 OpenRouter + openrouter:web_search
+const modelId = (rawModel && !rawModel.startsWith('gemini-')) ? rawModel : 'x-ai/grok-4.3';
+const isFreeModel = modelId === 'openrouter/free' || modelId.endsWith(':free');
+const orBody = {
+model: modelId,
+max_tokens: maxTokens,
+messages: [
+{ role: 'system', content: systemPrompt },
+{ role: 'user', content: userPrompt },
+],
+};
+if (s.webSearch && !isFreeModel && !modelId.startsWith('perplexity/sonar')) {
+orBody.tools = [{ type: 'openrouter:web_search' }];
+}
+const response = await fetchWithBackoff('https://openrouter.ai/api/v1/chat/completions', {
+method: 'POST',
+headers: {
+'Content-Type': 'application/json',
+Authorization: `Bearer ${apiKey}`,
+'HTTP-Referer': window.location.href,
+'X-Title': 'Fancam Post Generator',
+},
+body: JSON.stringify(orBody),
+});
+const data = await response.json();
+const rawContent = data?.choices?.[0]?.message?.content;
+if (Array.isArray(rawContent)) {
+return rawContent.map((p) => (typeof p === 'string' ? p : p?.text || '')).join('\n');
+}
+return rawContent || '';
+}
+
+function formatAiError(err) {
+if (!err) return '未知錯誤';
+const msg = String(err.message || err);
+if (err.status === 400) return `HTTP 400：請求參數無效或未設定 Key${err.detail ? `（${err.detail}）` : ''}`;
+if (err.status === 401) return `HTTP 401：API Key 無效${err.detail ? `（${err.detail}）` : ''}`;
+if (err.status === 402) return `HTTP 402：OpenRouter 帳戶餘額不足${err.detail ? `（${err.detail}）` : ''}`;
+if (err.status === 403) return `HTTP 403：權限不足、未填入 Key 或地區受限${err.detail ? `（${err.detail}）` : ''}`;
+if (err.status === 404) return `HTTP 404：找不到指定的模型${err.detail ? `（${err.detail}）` : ''}`;
+if (err.status === 429) return `HTTP 429：請求過於頻繁或額度已滿，請稍後再試`;
+if (err.status) return `HTTP ${err.status}${err.detail ? `：${err.detail}` : ''}`;
+if (/failed to fetch|networkerror|load failed/i.test(msg)) {
+return '無法連線或被預覽環境阻擋 (Failed to fetch)，請檢查網路或改用瀏覽器開啟';
+}
+return msg;
+}
+
+// ---------- AI 輔助與搜尋函式 ----------
+async function fetchWithBackoff(url, options, retries = 2, delay = 1000) {
+for (let i = 0; i <= retries; i++) {
+try {
+const res = await fetch(url, options);
+if (!res.ok) {
+let detail = '';
+try {
+const errText = await res.text();
+const errJson = JSON.parse(errText);
+detail = errJson?.error?.message || errJson?.message || errText.slice(0, 120);
+} catch (_) {}
+const e = new Error(`HTTP ${res.status}${detail ? `: ${detail}` : ''}`);
+e.status = res.status;
+e.detail = detail;
+if (res.status >= 400 && res.status < 500 && res.status !== 429) throw e;
+throw e;
+}
+return res;
+} catch (err) {
+if ((err.status >= 400 && err.status < 500 && err.status !== 429) || i === retries) throw err;
+await new Promise((r) => setTimeout(r, delay * Math.pow(2, i)));
+}
+}
+}
+
+function extractJsonFromText(text) {
+if (!text) return null;
+const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+const candidate = fenced ? fenced[1] : text;
+const start = candidate.indexOf('{');
+const end = candidate.lastIndexOf('}');
+if (start === -1 || end === -1) return null;
+try {
+return JSON.parse(candidate.slice(start, end + 1));
+} catch (e) {
+return null;
+}
+}
+
+function switchTab(tab) {
+const views = {
+compose: $('viewCompose'),
+history: $('viewHistory'),
+ai: $('viewAi'),
+};
+const tabs = {
+compose: $('tabCompose'),
+history: $('tabHistory'),
+ai: $('tabAi'),
+};
+Object.entries(views).forEach(([k, el]) => {
+if (el) el.classList.toggle('hidden', k !== tab);
+});
+Object.entries(tabs).forEach(([k, el]) => {
+if (!el) return;
+const active = k === tab;
+el.classList.toggle('bg-white', active);
+el.classList.toggle('dark:bg-slate-700', active);
+el.classList.toggle('text-brand-600', active);
+el.classList.toggle('dark:text-brand-200', active);
+el.classList.toggle('shadow-sm', active);
+});
+if (tab === 'history') renderHistory();
+}
+
+let currentMoreCategory = null;
+let editingItemState = null;
+
+function getStoredLabelOptions(type) {
+if (type === 'groups') {
+return [...(store.groups || [])]
+.sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0))
+.map((g) => ({
+value: g.name || '',
+label: `${g.name}${(g.tags || []).length ? ` (${g.tags.join(' ')})` : ''}`,
+search: [g.name, ...(g.tags || [])].join(' ').toLowerCase(),
+}))
+.filter((o) => o.value);
+}
+if (type === 'members') {
+return [...(store.members || [])]
+.sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0))
+.map((m) => {
+const val = m.en || m.ko || '';
+const text = [m.en, m.ko].filter(Boolean).join(' / ');
+return {
+value: val,
+label: `${m.group ? `[${m.group}] ` : ''}${text}`,
+search: [m.group, m.en, m.ko, ...(m.extra || [])].join(' ').toLowerCase(),
+};
+})
+.filter((o) => o.value);
+}
+if (type === 'events') {
+return [...(store.events || [])]
+.sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0))
+.map((e) => ({
+value: e.name || '',
+label: e.name || '',
+search: (e.name || '').toLowerCase(),
+}))
+.filter((o) => o.value);
+}
+return [];
+}
+
+function closeAllLabelPickers(exceptWrap = null) {
+document.querySelectorAll('.label-picker-panel').forEach((panel) => {
+if (exceptWrap && exceptWrap.contains(panel)) return;
+panel.classList.add('hidden');
+});
+}
+
+function setLabelPickerValue(inputId, val) {
+const input = $(inputId);
+const wrap = document.querySelector(`.label-picker[data-picker-for="${inputId}"]`);
+if (!input || !wrap) return;
+const type = wrap.dataset.pickerType || 'groups';
+const options = getStoredLabelOptions(type);
+const cleanVal = String(val || '').trim();
+const matched = options.find((o) => o.value === cleanVal || o.value.toLowerCase() === cleanVal.toLowerCase());
+input.value = matched ? matched.value : '';
+const labelSpan = wrap.querySelector('.label-picker-text');
+const clearBtn = wrap.querySelector('.label-picker-clear');
+if (labelSpan) {
+labelSpan.textContent = matched ? matched.label : (wrap.dataset.pickerPlaceholder || '選擇已儲存項目（選填）');
+labelSpan.className = `label-picker-text truncate ${matched ? 'font-medium' : 'text-slate-400'}`;
+}
+if (clearBtn) clearBtn.classList.toggle('hidden', !matched);
+}
+
+function refreshLabelPickers() {
+document.querySelectorAll('.label-picker').forEach((wrap) => {
+const inputId = wrap.dataset.pickerFor;
+const type = wrap.dataset.pickerType || 'groups';
+const placeholder = wrap.dataset.pickerPlaceholder || '選擇已儲存項目（選填）';
+const hiddenInput = $(inputId);
+if (!hiddenInput) return;
+
+if (!wrap.dataset.initialized) {
+wrap.dataset.initialized = '1';
+wrap.classList.add('space-y-1.5');
+
+const bar = document.createElement('div');
+bar.className = 'flex items-center justify-between gap-1.5 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 cursor-pointer';
+
+const textSpan = document.createElement('span');
+textSpan.className = 'label-picker-text truncate text-slate-400';
+textSpan.textContent = placeholder;
+
+const rightBox = document.createElement('div');
+rightBox.className = 'flex items-center gap-1.5 shrink-0';
+
+const clearBtn = document.createElement('button');
+clearBtn.type = 'button';
+clearBtn.textContent = '✕';
+clearBtn.title = '清除已選關聯標記';
+clearBtn.className = 'label-picker-clear hidden px-1.5 py-0.5 rounded text-rose-500 font-bold';
+clearBtn.onclick = (e) => {
+e.stopPropagation();
+setLabelPickerValue(inputId, '');
+closeAllLabelPickers();
+};
+
+const arrow = document.createElement('span');
+arrow.className = 'text-slate-400 text-[11px]';
+arrow.textContent = '▾';
+
+rightBox.appendChild(clearBtn);
+rightBox.appendChild(arrow);
+bar.appendChild(textSpan);
+bar.appendChild(rightBox);
+
+const panel = document.createElement('div');
+panel.className = 'label-picker-panel hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm space-y-1.5';
+
+const searchInput = document.createElement('input');
+searchInput.type = 'text';
+searchInput.placeholder = '🔍 輸入關鍵字篩選已儲存項目...';
+searchInput.className = 'label-picker-search w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs';
+
+const listBox = document.createElement('div');
+listBox.className = 'label-picker-list space-y-1';
+listBox.style.maxHeight = '145px';
+listBox.style.overflowY = 'auto';
+
+const renderOptions = () => {
+const q = (searchInput.value || '').trim().toLowerCase();
+listBox.innerHTML = '';
+const clearOpt = document.createElement('button');
+clearOpt.type = 'button';
+clearOpt.textContent = '（不設定／留空）';
+clearOpt.className = 'w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-500 hover:bg-slate-100 transition';
+clearOpt.onclick = () => {
+setLabelPickerValue(inputId, '');
+panel.classList.add('hidden');
+};
+listBox.appendChild(clearOpt);
+
+const opts = getStoredLabelOptions(type).filter((o) => !q || o.search.includes(q));
+if (opts.length === 0) {
+const empty = document.createElement('div');
+empty.className = 'text-[11px] text-slate-400 px-2.5 py-2';
+empty.textContent = '沒有符合的已儲存項目';
+listBox.appendChild(empty);
+return;
+}
+opts.forEach((opt) => {
+const isSel = hiddenInput.value === opt.value;
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.textContent = opt.label;
+btn.className = isSel
+? 'w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold chip-active'
+: 'w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-slate-100 transition';
+btn.onclick = () => {
+setLabelPickerValue(inputId, opt.value);
+panel.classList.add('hidden');
+};
+listBox.appendChild(btn);
+});
+};
+
+wrap._renderOptions = renderOptions;
+searchInput.addEventListener('input', renderOptions);
+bar.onclick = () => {
+const willOpen = panel.classList.contains('hidden');
+closeAllLabelPickers(wrap);
+panel.classList.toggle('hidden', !willOpen);
+if (willOpen) {
+searchInput.value = '';
+renderOptions();
+}
+};
+
+panel.appendChild(searchInput);
+panel.appendChild(listBox);
+wrap.appendChild(bar);
+wrap.appendChild(panel);
+}
+
+setLabelPickerValue(inputId, hiddenInput.value);
+if (typeof wrap._renderOptions === 'function') wrap._renderOptions();
+});
+}
+
+function openEditItemModal(category, item) {
+if (!item) return;
+editingItemState = { category, id: item.id };
+const modal = $('editItemModal');
+if (!modal) return;
+const titleMap = {
+events: '編輯活動名字',
+parts: '編輯副標題',
+groups: '編輯團體 / CP Tag',
+eventTags: '編輯活動相關 Tag',
+others: '編輯其他 Tag',
+};
+if ($('editItemModalTitle')) $('editItemModalTitle').textContent = titleMap[category] || '編輯項目';
+const primaryLabel = $('editItemPrimaryLabel');
+const primaryInput = $('editItemPrimary');
+const secWrap = $('editItemSecondaryWrap');
+const secInput = $('editItemSecondary');
+const labelsWrap = $('editItemLabelsWrap');
+
+if (category === 'events' || category === 'parts') {
+if (primaryLabel) primaryLabel.textContent = category === 'events' ? '活動名字' : '副標題';
+if (primaryInput) primaryInput.value = item.name || '';
+secWrap?.classList.add('hidden');
+labelsWrap?.classList.add('hidden');
+} else if (category === 'groups') {
+if (primaryLabel) primaryLabel.textContent = '團體 / CP 名稱';
+if (primaryInput) primaryInput.value = item.name || '';
+secWrap?.classList.remove('hidden');
+if (secInput) secInput.value = (item.tags || []).join(' ');
+labelsWrap?.classList.add('hidden');
+} else {
+if (primaryLabel) primaryLabel.textContent = 'Tag 內容';
+if (primaryInput) primaryInput.value = item.tag || '';
+secWrap?.classList.add('hidden');
+labelsWrap?.classList.remove('hidden');
+refreshLabelPickers();
+setLabelPickerValue('editItemGroupLabel', item.groupLabel || '');
+setLabelPickerValue('editItemMemberLabel', item.memberLabel || '');
+setLabelPickerValue('editItemEventLabel', item.eventLabel || '');
+}
+modal.classList.remove('hidden');
+}
+
+function closeEditItemModal() {
+closeAllLabelPickers();
+$('editItemModal')?.classList.add('hidden');
+editingItemState = null;
+}
+
+function openAddTagModal(category) {
+const modal = $('addTagModal');
+if (!modal) return;
+const titleMap = {
+groups: '新增團體 / CP 名 Tag',
+members: '新增成員 Tag',
+eventTags: '新增活動相關 Tag',
+others: '新增其他 Tag',
+};
+if ($('addTagModalTitle')) $('addTagModalTitle').textContent = titleMap[category] || '新增 Tag';
+const forms = {
+groups: $('addFormGroups'),
+members: $('addFormMembers'),
+eventTags: $('addFormEventTags'),
+others: $('addFormOthers'),
+};
+Object.entries(forms).forEach(([k, el]) => {
+if (el) el.classList.toggle('hidden', k !== category);
+});
+closeAllLabelPickers();
+refreshLabelPickers();
+if (category === 'members') setLabelPickerValue('inputMemberGroup', '');
+if (category === 'eventTags') {
+['inputEventTagGroupLabel', 'inputEventTagMemberLabel', 'inputEventTagEventLabel'].forEach((id) => setLabelPickerValue(id, ''));
+}
+if (category === 'others') {
+['inputOtherTagGroupLabel', 'inputOtherTagMemberLabel', 'inputOtherTagEventLabel'].forEach((id) => setLabelPickerValue(id, ''));
+}
+modal.classList.remove('hidden');
+}
+
+function closeAddTagModal() {
+closeAllLabelPickers();
+$('addTagModal')?.classList.add('hidden');
+}
+
+function formatTagLabels(item) {
+const parts = [item.groupLabel, item.memberLabel, item.eventLabel].filter(Boolean);
+return parts.length ? ` [${parts.join(' · ')}]` : '';
+}
+
+function openMoreItemsModal(category) {
+currentMoreCategory = category;
+const modal = $('moreItemsModal');
+if (!modal) return;
+const titleMap = {
+events: '全部活動名字',
+parts: '全部副標題',
+groups: '全部團體 / CP 名 Tag',
+members: '全部成員 Tag',
+eventTags: '全部活動相關 Tag',
+others: '全部其他 Tag',
+};
+if ($('moreModalTitle')) $('moreModalTitle').textContent = titleMap[category] || '全部項目';
+const searchWrap = $('moreModalSearchWrap');
+const searchInput = $('moreModalSearch');
+const hasSearch = category !== 'parts';
+if (searchWrap) searchWrap.classList.toggle('hidden', !hasSearch);
+if (searchInput) searchInput.value = '';
+renderMoreModalList();
+modal.classList.remove('hidden');
+if (hasSearch && searchInput) setTimeout(() => searchInput.focus(), 50);
+}
+
+function closeMoreItemsModal() {
+$('moreItemsModal')?.classList.add('hidden');
+currentMoreCategory = null;
+}
+
+function renderMoreModalList() {
+const listBox = $('moreModalList');
+if (!listBox || !currentMoreCategory) return;
+const q = ($('moreModalSearch')?.value || '').trim().toLowerCase();
+listBox.innerHTML = '';
+
+const cat = currentMoreCategory;
+let items = [];
+if (cat === 'events') items = [...(store.events || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+else if (cat === 'parts') items = [...(store.parts || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+else if (cat === 'groups') items = [...(store.groups || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+else if (cat === 'members') items = [...(store.members || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+else if (cat === 'eventTags') items = [...(store.eventTags || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+else if (cat === 'others') items = [...(store.others || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+
+const filtered = items.filter((it) => {
+if (!q || cat === 'parts') return true;
+if (cat === 'events') return (it.name || '').toLowerCase().includes(q);
+if (cat === 'groups') return [it.name, ...(it.tags || [])].join(' ').toLowerCase().includes(q);
+if (cat === 'members') return [it.group, it.en, it.ko, ...(it.extra || [])].join(' ').toLowerCase().includes(q);
+return [it.tag, it.groupLabel, it.memberLabel, it.eventLabel].join(' ').toLowerCase().includes(q);
+});
+
+if (filtered.length === 0) {
+listBox.innerHTML = '<div class="text-xs text-slate-400 py-4 text-center">沒有符合的項目</div>';
+return;
+}
+
+filtered.forEach((it) => {
+const row = document.createElement('div');
+row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs';
+
+const selectBtn = document.createElement('button');
+selectBtn.type = 'button';
+selectBtn.className = 'flex-1 text-left font-medium min-w-0';
+let isActive = false;
+if (cat === 'events' || cat === 'parts') {
+selectBtn.textContent = it.name || '';
+selectBtn.onclick = () => {
+$(cat === 'events' ? 'inputEvent' : 'inputPart').value = it.name || '';
+it.lastUsed = Date.now();
+saveStore();
+renderAllChips();
+buildPostText();
+closeMoreItemsModal();
+};
+} else if (cat === 'groups') {
+isActive = state.selectedGroupIds.has(it.id);
+selectBtn.textContent = `${it.name} (${(it.tags || []).join(' ')})`;
+selectBtn.onclick = () => {
+if (state.selectedGroupIds.has(it.id)) state.selectedGroupIds.delete(it.id);
+else { state.selectedGroupIds.add(it.id); it.lastUsed = Date.now(); }
+saveStore();
+renderAllChips();
+buildPostText();
+renderMoreModalList();
+};
+} else if (cat === 'members') {
+isActive = state.selectedMemberIds.has(it.id);
+const groupPrefix = it.group ? `[${it.group}] ` : '';
+selectBtn.textContent = groupPrefix + ([it.en, it.ko].filter(Boolean).join(' / ') || '(未命名)');
+selectBtn.onclick = () => {
+if (state.selectedMemberIds.has(it.id)) state.selectedMemberIds.delete(it.id);
+else { state.selectedMemberIds.add(it.id); it.lastUsed = Date.now(); }
+saveStore();
+renderAllChips();
+buildPostText();
+renderMoreModalList();
+};
+} else {
+const selSet = cat === 'eventTags' ? state.selectedEventTagIds : state.selectedOtherIds;
+isActive = selSet.has(it.id);
+selectBtn.textContent = `${it.tag}${formatTagLabels(it)}`;
+selectBtn.onclick = () => {
+if (selSet.has(it.id)) selSet.delete(it.id);
+else { selSet.add(it.id); it.lastUsed = Date.now(); }
+saveStore();
+renderAllChips();
+buildPostText();
+renderMoreModalList();
+};
+}
+if (isActive) {
+row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl border chip-active text-xs';
+}
+
+const actions = document.createElement('div');
+actions.className = 'flex items-center gap-1 shrink-0';
+
+const editBtn = document.createElement('button');
+editBtn.type = 'button';
+editBtn.textContent = '✎';
+editBtn.title = '編輯';
+editBtn.className = isActive ? 'px-2 py-1 rounded-lg text-white/90 hover:text-white' : 'px-2 py-1 rounded-lg text-slate-500 hover:text-brand-600';
+editBtn.onclick = () => {
+if (cat === 'members') openEditMemberModal(it);
+else openEditItemModal(cat, it);
+};
+
+const delBtn = document.createElement('button');
+delBtn.type = 'button';
+delBtn.textContent = '×';
+delBtn.title = '刪除';
+delBtn.className = isActive ? 'px-2 py-1 rounded-lg text-white/90 hover:text-white font-bold' : 'px-2 py-1 rounded-lg text-rose-500 hover:text-rose-700 font-bold';
+delBtn.onclick = () => {
+const label = it.name || it.tag || [it.en, it.ko].filter(Boolean).join(' / ') || '此項目';
+openConfirmModal('確認刪除', `確定要刪除「${label}」嗎？`, () => {
+if (cat === 'events') store.events = (store.events || []).filter((x) => x.id !== it.id);
+else if (cat === 'parts') store.parts = (store.parts || []).filter((x) => x.id !== it.id);
+else if (cat === 'groups') { store.groups = (store.groups || []).filter((x) => x.id !== it.id); state.selectedGroupIds.delete(it.id); }
+else if (cat === 'members') { store.members = (store.members || []).filter((x) => x.id !== it.id); state.selectedMemberIds.delete(it.id); }
+else if (cat === 'eventTags') { store.eventTags = (store.eventTags || []).filter((x) => x.id !== it.id); state.selectedEventTagIds.delete(it.id); }
+else if (cat === 'others') { store.others = (store.others || []).filter((x) => x.id !== it.id); state.selectedOtherIds.delete(it.id); }
+saveStore();
+renderAllChips();
+buildPostText();
+renderMoreModalList();
+showToast('已刪除項目');
+}, '確定刪除');
+};
+
+actions.appendChild(editBtn);
+actions.appendChild(delBtn);
+row.appendChild(selectBtn);
+row.appendChild(actions);
+listBox.appendChild(row);
+});
+}
+
+function renderAllChips() {
+// 1. 活動名字（主畫面最多顯示最近 4 個，支援修改與刪除）
+const evChips = $('eventChips');
+if (evChips) {
+evChips.innerHTML = '';
+const sortedEvents = [...(store.events || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+sortedEvents.slice(0, 3).forEach((ev) => {
+const wrap = document.createElement('span');
+wrap.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer hover:border-brand-500 transition';
+const text = document.createElement('button');
+text.type = 'button';
+text.textContent = ev.name;
+text.onclick = () => {
+$('inputEvent').value = ev.name;
+ev.lastUsed = Date.now();
+saveStore();
+buildPostText();
+renderAllChips();
+};
+const edit = document.createElement('button');
+edit.type = 'button';
+edit.textContent = '✎';
+edit.title = '編輯活動名字';
+edit.className = 'text-slate-400 hover:text-brand-600 ml-0.5 text-[11px]';
+edit.onclick = (e) => { e.stopPropagation(); openEditItemModal('events', ev); };
+const del = document.createElement('button');
+del.type = 'button';
+del.textContent = '×';
+del.className = 'text-rose-500 hover:text-rose-700 font-bold ml-0.5';
+del.onclick = (e) => {
+e.stopPropagation();
+openConfirmModal('刪除活動名字', `確定要刪除「${ev.name}」嗎？`, () => {
+store.events = store.events.filter((x) => x.id !== ev.id);
+saveStore();
+renderAllChips();
+showToast('已刪除活動名字');
+}, '確定刪除');
+};
+wrap.appendChild(text);
+wrap.appendChild(edit);
+wrap.appendChild(del);
+evChips.appendChild(wrap);
+});
+}
+
+// 1b. 副標題（主畫面最多顯示最近 4 個，支援修改與刪除）
+const partChips = $('partChips');
+if (partChips) {
+partChips.innerHTML = '';
+const sortedParts = [...(store.parts || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+sortedParts.slice(0, 3).forEach((pt) => {
+const wrap = document.createElement('span');
+wrap.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer hover:border-brand-500 transition';
+const text = document.createElement('button');
+text.type = 'button';
+text.textContent = pt.name;
+text.onclick = () => {
+$('inputPart').value = pt.name;
+pt.lastUsed = Date.now();
+saveStore();
+buildPostText();
+renderAllChips();
+};
+const edit = document.createElement('button');
+edit.type = 'button';
+edit.textContent = '✎';
+edit.title = '編輯副標題';
+edit.className = 'text-slate-400 hover:text-brand-600 ml-0.5 text-[11px]';
+edit.onclick = (e) => { e.stopPropagation(); openEditItemModal('parts', pt); };
+const del = document.createElement('button');
+del.type = 'button';
+del.textContent = '×';
+del.className = 'text-rose-500 hover:text-rose-700 font-bold ml-0.5';
+del.onclick = (e) => {
+e.stopPropagation();
+openConfirmModal('刪除副標題', `確定要刪除「${pt.name}」嗎？`, () => {
+store.parts = (store.parts || []).filter((x) => x.id !== pt.id);
+saveStore();
+renderAllChips();
+showToast('已刪除副標題');
+}, '確定刪除');
+};
+wrap.appendChild(text);
+wrap.appendChild(edit);
+wrap.appendChild(del);
+partChips.appendChild(wrap);
+});
+}
+
+// 2. 日期快捷（只顯示「今日」及「建議填入的日期」）
+const dateChips = $('dateChips');
+if (dateChips) {
+dateChips.innerHTML = '';
+const today = getTodayYYMMDD();
+const btnTodayChip = document.createElement('button');
+btnTodayChip.type = 'button';
+btnTodayChip.textContent = `今日 (${today})`;
+btnTodayChip.className = 'px-2.5 py-1 rounded-full text-xs border border-brand-300 dark:border-brand-700 bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-200 hover:bg-brand-100 transition';
+btnTodayChip.onclick = () => {
+$('inputDate').value = today;
+buildPostText();
+};
+dateChips.appendChild(btnTodayChip);
+
+getSuggestedDates().forEach((sugDate) => {
+const sugBtn = document.createElement('button');
+sugBtn.type = 'button';
+sugBtn.textContent = `建議：${sugDate}`;
+sugBtn.className = 'px-2.5 py-1 rounded-full text-xs border border-violet-300 dark:border-violet-700 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 transition';
+sugBtn.onclick = () => {
+$('inputDate').value = sugDate;
+buildPostText();
+showToast(`已填入建議日期：${sugDate}`);
+};
+dateChips.appendChild(sugBtn);
+});
+}
+
+// 3. 團體 / CP 名 Tag（主畫面最多顯示最近 3 個，支援修改與刪除）
+mainVisible.groups = new Set();
+const groupChips = $('groupChips');
+if (groupChips) {
+groupChips.innerHTML = '';
+const sortedGroups = [...(store.groups || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+sortedGroups.slice(0, 3).forEach((g) => {
+mainVisible.groups.add((g.name || '').toLowerCase());
+const active = state.selectedGroupIds.has(g.id);
+const wrap = document.createElement('span');
+wrap.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border cursor-pointer transition ${active ? 'chip-active' : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-brand-500'}`;
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.textContent = `${g.name} (${(g.tags || []).join(' ')})`;
+btn.onclick = () => {
+if (state.selectedGroupIds.has(g.id)) state.selectedGroupIds.delete(g.id);
+else { state.selectedGroupIds.add(g.id); g.lastUsed = Date.now(); }
+saveStore();
+renderAllChips();
+buildPostText();
+};
+const edit = document.createElement('button');
+edit.type = 'button';
+edit.textContent = '✎';
+edit.title = '編輯團體 / CP Tag';
+edit.className = active ? 'text-white/90 hover:text-white ml-0.5 text-[11px]' : 'text-slate-400 hover:text-brand-600 ml-0.5 text-[11px]';
+edit.onclick = (e) => { e.stopPropagation(); openEditItemModal('groups', g); };
+const del = document.createElement('button');
+del.type = 'button';
+del.textContent = '×';
+del.className = active ? 'text-white/90 hover:text-white font-bold ml-0.5' : 'text-rose-500 hover:text-rose-700 font-bold ml-0.5';
+del.onclick = (e) => {
+e.stopPropagation();
+openConfirmModal('刪除團體 / CP Tag', `確定要刪除「${g.name}」嗎？`, () => {
+store.groups = store.groups.filter((x) => x.id !== g.id);
+state.selectedGroupIds.delete(g.id);
+saveStore();
+renderAllChips();
+buildPostText();
+showToast('已刪除團體 / CP Tag');
+}, '確定刪除');
+};
+wrap.appendChild(btn);
+wrap.appendChild(edit);
+wrap.appendChild(del);
+groupChips.appendChild(wrap);
+});
+}
+
+// 4. 成員 Tag（未選團體最多 7 個最近使用；已選團體顯示該團體所有成員並顯示「全選」按鈕）
+mainVisible.members = new Set();
+const memChips = $('memberChips');
+const btnSelectAllMem = $('btnSelectAllGroupMembers');
+if (memChips) {
+memChips.innerHTML = '';
+const selectedGroupNames = getSelectedGroupNameSet();
+const sortedMembers = [...(store.members || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+let displayList = [];
+if (selectedGroupNames.size > 0) {
+displayList = sortedMembers.filter((m) => selectedGroupNames.has((m.group || '').toLowerCase()));
+if (btnSelectAllMem) {
+btnSelectAllMem.classList.toggle('hidden', displayList.length === 0);
+const allSelected = displayList.length > 0 && displayList.every((m) => state.selectedMemberIds.has(m.id));
+btnSelectAllMem.textContent = allSelected ? '取消全選' : '全選';
+btnSelectAllMem.dataset.allSelected = allSelected ? '1' : '0';
+}
+} else {
+displayList = sortedMembers.slice(0, 7);
+if (btnSelectAllMem) btnSelectAllMem.classList.add('hidden');
+}
+displayList.forEach((m) => {
+const memKey = [normalizeTag(m.en), normalizeTag(m.ko)].filter(Boolean).join('/').toLowerCase();
+if (memKey) mainVisible.members.add(memKey);
+const active = state.selectedMemberIds.has(m.id);
+const wrap = document.createElement('span');
+wrap.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border cursor-pointer transition ${active ? 'chip-active' : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-brand-500'}`;
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.textContent = [m.en, m.ko].filter(Boolean).join(' / ') || '(未命名)';
+btn.onclick = () => {
+if (state.selectedMemberIds.has(m.id)) state.selectedMemberIds.delete(m.id);
+else { state.selectedMemberIds.add(m.id); m.lastUsed = Date.now(); }
+saveStore();
+renderAllChips();
+buildPostText();
+};
+const edit = document.createElement('button');
+edit.type = 'button';
+edit.textContent = '✎';
+edit.title = '編輯成員 Tag';
+edit.className = active ? 'text-white/90 hover:text-white ml-0.5 text-[11px]' : 'text-slate-400 hover:text-brand-600 dark:hover:text-brand-300 ml-0.5 text-[11px]';
+edit.onclick = (e) => {
+e.stopPropagation();
+openEditMemberModal(m);
+};
+const del = document.createElement('button');
+del.type = 'button';
+del.textContent = '×';
+del.className = active ? 'text-white/90 hover:text-white font-bold ml-0.5' : 'text-rose-500 hover:text-rose-700 font-bold ml-0.5';
+del.onclick = (e) => {
+e.stopPropagation();
+openConfirmModal('刪除成員 Tag', `確定要刪除「${btn.textContent}」嗎？`, () => {
+store.members = store.members.filter((x) => x.id !== m.id);
+state.selectedMemberIds.delete(m.id);
+saveStore();
+renderAllChips();
+buildPostText();
+showToast('已刪除成員 Tag');
+}, '確定刪除');
+};
+wrap.appendChild(btn);
+wrap.appendChild(edit);
+wrap.appendChild(del);
+memChips.appendChild(wrap);
+});
+}
+
+// 4b. 共用已選項目排序面板（團體 / 成員 / 活動相關 Tag / 其他 Tag）
+const renderSelectedOrderPanel = ({ panelId, listId, storeItems, selectedSet, orderKey, getLabel }) => {
+const orderPanel = $(panelId);
+const orderList = $(listId);
+if (!orderPanel || !orderList) return;
+const selectedArr = sortSelectedByOrder(
+(storeItems || []).filter((x) => selectedSet.has(x.id)),
+orderKey
+);
+orderPanel.classList.toggle('hidden', selectedArr.length < 2);
+orderList.innerHTML = '';
+if (selectedArr.length < 2) return;
+
+selectedArr.forEach((it, idx) => {
+const chip = document.createElement('span');
+chip.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-xl text-[11px] border border-brand-200 dark:border-brand-800 bg-brand-50/70 dark:bg-brand-900/20 text-brand-700 dark:text-brand-200';
+const leftBtn = document.createElement('button');
+leftBtn.type = 'button';
+leftBtn.textContent = '←';
+leftBtn.disabled = idx === 0;
+leftBtn.className = 'px-1 rounded hover:bg-brand-100 dark:hover:bg-brand-800 disabled:opacity-30 font-bold';
+leftBtn.onclick = () => {
+const ids = selectedArr.map((x) => x.id);
+[ids[idx - 1], ids[idx]] = [ids[idx], ids[idx - 1]];
+const rest = getEffectiveOrder(orderKey).filter((id) => !ids.includes(id));
+state.sessionOrder[orderKey] = [...ids, ...rest];
+renderAllChips();
+buildPostText();
+};
+
+const nameSpan = document.createElement('span');
+nameSpan.className = 'font-medium';
+nameSpan.textContent = getLabel(it);
+
+const rightBtn = document.createElement('button');
+rightBtn.type = 'button';
+rightBtn.textContent = '→';
+rightBtn.disabled = idx === selectedArr.length - 1;
+rightBtn.className = 'px-1 rounded hover:bg-brand-100 dark:hover:bg-brand-800 disabled:opacity-30 font-bold';
+rightBtn.onclick = () => {
+const ids = selectedArr.map((x) => x.id);
+[ids[idx + 1], ids[idx]] = [ids[idx], ids[idx + 1]];
+const rest = getEffectiveOrder(orderKey).filter((id) => !ids.includes(id));
+state.sessionOrder[orderKey] = [...ids, ...rest];
+renderAllChips();
+buildPostText();
+};
+
+chip.appendChild(leftBtn);
+chip.appendChild(nameSpan);
+chip.appendChild(rightBtn);
+orderList.appendChild(chip);
+});
+};
+
+renderSelectedOrderPanel({
+panelId: 'selectedGroupsOrderPanel',
+listId: 'selectedGroupsOrderList',
+storeItems: store.groups,
+selectedSet: state.selectedGroupIds,
+orderKey: 'groupOrder',
+getLabel: (g) => g.name || '(未命名)',
+});
+
+renderSelectedOrderPanel({
+panelId: 'selectedMembersOrderPanel',
+listId: 'selectedMembersOrderList',
+storeItems: store.members,
+selectedSet: state.selectedMemberIds,
+orderKey: 'memberOrder',
+getLabel: (m) => [m.en, m.ko].filter(Boolean).join(' / ') || '(未命名)',
+});
+
+// 5. 活動相關 Tag / 其他 Tag（主畫面最多顯示最近 3 個，支援修改、刪除與關聯標記）
+const renderSimpleTagSection = (category, items, selectedSet, mainId, label, onDelete) => {
+mainVisible[category] = new Set();
+const box = $(mainId);
+if (!box) return;
+box.innerHTML = '';
+const sorted = [...(items || [])].sort((a, b) => (b.lastUsed || 0) - (a.lastUsed || 0));
+sorted.slice(0, 3).forEach((item) => {
+if (item.tag) mainVisible[category].add(item.tag.toLowerCase());
+const active = selectedSet.has(item.id);
+const wrap = document.createElement('span');
+wrap.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs border cursor-pointer transition ${active ? 'chip-active' : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-brand-500'}`;
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.textContent = `${item.tag}${formatTagLabels(item)}`;
+btn.onclick = () => {
+if (selectedSet.has(item.id)) selectedSet.delete(item.id);
+else selectedSet.add(item.id);
+item.lastUsed = Date.now();
+saveStore();
+renderAllChips();
+buildPostText();
+};
+const edit = document.createElement('button');
+edit.type = 'button';
+edit.textContent = '✎';
+edit.title = `編輯${label}`;
+edit.className = active ? 'text-white/90 hover:text-white ml-0.5 text-[11px]' : 'text-slate-400 hover:text-brand-600 ml-0.5 text-[11px]';
+edit.onclick = (e) => { e.stopPropagation(); openEditItemModal(category, item); };
+const del = document.createElement('button');
+del.type = 'button';
+del.textContent = '×';
+del.className = active ? 'text-white/90 hover:text-white font-bold ml-0.5' : 'text-rose-500 hover:text-rose-700 font-bold ml-0.5';
+del.onclick = (e) => {
+e.stopPropagation();
+openConfirmModal(`刪除${label}`, `確定要刪除「${item.tag}」嗎？`, () => onDelete(item), '確定刪除');
+};
+wrap.appendChild(btn);
+wrap.appendChild(edit);
+wrap.appendChild(del);
+box.appendChild(wrap);
+});
+};
+
+renderSimpleTagSection(
+'eventTags', store.eventTags, state.selectedEventTagIds,
+'eventTagChips', '活動相關 Tag',
+(item) => {
+store.eventTags = (store.eventTags || []).filter((x) => x.id !== item.id);
+state.selectedEventTagIds.delete(item.id);
+saveStore();
+renderAllChips();
+buildPostText();
+showToast('已刪除活動相關 Tag');
+}
+);
+
+renderSimpleTagSection(
+'others', store.others, state.selectedOtherIds,
+'otherChips', '其他 Tag',
+(item) => {
+store.others = (store.others || []).filter((x) => x.id !== item.id);
+state.selectedOtherIds.delete(item.id);
+saveStore();
+renderAllChips();
+buildPostText();
+showToast('已刪除其他 Tag');
+}
+);
+
+renderSelectedOrderPanel({
+panelId: 'selectedEventTagsOrderPanel',
+listId: 'selectedEventTagsOrderList',
+storeItems: store.eventTags,
+selectedSet: state.selectedEventTagIds,
+orderKey: 'eventTagOrder',
+getLabel: (t) => t.tag || '(未命名)',
+});
+
+renderSelectedOrderPanel({
+panelId: 'selectedOthersOrderPanel',
+listId: 'selectedOthersOrderList',
+storeItems: store.others,
+selectedSet: state.selectedOtherIds,
+orderKey: 'otherOrder',
+getLabel: (t) => t.tag || '(未命名)',
+});
+
+if (['recGroupsPanel', 'recMembersPanel', 'recEventTagsPanel', 'recOthersPanel'].some((id) => !$('' + id)?.classList.contains('hidden'))) {
+renderRecommendedTags();
+}
+
+// 6. 貼文格式（自定義排列）
+const layoutBox = $('postLayoutList');
+if (layoutBox) {
+layoutBox.innerHTML = '';
+const layout = ensureLayoutItems(store.postLayout || DEFAULT_POST_LAYOUT);
+store.postLayout = layout;
+layout.forEach((item, idx) => {
+const row = document.createElement('div');
+row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs';
+const left = document.createElement('label');
+left.className = 'inline-flex items-center gap-2 cursor-pointer min-w-0';
+const chk = document.createElement('input');
+chk.type = 'checkbox';
+chk.checked = !!item.enabled;
+chk.className = 'rounded text-brand-600';
+chk.onchange = () => {
+item.enabled = chk.checked;
+saveStore();
+buildPostText();
+};
+const span = document.createElement('span');
+span.className = 'font-medium truncate';
+span.textContent = item.label;
+left.appendChild(chk);
+left.appendChild(span);
+
+const right = document.createElement('div');
+right.className = 'flex items-center gap-1 shrink-0';
+const gapBtn = document.createElement('button');
+gapBtn.type = 'button';
+gapBtn.textContent = item.gap === 'blank' ? '空一行' : '換行';
+gapBtn.className = 'px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]';
+gapBtn.onclick = () => {
+item.gap = item.gap === 'blank' ? 'newline' : 'blank';
+saveStore();
+renderAllChips();
+buildPostText();
+};
+const upBtn = document.createElement('button');
+upBtn.type = 'button';
+upBtn.textContent = '↑';
+upBtn.disabled = idx === 0;
+upBtn.className = 'px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 disabled:opacity-30';
+upBtn.onclick = () => {
+[layout[idx - 1], layout[idx]] = [layout[idx], layout[idx - 1]];
+saveStore();
+renderAllChips();
+buildPostText();
+};
+const downBtn = document.createElement('button');
+downBtn.type = 'button';
+downBtn.textContent = '↓';
+downBtn.disabled = idx === layout.length - 1;
+downBtn.className = 'px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 disabled:opacity-30';
+downBtn.onclick = () => {
+[layout[idx + 1], layout[idx]] = [layout[idx], layout[idx + 1]];
+saveStore();
+renderAllChips();
+buildPostText();
+};
+right.appendChild(gapBtn);
+right.appendChild(upBtn);
+right.appendChild(downBtn);
+row.appendChild(left);
+row.appendChild(right);
+layoutBox.appendChild(row);
+});
+}
+}
+
+async function searchAiTags() {
+const keyword = $('inputAiKeyword')?.value.trim();
+if (!keyword) {
+showToast('請輸入團體 / CP / 成員 / 活動關鍵字');
+return;
+}
+lastAiKeyword = keyword;
+const wantGroups = $('aiOptGroups')?.checked;
+const wantMembers = $('aiOptMembers')?.checked;
+const wantEvents = $('aiOptEvents')?.checked;
+const wantEventTags = $('aiOptEventTags')?.checked;
+const wantOthers = $('aiOptOthers')?.checked;
+if (!wantGroups && !wantMembers && !wantEvents && !wantEventTags && !wantOthers) {
+showToast('請至少勾選一項生成項目');
+return;
+}
+
+const status = $('aiStatus');
+if (status) {
+status.classList.remove('hidden');
+status.textContent = `正在搜尋 X (Twitter) 上關於「${keyword}」的真實貼文與常用 Tag...`;
+}
+
+const systemPrompt = `你是一個 K-pop 與亞洲藝人飯拍（Fancam）Hashtag 專家。
+你必須使用 Google 搜尋，嚴格依據 X（site:x.com OR site:twitter.com）上的真實貼文來整理最常用且正確的 Hashtag。
+【嚴格規則】
+1. 絕對禁止捏造或猜測不存在的 Hashtag。
+2. 團體 / CP 名 Tag 需包含 CP 名稱或團體常用 Hashtag。
+3. 成員 Tag 的「英文名 / 原文名」支援非韓國藝人（原文名如韓文、泰文、日文等；查無原文名可留空 ""）。
+4. 若輸入的是活動名字，請一併搜尋該活動的出演陣容，並依需求回傳參與團體 / CP 與成員 Tag。
+5. 只輸出純 JSON，不要有任何多餘說明文字，格式如下：
+{
+"groups": [{"name": "名稱", "tags": ["#Tag1", "#Tag2"]}],
+"members": [{"group": "所屬團體", "en": "#EnglishName", "ko": "#原文名"}],
+"events": [{"name": "活動名稱"}],
+"eventTags": [{"label": "活動相關說明", "tags": ["#EventTag1", "#EventTag2"]}],
+"others": [{"label": "其他分類或說明", "tags": ["#Tag1", "#Tag2"]}]
+}`;
+
+const userPrompt = `關鍵字：${keyword}
+請依據 X (site:x.com OR site:twitter.com) 真實貼文回傳以下勾選項目（未勾選請回傳空陣列 []）：
+- 團體 / CP 名 Tag：${wantGroups ? '需要' : '不需要'}
+- 成員 Tag（英/原文名）：${wantMembers ? '需要' : '不需要'}
+- 活動名字 (Event Name)：${wantEvents ? '需要' : '不需要'}
+- 活動相關 Tag：${wantEventTags ? '需要' : '不需要'}
+- 其他 Tag：${wantOthers ? '需要' : '不需要'}`;
+
+try {
+const rawText = await callAiModel(systemPrompt, userPrompt);
+const parsed = extractJsonFromText(rawText) || {};
+const toTagArray = (val) => (Array.isArray(val) ? val : typeof val === 'string' ? val.split(/\s+/) : []).map(normalizeTag).filter(Boolean);
+
+aiSuggestions = {
+groups: wantGroups ? (Array.isArray(parsed.groups) ? parsed.groups : []).map((g) => ({ ...g, checked: true, tags: toTagArray(g.tags) })).filter((g) => g.name || g.tags.length > 0) : [],
+members: wantMembers ? (Array.isArray(parsed.members) ? parsed.members : []).map((m) => ({ ...m, checked: true, en: normalizeTag(m.en), ko: normalizeTag(m.ko) })).filter((m) => m.en || m.ko) : [],
+events: wantEvents ? (Array.isArray(parsed.events) ? parsed.events : []).map((e) => ({ name: typeof e === 'string' ? e : (e?.name || ''), checked: true })).filter((e) => e.name) : [],
+eventTags: wantEventTags ? (Array.isArray(parsed.eventTags) ? parsed.eventTags : []).map((o) => ({ label: (typeof o === 'string' ? keyword : o?.label) || keyword, checked: true, tags: toTagArray(typeof o === 'string' ? o : o?.tags) })).filter((o) => o.tags.length > 0) : [],
+others: wantOthers ? (Array.isArray(parsed.others) ? parsed.others : []).map((o) => ({ label: (typeof o === 'string' ? keyword : o?.label) || keyword, checked: true, tags: toTagArray(typeof o === 'string' ? o : o?.tags) })).filter((o) => o.tags.length > 0) : [],
+};
+const total = Object.values(aiSuggestions).reduce((sum, arr) => sum + arr.length, 0);
+renderAiSuggestions(total === 0);
+if (status) {
+status.textContent = total > 0
+? `已完成「${keyword}」的 X 真實貼文搜尋，共找到 ${total} 筆結果，請勾選要新增的項目（可單獨刪除 Tag 或按「↻ 重新生成」）。`
+: `未取得任何 Tag（可能是配額 / 模型回傳空值或搜尋受限），請按「↻ 重新生成」重試或切換模型。`;
+}
+} catch (err) {
+const reason = formatAiError(err);
+if (status) status.textContent = `搜尋失敗：${reason}`;
+showToast(`AI 搜尋失敗：${reason}`);
+}
+}
+
+async function regenerateSingleAiItem(category, idx) {
+const item = aiSuggestions[category]?.[idx];
+if (!item) return;
+const targetName = category === 'members'
+? [item.group, item.en, item.ko].filter(Boolean).join(' ')
+: (item.name || item.label || lastAiKeyword);
+
+showToast(`正在重新搜尋「${targetName}」的 X 常用 Tag...`);
+const systemPrompt = `你是一個 K-pop 與亞洲藝人飯拍 Hashtag 專家。必須使用 Google 搜尋依據 site:x.com OR site:twitter.com 真實貼文，禁止捏造。只輸出純 JSON：
+- 若為 groups：{"tags": ["#Tag1", "#Tag2"]}
+- 若為 members：{"en": "#EnglishName", "ko": "#原文名"}
+- 若為 events：{"name": "活動名稱"}
+- 若為 eventTags：{"tags": ["#EventTag1", "#EventTag2"]}
+- 若為 others：{"tags": ["#Tag1", "#Tag2"]}`;
+const userPrompt = `類別：${category}\n目標項目：${targetName}\n請提供另一組在 X (Twitter) 上真實常用的替代或更準確的結果。`;
+
+try {
+const rawText = await callAiModel(systemPrompt, userPrompt);
+const parsed = extractJsonFromText(rawText);
+if (!parsed) throw new Error('Invalid JSON');
+
+if (category === 'groups' || category === 'eventTags' || category === 'others') {
+if (Array.isArray(parsed.tags) && parsed.tags.length > 0) {
+item.tags = parsed.tags.map(normalizeTag).filter(Boolean);
+}
+} else if (category === 'members') {
+if (parsed.en) item.en = normalizeTag(parsed.en);
+if (parsed.ko !== undefined) item.ko = normalizeTag(parsed.ko);
+} else if (category === 'events' && parsed.name) {
+item.name = parsed.name;
+}
+renderAiSuggestions();
+showToast(`已重新生成「${targetName}」`);
+} catch (err) {
+showToast(`重新生成失敗：${formatAiError(err)}`);
+}
+}
+
+function renderAiSuggestions(showEmptyState = false) {
+const box = $('aiSuggestionsBox');
+const card = $('aiResultCard');
+const confirmBtn = $('btnAiConfirmAdd');
+const selectAllBtn = $('btnAiSelectAll');
+if (!box || !card) return;
+const total = Object.values(aiSuggestions).reduce((sum, arr) => sum + arr.length, 0);
+card.classList.toggle('hidden', total === 0 && !showEmptyState);
+if (confirmBtn) confirmBtn.classList.toggle('hidden', total === 0);
+if (selectAllBtn) selectAllBtn.classList.toggle('hidden', total === 0);
+box.innerHTML = '';
+
+if (total === 0) {
+if (showEmptyState) {
+const empty = document.createElement('div');
+empty.className = 'p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2';
+empty.innerHTML = `<span>未取得任何 Tag（可能是配額 / 模型回傳空值或搜尋受限）。</span>`;
+const retryBtn = document.createElement('button');
+retryBtn.type = 'button';
+retryBtn.textContent = '↻ 重新生成';
+retryBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white hover:bg-violet-700 transition';
+retryBtn.onclick = () => searchAiTags();
+empty.appendChild(retryBtn);
+box.appendChild(empty);
+}
+return;
+}
+
+const renderSection = (title, category, items) => {
+if (!items || items.length === 0) return;
+const sec = document.createElement('div');
+sec.className = 'space-y-2';
+sec.innerHTML = `<h4 class="text-xs font-bold text-slate-600 dark:text-slate-300">${title}</h4>`;
+
+items.forEach((item, idx) => {
+const row = document.createElement('div');
+row.className = 'flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs';
+
+const left = document.createElement('div');
+left.className = 'flex flex-wrap items-center gap-2 min-w-0 flex-1';
+
+const chk = document.createElement('input');
+chk.type = 'checkbox';
+chk.checked = !!item.checked;
+chk.className = 'rounded text-brand-600';
+chk.onchange = () => { item.checked = chk.checked; };
+left.appendChild(chk);
+
+if (category === 'groups' || category === 'eventTags' || category === 'others') {
+const label = document.createElement('span');
+label.className = 'font-semibold';
+label.textContent = item.name || item.label || '項目';
+left.appendChild(label);
+
+(item.tags || []).forEach((tag, tIdx) => {
+const chip = document.createElement('span');
+chip.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700';
+chip.innerHTML = `<span>${tag}</span>`;
+const delTag = document.createElement('button');
+delTag.type = 'button';
+delTag.textContent = '×';
+delTag.className = 'text-rose-500 font-bold hover:text-rose-700';
+delTag.onclick = () => {
+item.tags.splice(tIdx, 1);
+if (item.tags.length === 0) aiSuggestions[category].splice(idx, 1);
+renderAiSuggestions();
+};
+chip.appendChild(delTag);
+left.appendChild(chip);
+});
+} else if (category === 'members') {
+if (item.group) {
+const grpLabel = document.createElement('span');
+grpLabel.className = 'font-semibold text-slate-600 dark:text-slate-300';
+grpLabel.textContent = `[${item.group}]`;
+left.appendChild(grpLabel);
+}
+['en', 'ko'].forEach((field) => {
+const val = item[field];
+if (!val) return;
+const chip = document.createElement('span');
+chip.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700';
+chip.innerHTML = `<span>${val}</span>`;
+const delTag = document.createElement('button');
+delTag.type = 'button';
+delTag.textContent = '×';
+delTag.className = 'text-rose-500 font-bold hover:text-rose-700';
+delTag.onclick = () => {
+item[field] = '';
+if (!item.en && !item.ko) aiSuggestions.members.splice(idx, 1);
+renderAiSuggestions();
+};
+chip.appendChild(delTag);
+left.appendChild(chip);
+});
+} else if (category === 'events') {
+const text = document.createElement('span');
+text.className = 'font-medium';
+text.textContent = item.name || '';
+left.appendChild(text);
+}
+
+row.appendChild(left);
+
+const actions = document.createElement('div');
+actions.className = 'flex items-center gap-1.5 shrink-0';
+
+const regenBtn = document.createElement('button');
+regenBtn.type = 'button';
+regenBtn.textContent = '↻ 再生成';
+regenBtn.className = 'px-2 py-1 rounded-lg bg-violet-50 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300 hover:bg-violet-100 transition';
+regenBtn.onclick = () => regenerateSingleAiItem(category, idx);
+
+const delBtn = document.createElement('button');
+delBtn.type = 'button';
+delBtn.textContent = '×';
+delBtn.className = 'px-1.5 py-1 rounded-lg text-rose-500 hover:text-rose-700 font-bold';
+delBtn.onclick = () => {
+aiSuggestions[category].splice(idx, 1);
+renderAiSuggestions();
+};
+
+actions.appendChild(regenBtn);
+actions.appendChild(delBtn);
+row.appendChild(actions);
+sec.appendChild(row);
+});
+
+box.appendChild(sec);
+};
+
+renderSection('團體 / CP 名 Tag', 'groups', aiSuggestions.groups);
+renderSection('成員 Tag（英 / 原文名）', 'members', aiSuggestions.members);
+renderSection('活動名字', 'events', aiSuggestions.events);
+renderSection('活動相關 Tag', 'eventTags', aiSuggestions.eventTags);
+renderSection('其他 Tag', 'others', aiSuggestions.others);
+}
+
+function confirmAddAiTags() {
+let added = 0;
+const now = Date.now();
+(aiSuggestions.groups || []).filter((g) => g.checked).forEach((g) => {
+if (!g.name) return;
+store.groups.push({ id: generateId('grp'), name: g.name, tags: (g.tags || []).map(normalizeTag).filter(Boolean), lastUsed: now });
+added++;
+});
+(aiSuggestions.members || []).filter((m) => m.checked).forEach((m) => {
+if (!m.en && !m.ko && !(m.extra && m.extra.length)) return;
+store.members.push({ id: generateId('mem'), group: m.group || '', en: normalizeTag(m.en), ko: normalizeTag(m.ko), extra: (m.extra || []).map(normalizeTag).filter(Boolean), lastUsed: now });
+added++;
+});
+(aiSuggestions.events || []).filter((e) => e.checked).forEach((e) => {
+if (!e.name) return;
+store.events.push({ id: generateId('ev'), name: e.name, lastUsed: now });
+added++;
+});
+(aiSuggestions.eventTags || []).filter((o) => o.checked).forEach((o) => {
+(o.tags || []).map(normalizeTag).filter(Boolean).forEach((tag) => {
+store.eventTags.push({
+id: generateId('evtag'),
+tag,
+groupLabel: o.groupLabel || '',
+memberLabel: o.memberLabel || '',
+eventLabel: o.eventLabel || '',
+lastUsed: now,
+});
+added++;
+});
+});
+(aiSuggestions.others || []).filter((o) => o.checked).forEach((o) => {
+(o.tags || []).map(normalizeTag).filter(Boolean).forEach((tag) => {
+store.others.push({
+id: generateId('oth'),
+tag,
+groupLabel: o.groupLabel || '',
+memberLabel: o.memberLabel || '',
+eventLabel: o.eventLabel || '',
+lastUsed: now,
+});
+added++;
+});
+});
+saveStore();
+renderAllChips();
+showToast(`已新增 ${added} 個項目到 App`);
+}
+
+function switchAiSubTab(mode) {
+const isManual = mode === 'manual';
+$('aiPanelApi')?.classList.toggle('hidden', isManual);
+$('aiPanelManual')?.classList.toggle('hidden', !isManual);
+const apiBtn = $('aiSubTabApi');
+const manBtn = $('aiSubTabManual');
+if (apiBtn) {
+apiBtn.classList.toggle('bg-white', !isManual);
+apiBtn.classList.toggle('dark:bg-slate-700', !isManual);
+apiBtn.classList.toggle('text-brand-600', !isManual);
+apiBtn.classList.toggle('shadow-sm', !isManual);
+}
+if (manBtn) {
+manBtn.classList.toggle('bg-white', isManual);
+manBtn.classList.toggle('dark:bg-slate-700', isManual);
+manBtn.classList.toggle('text-brand-600', isManual);
+manBtn.classList.toggle('shadow-sm', isManual);
+}
+}
+
+function buildManualAiPrompt(keyword) {
+const wantGroups = $('manualOptGroups')?.checked !== false;
+const wantMembers = $('manualOptMembers')?.checked !== false;
+const wantEvents = $('manualOptEvents')?.checked !== false;
+const wantEventTags = $('manualOptEventTags')?.checked !== false;
+const wantOthers = $('manualOptOthers')?.checked !== false;
+
+return `你是一位精通 K-pop、泰圈 CP 與亞洲藝人飯拍（Fancam）社群營運的專家。
+請針對關鍵字「${keyword}」，依據 X (Twitter) 與 Instagram 真實飯拍貼文習慣，**一次輸出盡可能完整且豐富的常用 Tags 與名稱**，避免遺漏，嚴禁捏造不存在的資訊。
+
+請嚴格按照以下需求整理（未勾選項目請回傳空陣列 []）：
+1. 團體 / CP 名 Tag（${wantGroups ? '需要：請列出完整官方英文名、韓/泰/日文原文名、常用縮寫與相關 CP Tag，至少 2–5 組' : '不需要'}）
+2. 所有相關成員 Tag（${wantMembers ? '需要：請涵蓋該團體或活動【全部成員】，每位成員皆列出所屬團體 group、英文名 en、韓/泰/日文原文名 ko、以及中文名/全名/暱稱等常用額外 Tag 放進 extra 陣列' : '不需要'}）
+3. 活動與演唱會名稱（${wantEvents ? '需要：請列出近期巡演、見面會、音樂節、頒獎典禮或打歌節目完整官方標準名稱，至少 3–6 個' : '不需要'}）
+4. 活動相關 Tag（${wantEventTags ? '需要：請列出巡演、見面會、Day1/Day2、場次、頒獎典禮等高熱度活動 Hashtag，至少 5–10 個，並盡量填寫對應 groupLabel 與 eventLabel' : '不需要'}）
+5. 其他高熱度飯拍 Tag（${wantOthers ? '需要：請列出代表歌曲名、粉絲名、官方廠牌與社群高熱度飯拍通用 Tag 如 #fancam #직캠 #4K 等，至少 6–12 個' : '不需要'}）
+
+【輸出格式要求】
+請**只輸出單一純 JSON 程式碼區塊**（不要加多餘說明），格式如下：
+\`\`\`json
+{
+  "groups": [
+    {"name": "團體或CP名", "tags": ["#英文Tag", "#原文Tag"]}
+  ],
+  "members": [
+    {"group": "所屬團體", "en": "#EnglishName", "ko": "#原文名", "extra": ["#中文名", "#全名或暱稱"]}
+  ],
+  "events": [
+    {"name": "完整活動或演唱會名稱"}
+  ],
+  "eventTags": [
+    {"label": "活動分類說明", "groupLabel": "對應團體(選填)", "eventLabel": "對應活動(選填)", "tags": ["#EventTag1", "#EventTag2"]}
+  ],
+  "others": [
+    {"label": "歌曲/粉絲/飯拍熱度Tag", "groupLabel": "對應團體(選填)", "tags": ["#fancam", "#직캠", "#主打歌名"]}
+  ]
+}
+\`\`\``;
+}
+
+function copyTextFallback(text) {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+return navigator.clipboard.writeText(text).catch(() => {
+const ta = document.createElement('textarea');
+ta.value = text;
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+document.execCommand('copy');
+document.body.removeChild(ta);
+});
+}
+const ta = document.createElement('textarea');
+ta.value = text;
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+document.execCommand('copy');
+document.body.removeChild(ta);
+return Promise.resolve();
+}
+
+function parseManualAiReply() {
+const rawText = ($('inputManualAiReply')?.value || '').trim();
+const status = $('manualAiStatus');
+if (!rawText) {
+showToast('請先貼上 AI 回覆內容');
+return;
+}
+const keyword = ($('inputManualAiKeyword')?.value || '').trim() || '手動匯入';
+const toTagArray = (val) => (Array.isArray(val) ? val : typeof val === 'string' ? val.split(/\s+/) : []).map(normalizeTag).filter(Boolean);
+
+const parsed = extractJsonFromText(rawText);
+if (parsed && typeof parsed === 'object') {
+aiSuggestions = {
+groups: (Array.isArray(parsed.groups) ? parsed.groups : []).map((g) => ({
+name: typeof g === 'string' ? g : (g?.name || ''),
+tags: toTagArray(typeof g === 'string' ? g : g?.tags),
+checked: true,
+})).filter((g) => g.name || g.tags.length > 0),
+members: (Array.isArray(parsed.members) ? parsed.members : []).map((m) => ({
+group: m?.group || '',
+en: normalizeTag(m?.en),
+ko: normalizeTag(m?.ko),
+extra: toTagArray(m?.extra),
+checked: true,
+})).filter((m) => m.en || m.ko || m.extra.length > 0),
+events: (Array.isArray(parsed.events) ? parsed.events : []).map((e) => ({
+name: typeof e === 'string' ? e : (e?.name || ''),
+checked: true,
+})).filter((e) => e.name),
+eventTags: (Array.isArray(parsed.eventTags) ? parsed.eventTags : []).map((o) => ({
+label: (typeof o === 'string' ? keyword : o?.label) || keyword,
+groupLabel: typeof o === 'object' ? (o?.groupLabel || '') : '',
+memberLabel: typeof o === 'object' ? (o?.memberLabel || '') : '',
+eventLabel: typeof o === 'object' ? (o?.eventLabel || '') : '',
+tags: toTagArray(typeof o === 'string' ? o : o?.tags),
+checked: true,
+})).filter((o) => o.tags.length > 0),
+others: (Array.isArray(parsed.others) ? parsed.others : []).map((o) => ({
+label: (typeof o === 'string' ? keyword : o?.label) || keyword,
+groupLabel: typeof o === 'object' ? (o?.groupLabel || '') : '',
+memberLabel: typeof o === 'object' ? (o?.memberLabel || '') : '',
+eventLabel: typeof o === 'object' ? (o?.eventLabel || '') : '',
+tags: toTagArray(typeof o === 'string' ? o : o?.tags),
+checked: true,
+})).filter((o) => o.tags.length > 0),
+};
+} else {
+// 備用條列解析：直接擷取文字中所有 #Hashtag
+const tags = [...new Set((rawText.match(/#[^\s#,，。;；、()\[\]「」]+/g) || []).map(normalizeTag).filter(Boolean))];
+aiSuggestions = {
+groups: [],
+members: [],
+events: [],
+eventTags: [],
+others: tags.length ? [{ label: `${keyword}（純文字擷取）`, tags, checked: true }] : [],
+};
+}
+
+const total = Object.values(aiSuggestions).reduce((sum, arr) => sum + arr.length, 0);
+renderAiSuggestions(false);
+if (status) {
+status.classList.remove('hidden');
+status.textContent = total > 0
+? `已成功解析 ${total} 筆候選項目！請在下方「搜尋 / 解析結果確認清單」勾選後按「✅ 確認新增」。`
+: '無法從貼上內容解析出任何 Tag，請確認貼上的回覆包含 JSON 或 #Hashtag。';
+}
+showToast(total > 0 ? `已解析 ${total} 筆項目` : '未解析到有效 Tag');
+}
+
+function init() {
+// 初始化主題、字體與資料畫面
+applyTheme(store.theme || 'light');
+initAiSettingsUI();
+populateFontSelects();
+renderAllChips();
+buildPostText();
+
+// 主分頁導覽切換
+$('tabCompose')?.addEventListener('click', () => switchTab('compose'));
+$('tabHistory')?.addEventListener('click', () => switchTab('history'));
+$('tabAi')?.addEventListener('click', () => switchTab('ai'));
+
+const updateMemberModeButtons = () => {
+const current = store.memberDisplayMode || 'twoLine';
+document.querySelectorAll('[data-member-mode]').forEach((btn) => {
+const active = btn.dataset.memberMode === current;
+btn.classList.toggle('bg-white', active);
+btn.classList.toggle('dark:bg-slate-700', active);
+btn.classList.toggle('text-brand-600', active);
+btn.classList.toggle('dark:text-brand-200', active);
+btn.classList.toggle('shadow-sm', active);
+btn.classList.toggle('text-slate-600', !active);
+btn.classList.toggle('dark:text-slate-300', !active);
+});
+};
+updateMemberModeButtons();
+// 日間 / 夜間模式
+$('btnThemeToggle')?.addEventListener('click', () => {
+store.theme = store.theme === 'dark' ? 'light' : 'dark';
+saveStore();
+applyTheme(store.theme);
+});
+
+// 確認彈窗
+$('btnConfirmCancel')?.addEventListener('click', closeConfirmModal);
+$('btnConfirmOk')?.addEventListener('click', () => {
+const fn = confirmAction;
+closeConfirmModal();
+if (typeof fn === 'function') fn();
+});
+
+// 編輯成員 Tag 彈窗
+$('btnEditMemberCancel')?.addEventListener('click', closeEditMemberModal);
+$('btnEditMemberSave')?.addEventListener('click', () => {
+if (!editingMemberId) return;
+const member = store.members.find((x) => x.id === editingMemberId);
+if (!member) return closeEditMemberModal();
+const group = $('editMemberGroup')?.value.trim() || '';
+const en = normalizeTag($('editMemberEn')?.value.trim() || '');
+const ko = normalizeTag($('editMemberKo')?.value.trim() || '');
+const extra = ($('editMemberExtra')?.value.trim() || '').split(/\s+/).map(normalizeTag).filter(Boolean);
+if (!en && !ko && extra.length === 0) return showToast('請至少填寫英文名或原文名');
+member.group = group;
+member.en = en;
+member.ko = ko;
+member.extra = extra;
+saveStore();
+closeEditMemberModal();
+renderAllChips();
+buildPostText();
+if (currentMoreCategory === 'members') renderMoreModalList();
+showToast('已更新成員 Tag');
+});
+
+// 更多... 彈出式清單與通用編輯彈窗
+$('btnMoreModalClose')?.addEventListener('click', closeMoreItemsModal);
+$('moreItemsModal')?.addEventListener('click', (e) => {
+if (e.target === $('moreItemsModal')) closeMoreItemsModal();
+});
+$('moreModalSearch')?.addEventListener('input', renderMoreModalList);
+$('btnEditItemCancel')?.addEventListener('click', closeEditItemModal);
+$('btnEditItemSave')?.addEventListener('click', () => {
+if (!editingItemState) return;
+const { category, id } = editingItemState;
+const primaryVal = ($('editItemPrimary')?.value || '').trim();
+if (!primaryVal) return showToast('請填寫名稱或 Tag 內容');
+
+if (category === 'events') {
+const item = (store.events || []).find((x) => x.id === id);
+if (item) item.name = primaryVal;
+} else if (category === 'parts') {
+const item = (store.parts || []).find((x) => x.id === id);
+if (item) item.name = primaryVal;
+} else if (category === 'groups') {
+const item = (store.groups || []).find((x) => x.id === id);
+const secRaw = ($('editItemSecondary')?.value || '').trim();
+if (item) {
+item.name = primaryVal;
+item.tags = (secRaw ? secRaw.split(/\s+/) : [primaryVal]).map(normalizeTag).filter(Boolean);
+}
+} else if (category === 'eventTags' || category === 'others') {
+const list = category === 'eventTags' ? store.eventTags : store.others;
+const item = (list || []).find((x) => x.id === id);
+if (item) {
+item.tag = normalizeTag(primaryVal);
+item.groupLabel = ($('editItemGroupLabel')?.value || '').trim();
+item.memberLabel = ($('editItemMemberLabel')?.value || '').trim();
+item.eventLabel = ($('editItemEventLabel')?.value || '').trim();
+}
+}
+saveStore();
+closeEditItemModal();
+renderAllChips();
+buildPostText();
+if (currentMoreCategory) renderMoreModalList();
+showToast('已更新項目');
+});
+
+// 備份 / 還原 JSON
+$('btnExportBackup')?.addEventListener('click', () => {
+const payload = { store, history: loadHistory() };
+const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `fancam_tags_backup_${getTodayYYMMDD()}.json`;
+a.click();
+URL.revokeObjectURL(url);
+showToast('已匯出備份檔');
+});
+$('btnImportBackup')?.addEventListener('click', () => $('fileImportInput')?.click());
+$('fileImportInput')?.addEventListener('change', (e) => {
+const file = e.target.files?.[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = () => {
+try {
+const data = JSON.parse(String(reader.result || '{}'));
+if (data.store) {
+store = { ...defaultStore(), ...data.store };
+store.postLayout = ensureLayoutItems(store.postLayout);
+store.defaultPostLayout = ensureLayoutItems(store.defaultPostLayout);
+saveStore();
+}
+if (Array.isArray(data.history)) saveHistoryList(data.history);
+applyTheme(store.theme || 'light');
+initAiSettingsUI();
+populateFontSelects();
+renderAllChips();
+buildPostText();
+showToast('備份還原成功！');
+} catch (err) {
+showToast('備份檔案格式不正確');
+}
+};
+reader.readAsText(file);
+e.target.value = '';
+});
+
+// 快捷操作
+$('btnLoadLast')?.addEventListener('click', loadLastUsedPost);
+$('btnClearAll')?.addEventListener('click', () => {
+openConfirmModal('清空全部內容', '確定要清空目前的輸入與已勾選的 Tag 嗎？（不會刪除已儲存的 Tag）', () => {
+applyFormState({ date: '', event: '', part: '', content: '', fontDate: 'normal', fontEvent: 'normal', fontPart: 'normal', fontContent: 'normal', groupIds: [], memberIds: [], eventTagIds: [], otherIds: [] });
+showToast('已清空目前表單');
+}, '確定清空');
+});
+
+// 輸入欄位即時更新預覽與建議日期
+['inputEvent', 'inputPart', 'inputDate', 'inputContent'].forEach((id) => {
+$(id)?.addEventListener('input', () => {
+buildPostText();
+if (id !== 'inputDate') renderAllChips();
+});
+});
+['fontEvent', 'fontPart', 'fontDate', 'fontContent'].forEach((id) => {
+$(id)?.addEventListener('change', buildPostText);
+});
+
+// 1. 活動名字 & 2. 副標題
+$('btnAddEvent')?.addEventListener('click', () => {
+const name = $('inputEvent')?.value.trim();
+if (!name) return showToast('請先輸入活動名字');
+if (!store.events.some((e) => e.name === name)) {
+store.events.push({ id: generateId('ev'), name, lastUsed: Date.now() });
+saveStore();
+renderAllChips();
+showToast('已儲存活動名字');
+} else {
+showToast('此活動名字已存在');
+}
+});
+$('btnAddPart')?.addEventListener('click', () => {
+const name = $('inputPart')?.value.trim();
+if (!name) return showToast('請先輸入副標題');
+if (!store.parts) store.parts = [];
+if (!store.parts.some((p) => p.name === name)) {
+store.parts.push({ id: generateId('pt'), name, lastUsed: Date.now() });
+saveStore();
+renderAllChips();
+showToast('已儲存副標題');
+} else {
+showToast('此副標題已存在');
+}
+});
+$('btnMoreEvents')?.addEventListener('click', () => openMoreItemsModal('events'));
+$('btnMoreParts')?.addEventListener('click', () => openMoreItemsModal('parts'));
+$('btnMoreGroups')?.addEventListener('click', () => openMoreItemsModal('groups'));
+$('btnMoreMembers')?.addEventListener('click', () => openMoreItemsModal('members'));
+$('btnMoreEventTags')?.addEventListener('click', () => openMoreItemsModal('eventTags'));
+$('btnMoreOthers')?.addEventListener('click', () => openMoreItemsModal('others'));
+
+$('btnOpenAddGroup')?.addEventListener('click', () => openAddTagModal('groups'));
+$('btnOpenAddMember')?.addEventListener('click', () => openAddTagModal('members'));
+$('btnOpenAddEventTag')?.addEventListener('click', () => openAddTagModal('eventTags'));
+$('btnOpenAddOther')?.addEventListener('click', () => openAddTagModal('others'));
+$('btnAddTagCloseX')?.addEventListener('click', closeAddTagModal);
+$('addTagModal')?.addEventListener('click', (e) => {
+if (e.target === $('addTagModal')) closeAddTagModal();
+});
+document.querySelectorAll('[data-close-add-modal]').forEach((btn) => {
+btn.addEventListener('click', closeAddTagModal);
+});
+
+// 3. 日期
+$('btnTodayDate')?.addEventListener('click', () => {
+$('inputDate').value = getTodayYYMMDD();
+buildPostText();
+showToast('已填入今日日期');
+});
+
+// 本機「更多推薦tags」按鈕（各區獨立展開／收合）
+[
+['btnRecGroups', 'groups'],
+['btnRecMembers', 'members'],
+['btnRecEventTags', 'eventTags'],
+['btnRecOthers', 'others'],
+].forEach(([id, cat]) => {
+$(id)?.addEventListener('click', () => recommendTagsForEvent($('inputEvent')?.value || '', cat));
+});
+
+// 5. 團體 / CP 名
+$('btnAddGroup')?.addEventListener('click', () => {
+const name = $('inputGroupName')?.value.trim();
+const tagsRaw = $('inputGroupTags')?.value.trim();
+if (!name) return showToast('請輸入團體 / CP 名稱');
+const tags = (tagsRaw ? tagsRaw.split(/\s+/) : [name]).map(normalizeTag).filter(Boolean);
+store.groups.push({ id: generateId('grp'), name, tags, lastUsed: Date.now() });
+$('inputGroupName').value = '';
+$('inputGroupTags').value = '';
+saveStore();
+closeAddTagModal();
+renderAllChips();
+showToast('已新增團體 / CP Tag');
+});
+
+// 6. 成員
+$('btnSelectAllGroupMembers')?.addEventListener('click', () => {
+const selectedGroupNames = getSelectedGroupNameSet();
+if (selectedGroupNames.size === 0) return;
+const matched = (store.members || []).filter((m) => selectedGroupNames.has((m.group || '').toLowerCase()));
+if (matched.length === 0) return;
+const allSelected = matched.every((m) => state.selectedMemberIds.has(m.id));
+if (allSelected) {
+matched.forEach((m) => state.selectedMemberIds.delete(m.id));
+showToast('已取消全選成員');
+} else {
+const now = Date.now();
+matched.forEach((m) => { state.selectedMemberIds.add(m.id); m.lastUsed = now; });
+showToast(`已全選 ${matched.length} 位成員`);
+}
+saveStore();
+renderAllChips();
+buildPostText();
+});
+$('btnAddMember')?.addEventListener('click', () => {
+const group = $('inputMemberGroup')?.value.trim() || '';
+const en = normalizeTag($('inputMemberEn')?.value.trim() || '');
+const ko = normalizeTag($('inputMemberKo')?.value.trim() || '');
+const extra = ($('inputMemberExtra')?.value.trim() || '').split(/\s+/).map(normalizeTag).filter(Boolean);
+if (!en && !ko && extra.length === 0) return showToast('請至少填寫英文名或原文名');
+store.members.push({ id: generateId('mem'), group, en, ko, extra, lastUsed: Date.now() });
+['inputMemberGroup', 'inputMemberEn', 'inputMemberKo', 'inputMemberExtra'].forEach((id) => { $(id).value = ''; });
+saveStore();
+closeAddTagModal();
+renderAllChips();
+showToast('已新增成員 Tag');
+});
+document.querySelectorAll('[data-member-mode]').forEach((btn) => {
+btn.addEventListener('click', () => {
+store.memberDisplayMode = btn.dataset.memberMode;
+updateMemberModeButtons();
+saveStore();
+buildPostText();
+});
+});
+const bindSaveDefaultOrder = (btnId, label, storeGetter, selectedSetGetter, orderKey) => {
+$(btnId)?.addEventListener('click', () => {
+openConfirmModal('設為默認次序', `確定要將目前勾選的${label}順序設為默認輸出次序嗎？`, () => {
+const sortedIds = sortSelectedByOrder(
+(storeGetter() || []).filter((x) => selectedSetGetter().has(x.id)),
+orderKey
+).map((x) => x.id);
+const rest = (store[orderKey] || []).filter((id) => !sortedIds.includes(id));
+store[orderKey] = [...sortedIds, ...rest];
+state.sessionOrder[orderKey] = null;
+saveStore();
+showToast(`已儲存${label}默認輸出次序`);
+}, '確定儲存');
+});
+};
+bindSaveDefaultOrder('btnSaveGroupOrder', '團體 / CP 名 Tag', () => store.groups, () => state.selectedGroupIds, 'groupOrder');
+bindSaveDefaultOrder('btnSaveMemberOrder', '成員', () => store.members, () => state.selectedMemberIds, 'memberOrder');
+bindSaveDefaultOrder('btnSaveEventTagOrder', '活動相關 Tag', () => store.eventTags, () => state.selectedEventTagIds, 'eventTagOrder');
+bindSaveDefaultOrder('btnSaveOtherOrder', '其他 Tag', () => store.others, () => state.selectedOtherIds, 'otherOrder');
+
+// 7. 活動相關 Tag
+$('btnAddEventTag')?.addEventListener('click', () => {
+const raw = $('inputEventTag')?.value.trim();
+if (!raw) return showToast('請輸入活動相關 Tag');
+const groupLabel = ($('inputEventTagGroupLabel')?.value || '').trim();
+const memberLabel = ($('inputEventTagMemberLabel')?.value || '').trim();
+const eventLabel = ($('inputEventTagEventLabel')?.value || '').trim();
+raw.split(/\s+/).map(normalizeTag).filter(Boolean).forEach((tag) => {
+store.eventTags.push({ id: generateId('evtag'), tag, groupLabel, memberLabel, eventLabel, lastUsed: Date.now() });
+});
+['inputEventTag', 'inputEventTagGroupLabel', 'inputEventTagMemberLabel', 'inputEventTagEventLabel'].forEach((id) => { if ($(id)) $(id).value = ''; });
+saveStore();
+closeAddTagModal();
+renderAllChips();
+showToast('已新增活動相關 Tag');
+});
+
+// 8. 其他 Tag
+$('btnAddOther')?.addEventListener('click', () => {
+const raw = $('inputOtherTag')?.value.trim();
+if (!raw) return showToast('請輸入其他 Tag');
+const groupLabel = ($('inputOtherTagGroupLabel')?.value || '').trim();
+const memberLabel = ($('inputOtherTagMemberLabel')?.value || '').trim();
+const eventLabel = ($('inputOtherTagEventLabel')?.value || '').trim();
+raw.split(/\s+/).map(normalizeTag).filter(Boolean).forEach((tag) => {
+store.others.push({ id: generateId('oth'), tag, groupLabel, memberLabel, eventLabel, lastUsed: Date.now() });
+});
+['inputOtherTag', 'inputOtherTagGroupLabel', 'inputOtherTagMemberLabel', 'inputOtherTagEventLabel'].forEach((id) => { if ($(id)) $(id).value = ''; });
+saveStore();
+closeAddTagModal();
+renderAllChips();
+showToast('已新增其他 Tag');
+});
+
+// 9. 貼文格式
+$('btnSavePostLayout')?.addEventListener('click', () => {
+openConfirmModal('設為默認順序', '確定要將目前的貼文格式順序設為默認順序嗎？', () => {
+store.defaultPostLayout = JSON.parse(JSON.stringify(store.postLayout || DEFAULT_POST_LAYOUT));
+saveStore();
+showToast('已儲存貼文格式默認順序');
+}, '確定儲存');
+});
+$('btnResetPostLayout')?.addEventListener('click', () => {
+store.postLayout = JSON.parse(JSON.stringify(store.defaultPostLayout || DEFAULT_POST_LAYOUT));
+saveStore();
+renderAllChips();
+buildPostText();
+showToast('已重設為預設格式');
+});
+
+// 新增自訂字體
+$('btnToggleAddFont')?.addEventListener('click', () => $('addFontPanel')?.classList.toggle('hidden'));
+$('btnCancelAddFont')?.addEventListener('click', () => $('addFontPanel')?.classList.add('hidden'));
+$('btnSaveNewFont')?.addEventListener('click', () => {
+const name = $('inputNewFontName')?.value.trim();
+const upper = $('inputNewFontUpper')?.value.trim();
+const lower = $('inputNewFontLower')?.value.trim();
+const digit = $('inputNewFontDigits')?.value.trim();
+if (!name || !upper) return showToast('請填寫字體名稱與大寫字母');
+store.customFonts.push({ id: generateId('cf'), name, type: 'map', upper, lower: lower || upper, digit: digit || '0123456789' });
+saveStore();
+populateFontSelects();
+$('addFontPanel').classList.add('hidden');
+['inputNewFontName', 'inputNewFontUpper', 'inputNewFontLower', 'inputNewFontDigits'].forEach((id) => { $(id).value = ''; });
+showToast(`已新增字體「${name}」`);
+});
+
+// 複製貼文 & 歷史紀錄
+$('btnCopyPost')?.addEventListener('click', () => {
+const out = $('outputPreview');
+if (!out || !out.value.trim()) return showToast('目前沒有可複製的貼文');
+out.select();
+document.execCommand('copy');
+saveLastUsedPost();
+showToast('已複製貼文到剪貼簿，並記錄為上次使用！');
+});
+$('btnSaveHistory')?.addEventListener('click', () => {
+const text = $('outputPreview').value.trim();
+if (!text) return showToast('目前沒有貼文內容');
+const list = loadHistory();
+list.unshift({ text, formState: getCurrentFormState(), createdAt: Date.now() });
+saveHistoryList(list);
+showToast('已儲存至歷史紀錄');
+});
+$('btnClearHistory')?.addEventListener('click', () => {
+openConfirmModal('清空歷史紀錄', '確定要清空所有歷史紀錄嗎？', () => {
+saveHistoryList([]);
+renderHistory();
+showToast('已清空歷史紀錄');
+}, '確定清空');
+});
+
+// AI 頁面（API Key 自動生成 / 手動問 AI 子分頁切換）
+$('aiSubTabApi')?.addEventListener('click', () => switchAiSubTab('api'));
+$('aiSubTabManual')?.addEventListener('click', () => switchAiSubTab('manual'));
+$('btnGenerateCopyPrompt')?.addEventListener('click', () => {
+const kw = ($('inputManualAiKeyword')?.value || '').trim();
+if (!kw) return showToast('請先輸入團體 / CP / 成員 / 活動關鍵字');
+const promptText = buildManualAiPrompt(kw);
+if ($('manualAiPromptBox')) $('manualAiPromptBox').value = promptText;
+$('manualPromptWrap')?.classList.remove('hidden');
+copyTextFallback(promptText).then(() => showToast('已生成並複製 Prompt！請貼到 Gemini AI 提問'));
+});
+$('btnCopyManualPrompt')?.addEventListener('click', () => {
+const txt = $('manualAiPromptBox')?.value || '';
+if (!txt) return showToast('尚未生成 Prompt');
+copyTextFallback(txt).then(() => showToast('已複製 Prompt！'));
+});
+$('btnParseManualAi')?.addEventListener('click', parseManualAiReply);
+$('btnClearManualAiReply')?.addEventListener('click', () => {
+if ($('inputManualAiReply')) $('inputManualAiReply').value = '';
+$('manualAiStatus')?.classList.add('hidden');
+showToast('已清空回覆欄');
+});
+
+$('btnAiSearch')?.addEventListener('click', searchAiTags);
+$('btnAiRegenerateAll')?.addEventListener('click', searchAiTags);
+$('btnAiSelectAll')?.addEventListener('click', () => {
+const all = Object.values(aiSuggestions).flat();
+const shouldCheck = all.some((x) => !x.checked);
+all.forEach((x) => { x.checked = shouldCheck; });
+renderAiSuggestions();
+});
+$('btnAiDiscard')?.addEventListener('click', () => {
+aiSuggestions = { groups: [], members: [], events: [], eventTags: [], others: [] };
+renderAiSuggestions();
+$('aiStatus').classList.add('hidden');
+});
+$('btnAiConfirmAdd')?.addEventListener('click', confirmAddAiTags);
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
