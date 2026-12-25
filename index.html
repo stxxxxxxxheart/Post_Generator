@@ -577,28 +577,68 @@ a, button.hover\:underline:hover {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 10px 6px 6px;
+  padding: 6px 8px 6px 4px;
   border-radius: 10px;
   background-color: var(--surface-2);
   border: 1px solid transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.font-ref-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.font-ref-name {
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+
+.font-ref-sample {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--text);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .font-ref-main {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .font-ref-name {
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .font-ref-sample {
+    text-align: right;
+  }
 }
 
 .font-drag-handle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  min-height: 30px;
+  min-width: 30px;
+  min-height: 34px;
   border-radius: 7px;
   color: var(--text-subtle);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1;
   letter-spacing: -1px;
   cursor: grab;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
   flex-shrink: 0;
 }
 
@@ -1990,11 +2030,50 @@ let fontDragState = null;
 function initFontReferenceDrag(refList) {
 if (!refList || refList.dataset.dragBound === '1') return;
 refList.dataset.dragBound = '1';
+let lastTouchTime = 0;
 
 function stopAutoScroll() {
 if (fontDragState && fontDragState.scrollRaf) {
 cancelAnimationFrame(fontDragState.scrollRaf);
 fontDragState.scrollRaf = 0;
+}
+}
+
+function unbindGlobalDragListeners() {
+window.removeEventListener('touchmove', onTouchMove, { passive: false });
+window.removeEventListener('touchend', onDragEnd);
+window.removeEventListener('touchcancel', onDragCancel);
+window.removeEventListener('mousemove', onMouseMove);
+window.removeEventListener('mouseup', onDragEnd);
+window.removeEventListener('pointerup', onDragEnd);
+window.removeEventListener('pointercancel', onDragCancel);
+window.removeEventListener('blur', onDragCancel);
+document.removeEventListener('visibilitychange', onVisibilityChange);
+}
+
+function cleanupDrag(commitOrder) {
+stopAutoScroll();
+unbindGlobalDragListeners();
+
+const prevState = fontDragState;
+fontDragState = null;
+
+document.querySelectorAll('.font-drag-ghost').forEach((el) => {
+if (el.parentNode) el.parentNode.removeChild(el);
+});
+refList.querySelectorAll('.font-drag-placeholder').forEach((el) => {
+el.classList.remove('font-drag-placeholder');
+});
+document.body.style.userSelect = '';
+document.body.style.webkitUserSelect = '';
+
+if (commitOrder && prevState) {
+const newIds = [...refList.querySelectorAll('.font-ref-row')].map((el) => el.dataset.fontId).filter(Boolean);
+if (newIds.length && newIds.join('|') !== prevState.startIds.join('|')) {
+saveFontOrder(newIds);
+syncFontSelectOptions();
+showToast('已更新字體順序');
+}
 }
 }
 
@@ -2034,55 +2113,52 @@ fontDragState.scrollRaf = 0;
 }
 }
 
-function finishDrag() {
+function handleMoveAt(clientY) {
 if (!fontDragState) return;
-const { row, ghost, startIds, pointerId, handle } = fontDragState;
-stopAutoScroll();
-try {
-if (handle && handle.hasPointerCapture && handle.hasPointerCapture(pointerId)) {
-handle.releasePointerCapture(pointerId);
-}
-} catch {}
-row.classList.remove('font-drag-placeholder');
-if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
-window.removeEventListener('pointermove', onPointerMove);
-window.removeEventListener('pointerup', onPointerUp);
-window.removeEventListener('pointercancel', onPointerUp);
-
-const newIds = [...refList.querySelectorAll('.font-ref-row')].map((el) => el.dataset.fontId).filter(Boolean);
-fontDragState = null;
-
-if (newIds.length && newIds.join('|') !== startIds.join('|')) {
-saveFontOrder(newIds);
-syncFontSelectOptions();
-showToast('已更新字體順序');
-}
-}
-
-function onPointerMove(e) {
-if (!fontDragState || e.pointerId !== fontDragState.pointerId) return;
-e.preventDefault();
-fontDragState.lastClientY = e.clientY;
-const top = e.clientY - fontDragState.offsetY;
-fontDragState.ghost.style.top = `${top}px`;
-updateOrderAtY(e.clientY);
-if (!fontDragState.scrollRaf && (e.clientY < 76 || e.clientY > window.innerHeight - 76)) {
+fontDragState.lastClientY = clientY;
+const top = clientY - fontDragState.offsetY;
+if (fontDragState.ghost) fontDragState.ghost.style.top = `${top}px`;
+updateOrderAtY(clientY);
+if (!fontDragState.scrollRaf && (clientY < 76 || clientY > window.innerHeight - 76)) {
 fontDragState.scrollRaf = requestAnimationFrame(runAutoScroll);
 }
 }
 
-function onPointerUp(e) {
-if (!fontDragState || e.pointerId !== fontDragState.pointerId) return;
-finishDrag();
+function onTouchMove(e) {
+if (!fontDragState || fontDragState.mode !== 'touch') return;
+if (!e.touches || !e.touches.length) return;
+e.preventDefault();
+const touch = fontDragState.touchId !== null
+? ([...e.touches].find((t) => t.identifier === fontDragState.touchId) || e.touches[0])
+: e.touches[0];
+handleMoveAt(touch.clientY);
 }
 
-refList.addEventListener('pointerdown', (e) => {
-const handle = e.target.closest('.font-drag-handle');
-if (!handle || !refList.contains(handle)) return;
-if (e.button !== undefined && e.button !== 0) return;
-const row = handle.closest('.font-ref-row');
-if (!row) return;
+function onMouseMove(e) {
+if (!fontDragState || fontDragState.mode !== 'mouse') return;
 e.preventDefault();
+handleMoveAt(e.clientY);
+}
+
+function onDragEnd() {
+if (!fontDragState) return;
+cleanupDrag(true);
+}
+
+function onDragCancel() {
+if (!fontDragState) return;
+cleanupDrag(true);
+}
+
+function onVisibilityChange() {
+if (document.hidden && fontDragState) {
+cleanupDrag(true);
+}
+}
+
+function startDrag(row, clientY, mode, touchId) {
+// 先清除任何殘留分身與監聽，嚴禁重複建立
+cleanupDrag(false);
 
 const rect = row.getBoundingClientRect();
 const ghost = row.cloneNode(true);
@@ -2094,22 +2170,57 @@ document.body.appendChild(ghost);
 
 const startIds = [...refList.querySelectorAll('.font-ref-row')].map((el) => el.dataset.fontId).filter(Boolean);
 row.classList.add('font-drag-placeholder');
+document.body.style.userSelect = 'none';
+document.body.style.webkitUserSelect = 'none';
 
 fontDragState = {
 row,
 ghost,
-handle,
-pointerId: e.pointerId,
-offsetY: e.clientY - rect.top,
-lastClientY: e.clientY,
+mode,
+touchId: touchId === undefined ? null : touchId,
+offsetY: clientY - rect.top,
+lastClientY: clientY,
 startIds,
 scrollRaf: 0,
 };
 
-try { handle.setPointerCapture(e.pointerId); } catch {}
-window.addEventListener('pointermove', onPointerMove, { passive: false });
-window.addEventListener('pointerup', onPointerUp);
-window.addEventListener('pointercancel', onPointerUp);
+if (mode === 'touch') {
+window.addEventListener('touchmove', onTouchMove, { passive: false });
+window.addEventListener('touchend', onDragEnd);
+window.addEventListener('touchcancel', onDragCancel);
+window.addEventListener('pointerup', onDragEnd);
+window.addEventListener('pointercancel', onDragCancel);
+} else {
+window.addEventListener('mousemove', onMouseMove);
+window.addEventListener('mouseup', onDragEnd);
+window.addEventListener('pointerup', onDragEnd);
+window.addEventListener('pointercancel', onDragCancel);
+}
+window.addEventListener('blur', onDragCancel);
+document.addEventListener('visibilitychange', onVisibilityChange);
+}
+
+refList.addEventListener('touchstart', (e) => {
+const handle = e.target.closest('.font-drag-handle');
+if (!handle || !refList.contains(handle)) return;
+if (!e.touches || !e.touches.length) return;
+const row = handle.closest('.font-ref-row');
+if (!row) return;
+lastTouchTime = Date.now();
+e.preventDefault();
+const touch = e.changedTouches && e.changedTouches.length ? e.changedTouches[0] : e.touches[0];
+startDrag(row, touch.clientY, 'touch', touch.identifier);
+}, { passive: false });
+
+refList.addEventListener('mousedown', (e) => {
+if (Date.now() - lastTouchTime < 800) return;
+if (e.button !== 0) return;
+const handle = e.target.closest('.font-drag-handle');
+if (!handle || !refList.contains(handle)) return;
+const row = handle.closest('.font-ref-row');
+if (!row) return;
+e.preventDefault();
+startDrag(row, e.clientY, 'mouse', null);
 });
 }
 
@@ -2126,28 +2237,28 @@ const row = document.createElement('div');
 row.className = 'font-ref-row';
 row.dataset.fontId = opt.id;
 
-const leftWrap = document.createElement('div');
-leftWrap.className = 'flex items-center gap-1.5 shrink-0';
-
 const handle = document.createElement('span');
 handle.className = 'font-drag-handle';
 handle.textContent = '⋮⋮';
 handle.title = '拖曳調整字體順序';
 handle.setAttribute('aria-label', `拖曳調整「${opt.name}」順序`);
 
-const left = document.createElement('span');
-left.className = 'text-slate-500 dark:text-slate-400 shrink-0';
-left.textContent = opt.name;
+const main = document.createElement('div');
+main.className = 'font-ref-main';
 
-leftWrap.appendChild(handle);
-leftWrap.appendChild(left);
+const nameEl = document.createElement('span');
+nameEl.className = 'font-ref-name';
+nameEl.textContent = opt.name;
 
-const right = document.createElement('div');
-right.className = 'flex items-center gap-1.5 min-w-0';
 const sample = document.createElement('span');
-sample.className = 'font-medium truncate';
+sample.className = 'font-ref-sample';
 sample.textContent = applyFontStyle('2027 SEOUL Concert', opt.id);
-right.appendChild(sample);
+
+main.appendChild(nameEl);
+main.appendChild(sample);
+
+row.appendChild(handle);
+row.appendChild(main);
 
 if (opt.id !== 'normal') {
 const del = document.createElement('button');
@@ -2168,11 +2279,9 @@ buildPostText();
 showToast(`已刪除「${opt.name}」`);
 }, '確定刪除');
 };
-right.appendChild(del);
+row.appendChild(del);
 }
 
-row.appendChild(leftWrap);
-row.appendChild(right);
 refList.appendChild(row);
 });
 }
@@ -2459,12 +2568,12 @@ const card = document.createElement('div');
 card.className = 'p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2';
 const time = new Date(item.createdAt).toLocaleString();
 card.innerHTML = `
-<div class="flex items-center justify-between text-[11px] text-slate-500">
+<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
 <span>${time}</span>
-<div class="flex gap-1.5">
-<button data-copy="${idx}" type="button" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-300 dark:hover:bg-slate-600 transition">📄 複製</button>
-<button data-apply="${idx}" type="button" class="px-2 py-1 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition">套用到撰寫頁</button>
-<button data-del="${idx}" type="button" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">刪除</button>
+<div class="flex flex-wrap items-center gap-1.5">
+<button data-del="${idx}" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-900/30 dark:text-rose-300 hover:bg-rose-100 transition">刪除</button>
+<button data-apply="${idx}" type="button" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 transition">套用到撰寫頁</button>
+<button data-copy="${idx}" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-300 dark:hover:bg-slate-600 transition">📄 複製</button>
 </div>
 </div>
 <pre class="text-xs whitespace-pre-wrap font-sans leading-relaxed"></pre>
