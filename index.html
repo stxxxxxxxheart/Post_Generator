@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>飯拍貼文生成器</title>
+<title>Post Generator</title>
 <!-- 手機「加入主畫面」全螢幕 Standalone App 設定 -->
-<meta name="application-name" content="飯拍貼文生成器" />
-<meta name="apple-mobile-web-app-title" content="飯拍貼文生成器" />
+<meta name="application-name" content="Post Generator" />
+<meta name="apple-mobile-web-app-title" content="Post Generator" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta id="metaAppleStatusBar" name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -4673,9 +4673,13 @@ if (currentMoreCategory) renderMoreModalList();
 showToast('已更新項目');
 });
 
-// 備份 / 還原 JSON
+// 備份 / 還原 JSON（含所有 Tags、歷史紀錄、字體增減 customFonts/hiddenFontIds 與字體排序 fontOrder）
 $('btnExportBackup')?.addEventListener('click', () => {
-const payload = { store, history: loadHistory() };
+const payload = {
+store,
+history: loadHistory(),
+fontOrder: loadFontOrder(),
+};
 const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -4695,9 +4699,16 @@ try {
 const data = JSON.parse(String(reader.result || '{}'));
 if (data.store) {
 store = { ...defaultStore(), ...data.store };
+store.customFonts = Array.isArray(data.store.customFonts) ? data.store.customFonts : [];
+store.hiddenFontIds = Array.isArray(data.store.hiddenFontIds) ? [...new Set(data.store.hiddenFontIds)] : [];
 store.postLayout = ensureLayoutItems(store.postLayout);
 store.defaultPostLayout = ensureLayoutItems(store.defaultPostLayout);
 saveStore();
+}
+if (Array.isArray(data.fontOrder)) {
+saveFontOrder(data.fontOrder);
+} else if (Array.isArray(data.store?.fontOrder)) {
+saveFontOrder(data.store.fontOrder);
 }
 if (Array.isArray(data.history)) saveHistoryList(data.history);
 applyTheme(store.theme || 'light');
@@ -4705,6 +4716,7 @@ initAiSettingsUI();
 populateFontSelects();
 renderAllChips();
 buildPostText();
+renderHistory();
 showToast('備份還原成功！');
 } catch (err) {
 showToast('備份檔案格式不正確');
