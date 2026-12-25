@@ -39,8 +39,10 @@
   --amber-soft: #fffbeb;
   --amber-text: #b45309;
   --input-orange-bg: #ffedd5;
-  --input-orange-border: #fdba74;
-  --input-orange-focus-bg: #fff7ed;
+  --input-orange-border: #f97316;
+  --input-orange-filled-bg: #fff8f0;
+  --input-orange-filled-border: #fed7aa;
+  --input-orange-focus-bg: #fffbf5;
   --emerald: #059669;
   --emerald-hover: #047857;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
@@ -73,9 +75,11 @@ html.dark {
   --rose-text: #fda4af;
   --amber-soft: rgba(217, 119, 6, 0.18);
   --amber-text: #fcd34d;
-  --input-orange-bg: rgba(251, 146, 60, 0.16);
-  --input-orange-border: rgba(251, 146, 60, 0.45);
-  --input-orange-focus-bg: rgba(251, 146, 60, 0.22);
+  --input-orange-bg: rgba(251, 146, 60, 0.22);
+  --input-orange-border: #f97316;
+  --input-orange-filled-bg: rgba(251, 146, 60, 0.08);
+  --input-orange-filled-border: rgba(251, 146, 60, 0.30);
+  --input-orange-focus-bg: rgba(251, 146, 60, 0.14);
   --emerald: #10b981;
   --emerald-hover: #059669;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
@@ -484,7 +488,17 @@ textarea:focus {
 #inputContent {
   background-color: var(--input-orange-bg) !important;
   border-color: var(--input-orange-border) !important;
+  border-width: 1.5px !important;
   color: var(--text) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.15s ease;
+}
+
+#inputEvent.is-filled,
+#inputPart.is-filled,
+#inputDate.is-filled,
+#inputContent.is-filled {
+  background-color: var(--input-orange-filled-bg) !important;
+  border-color: var(--input-orange-filled-border) !important;
 }
 
 #inputEvent:focus,
@@ -2576,7 +2590,16 @@ return ia - ib;
 });
 }
 
+function syncOrangeInputStates() {
+['inputEvent', 'inputPart', 'inputDate', 'inputContent'].forEach((id) => {
+const el = $(id);
+if (!el) return;
+el.classList.toggle('is-filled', Boolean((el.value || '').trim()));
+});
+}
+
 function buildPostText() {
+syncOrangeInputStates();
 const dateRaw = $('inputDate')?.value.trim() || '';
 const eventRaw = $('inputEvent')?.value.trim() || '';
 const partRaw = $('inputPart')?.value.trim() || '';
@@ -2801,7 +2824,11 @@ return [];
 function saveHistoryList(list) {
 try {
 localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
-} catch (e) {}
+return true;
+} catch (e) {
+console.error('saveHistoryList failed:', e);
+return false;
+}
 }
 
 let historySelectMode = false;
@@ -3143,6 +3170,13 @@ try {
 return JSON.parse(candidate.slice(start, end + 1));
 } catch (e) {
 return null;
+}
+}
+
+function syncFixedHeaderHeight() {
+const hdr = document.querySelector('.app-header');
+if (hdr) {
+document.documentElement.style.setProperty('--fixed-header-h', `${Math.ceil(hdr.getBoundingClientRect().height)}px`);
 }
 }
 
@@ -4536,6 +4570,7 @@ initAiSettingsUI();
 populateFontSelects();
 renderAllChips();
 buildPostText();
+renderHistory();
 
 // 主分頁導覽切換
 $('tabCompose')?.addEventListener('click', () => switchTab('compose'));
@@ -4680,12 +4715,6 @@ e.target.value = '';
 });
 
 // 快捷操作 & 貼文預覽彈窗
-function syncFixedHeaderHeight() {
-const hdr = document.querySelector('.app-header');
-if (hdr) {
-document.documentElement.style.setProperty('--fixed-header-h', `${Math.ceil(hdr.getBoundingClientRect().height)}px`);
-}
-}
 syncFixedHeaderHeight();
 window.addEventListener('resize', syncFixedHeaderHeight);
 if (typeof ResizeObserver !== 'undefined') {
@@ -4974,11 +5003,14 @@ saveLastUsedPost();
 showToast('已複製貼文到剪貼簿，並記錄為上次使用！');
 });
 $('btnSaveHistory')?.addEventListener('click', () => {
-const text = $('outputPreview').value.trim();
+buildPostText();
+const text = ($('outputPreview')?.value || '').trim();
 if (!text) return showToast('目前沒有貼文內容');
 const list = loadHistory();
 list.unshift({ text, formState: getCurrentFormState(), createdAt: Date.now() });
-saveHistoryList(list);
+const ok = saveHistoryList(list);
+if (!ok) return showToast('儲存失敗：本機儲存空間可能已滿');
+renderHistory();
 showToast('已儲存至歷史紀錄');
 });
 $('btnToggleHistorySelect')?.addEventListener('click', () => {
